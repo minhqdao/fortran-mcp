@@ -4,6 +4,9 @@ Build the image, then run these tests against it:
 
     docker build -t fortran-mcp .
     FORTRAN_MCP_DOCKER_IMAGE=fortran-mcp uv run pytest tests/test_docker.py
+
+Set FORTRAN_MCP_DOCKER_PROVIDER when the image was built with a default provider other than
+lexical.
 """
 
 import asyncio
@@ -12,10 +15,11 @@ import os
 import shutil
 import subprocess
 import time
+import urllib.error
+import urllib.request
 from collections.abc import Iterator
 from typing import Any
 
-import httpx
 import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp import types as mcp_types
@@ -23,6 +27,10 @@ from mcp.client.stdio import stdio_client
 from mcp.client.streamable_http import streamable_http_client
 
 IMAGE = os.environ.get("FORTRAN_MCP_DOCKER_IMAGE", "")
+# The image's default provider, chosen with --build-arg FORTRAN_MCP_SEARCH_PROVIDER.
+DEFAULT_PROVIDER = os.environ.get("FORTRAN_MCP_DOCKER_PROVIDER", "lexical")
+MODEL_CACHE = "/opt/fortran-mcp/models/models--qdrant--bge-small-en-v1.5-onnx-q"
+MODEL_NOTICE = "/usr/share/doc/fortran-mcp/model-licenses/bge-small-en-v1.5.txt"
 
 pytestmark = pytest.mark.skipif(
     not IMAGE or shutil.which("docker") is None,
@@ -81,12 +89,14 @@ async def _assert_search_round_trip(session: ClientSession, provider: str) -> No
         assert _results(abstained) == []
 
 
-def test_image_runs_unprivileged_with_hybrid_data_ready() -> None:
+def test_image_runs_unprivileged_with_every_provider_ready() -> None:
     assert _docker("run", "--rm", IMAGE, "id", "-u").strip() != "0"
     report = json.loads(
         _docker("run", "--rm", "--network", "none", IMAGE, "fortran-mcp", "doctor", "--json")
     )
-    assert report["search_provider"] == "hybrid"
+    assert report["search_provider"] == DEFAULT_PROVIDER
+    assert report["data"]["lexical_ready"] is True
+    assert report["data"]["semantic_ready"] is True
     assert report["data"]["hybrid_ready"] is True
     bundles = {bundle["role"]: bundle for bundle in report["data"]["bundles"]}
     assert bundles["core"]["valid"] is True
@@ -96,6 +106,14 @@ def test_image_runs_unprivileged_with_hybrid_data_ready() -> None:
     assert "semantic" in verified
     licenses = _docker("run", "--rm", IMAGE, "ls", "/opt/fortran-mcp/data/licenses").split()
     assert "gfortran-16.2.0-manual.txt" in licenses
+
+
+def test_image_ships_notice_for_the_bundled_embedding_model() -> None:
+    revision = _docker("run", "--rm", IMAGE, "cat", f"{MODEL_CACHE}/refs/main").strip()
+    notice = _docker("run", "--rm", IMAGE, "cat", MODEL_NOTICE)
+    assert f"revision {revision}" in notice
+    assert "MIT License" in notice
+    assert "Copyright (c) 2022 staoxiao" in notice
 
 
 @pytest.mark.parametrize("provider", ["hybrid", "semantic", "lexical"])
@@ -137,6 +155,8 @@ def http_container() -> Iterator[str]:
         "--read-only",
         "--tmpfs",
         "/tmp",
+        "--env",
+        "FORTRAN_MCP_SEARCH_PROVIDER=hybrid",
         "--publish",
         "127.0.0.1::1957",
         IMAGE,
@@ -166,14 +186,17 @@ def test_http_server_serves_hybrid_search_and_rejects_foreign_hosts(http_contain
 
     asyncio.run(exercise())
 
-    rebinding = httpx.post(
+    rebinding = urllib.request.Request(
         http_container,
+        data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}).encode(),
         headers={
             "Host": "attacker.example",
             "Accept": "application/json, text/event-stream",
             "Content-Type": "application/json",
         },
-        json={"jsonrpc": "2.0", "id": 1, "method": "ping"},
-        timeout=10,
+        method="POST",
     )
-    assert rebinding.status_code == 421
+    with pytest.raises(urllib.error.HTTPError) as rejected:
+        urllib.request.urlopen(rebinding, timeout=10)
+    rejected.value.close()
+    assert rejected.value.code == 421

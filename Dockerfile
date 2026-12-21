@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 #
-# Fortran MCP server with lexical, semantic, and hybrid search (hybrid by default).
+# Fortran MCP server with lexical, semantic, and hybrid search. Lexical is the default, as in
+# a native installation; set another with --build-arg FORTRAN_MCP_SEARCH_PROVIDER=hybrid.
 #
 #   docker build -t fortran-mcp .
 #   docker run --rm -p 127.0.0.1:1957:1957 fortran-mcp
@@ -36,9 +37,22 @@ WORKDIR /src
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --extra semantic
 # Download the embedding model before copying the sources so code changes reuse this layer.
+# FastEmbed fetches the latest upstream revision; failing on any other revision keeps the
+# notice in docs/model-licenses/ accurate for the files actually redistributed.
 ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
-RUN python -c "import sys; from fastembed import TextEmbedding; TextEmbedding(sys.argv[1])" \
-        "${EMBEDDING_MODEL}"
+ARG EMBEDDING_MODEL_REPOSITORY=qdrant/bge-small-en-v1.5-onnx-q
+ARG EMBEDDING_MODEL_REVISION=aa8f8b060edb00e03bfdd08813a2949946c8ba55
+RUN set -eu; \
+    python -c "import sys; from fastembed import TextEmbedding; TextEmbedding(sys.argv[1])" \
+        "${EMBEDDING_MODEL}"; \
+    cache="${FASTEMBED_CACHE_PATH}/models--$(echo "${EMBEDDING_MODEL_REPOSITORY}" | sed 's|/|--|')"; \
+    revision="$(cat "$cache/refs/main" 2>/dev/null || echo missing)"; \
+    if [ "$revision" != "${EMBEDDING_MODEL_REVISION}" ]; then \
+        echo "Expected ${EMBEDDING_MODEL_REPOSITORY} revision ${EMBEDDING_MODEL_REVISION}," \
+            "downloaded $revision. Review its license, update docs/model-licenses/," \
+            "then EMBEDDING_MODEL_REVISION." >&2; \
+        exit 1; \
+    fi
 COPY README.md LICENSE ./
 COPY src ./src
 COPY docs/sources.toml ./docs/sources.toml
@@ -127,10 +141,24 @@ COPY --from=builder /opt/fortran-mcp/venv /opt/fortran-mcp/venv
 COPY --from=builder /opt/fortran-mcp/models /opt/fortran-mcp/models
 COPY --from=data /opt/fortran-mcp/data /opt/fortran-mcp/data
 COPY LICENSE /usr/share/doc/fortran-mcp/LICENSE
+COPY docs/model-licenses /usr/share/doc/fortran-mcp/model-licenses
+# COPY keeps build-context permissions, which may be private; --chmod needs BuildKit.
+RUN chmod -R a+rX,go-w /usr/share/doc/fortran-mcp
+# Default search provider. Every provider's data is included, and containers can still
+# override it with -e FORTRAN_MCP_SEARCH_PROVIDER.
+ARG FORTRAN_MCP_SEARCH_PROVIDER=lexical
+RUN case "${FORTRAN_MCP_SEARCH_PROVIDER}" in \
+    lexical|semantic|hybrid) ;; \
+    *) \
+        echo "FORTRAN_MCP_SEARCH_PROVIDER must be lexical, semantic, or hybrid," \
+            "not '${FORTRAN_MCP_SEARCH_PROVIDER}'" >&2; \
+        exit 1; \
+        ;; \
+    esac
 ENV PATH=/opt/fortran-mcp/venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     FORTRAN_MCP_DATA_DIR=/opt/fortran-mcp/data \
-    FORTRAN_MCP_SEARCH_PROVIDER=hybrid \
+    FORTRAN_MCP_SEARCH_PROVIDER=${FORTRAN_MCP_SEARCH_PROVIDER} \
     FASTEMBED_CACHE_PATH=/opt/fortran-mcp/models \
     HF_HUB_OFFLINE=1
 USER fortran-mcp

@@ -83,6 +83,32 @@ jobs:
           uv pip check --python .package-venv/bin/python
           ! tar -tzf dist/*.tar.gz | grep -q '/todo.md$'
 
+  docker:
+    name: Docker image smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v10.3.2
+        with:
+          python-version: "3.14"
+          enable-cache: true
+
+      - name: Build release image
+        run: docker build --tag fortran-mcp:ci .
+
+      - name: Install test dependencies
+        run: uv sync --locked
+
+      - name: Test image
+        env:
+          FORTRAN_MCP_DOCKER_IMAGE: fortran-mcp:ci
+        run: uv run pytest tests/test_docker.py -rs
+
   windows-smoke:
     name: Windows package smoke test
     runs-on: windows-latest

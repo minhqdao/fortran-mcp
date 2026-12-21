@@ -1,9 +1,9 @@
 # Docker
 
-The repository `Dockerfile` builds an Ubuntu 26.04 LTS image that serves Fortran MCP with hybrid
-search by default. The image contains the server, the semantic runtime, the
-`BAAI/bge-small-en-v1.5` embedding model, and both data packages, so it needs no network access at
-runtime. It runs as an unprivileged user.
+The repository `Dockerfile` builds an Ubuntu 26.04 LTS image that serves Fortran MCP with lexical
+search by default, as a native installation does. The image contains the server, the semantic
+runtime, the `BAAI/bge-small-en-v1.5` embedding model, and both data packages, so every search
+provider works without network access at runtime. It runs as an unprivileged user.
 
 ## Build
 
@@ -13,6 +13,11 @@ docker build -t fortran-mcp .
 
 The Dockerfile works with BuildKit and with the legacy builder, which Docker before 23.0 uses by
 default, so it builds on Docker 20.10 and newer.
+
+To make semantic or hybrid search the image's default, build with
+`--build-arg FORTRAN_MCP_SEARCH_PROVIDER=hybrid` (or `semantic`). Lexical ranks best on the
+reviewed retrieval benchmark; hybrid is better at returning nothing when the corpus does not cover
+a question.
 
 By default the build installs the published core and semantic bundles from the latest data
 release, verifying their checksums. Pin a specific release with
@@ -64,14 +69,17 @@ claude mcp add --scope user fortran-mcp -- \
 
 ## Options
 
-- Select another provider with `-e FORTRAN_MCP_SEARCH_PROVIDER=lexical` or `semantic`.
+- Override the image's default provider for one container with
+  `-e FORTRAN_MCP_SEARCH_PROVIDER=hybrid`, `semantic`, or `lexical`.
 - For a read-only root filesystem, add `--read-only --tmpfs /tmp`. The embedding runtime needs a
   writable temporary directory.
 - Run other commands with `docker run --rm fortran-mcp fortran-mcp doctor` or
   `fortran-mcp data verify`.
 
-The data packages' license notices are in `/opt/fortran-mcp/data/licenses/`. Keep them with any
-redistributed image.
+The data packages' license notices are in `/opt/fortran-mcp/data/licenses/`, and the embedding
+model's notice is in `/usr/share/doc/fortran-mcp/model-licenses/`. Keep them with any
+redistributed image. The build fails if the downloaded model revision differs from the one in
+`docs/model-licenses/`, so review the upstream license before updating `EMBEDDING_MODEL_REVISION`.
 
 ## Test an image
 
@@ -79,6 +87,8 @@ redistributed image.
 FORTRAN_MCP_DOCKER_IMAGE=fortran-mcp uv run pytest tests/test_docker.py
 ```
 
-These opt-in tests check unprivileged startup, data readiness, offline stdio search for each
-provider on a read-only root, and HTTP search, hybrid abstention, and Host-header rejection.
-Without `FORTRAN_MCP_DOCKER_IMAGE`, pytest skips them.
+These opt-in tests check unprivileged startup, the default provider and data readiness, the model
+license notice, offline stdio search for each provider on a read-only root, and HTTP search, hybrid
+abstention, and Host-header rejection. Set `FORTRAN_MCP_DOCKER_PROVIDER` when testing an image
+built with another default provider. Without `FORTRAN_MCP_DOCKER_IMAGE`, pytest skips them. CI
+builds the default image and runs them on every push to `main` and every pull request.

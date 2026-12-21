@@ -39,7 +39,7 @@ Check installation:
 fortran-mcp doctor
 ```
 
-To run the server in a container with hybrid search and bundled data, see [docs/docker.md](docs/docker.md):
+To run the server in a container with bundled data for every search mode, see [docs/docker.md](docs/docker.md):
 
 ```bash
 docker build -t fortran-mcp .
