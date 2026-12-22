@@ -7,6 +7,9 @@
   `--build-arg FORTRAN_MCP_SEARCH_PROVIDER` selects another. A from-source build mode compiles the
   required GNU Texinfo 7.3. CI builds the image and runs the end-to-end tests in
   `tests/test_docker.py`.
+- Semantic and hybrid search now reject a cached embedding model at a known different revision
+  instead of silently mixing weights. The reviewed repository and revision live in
+  `fortran_mcp.semantic`, and the Docker build cross-checks its model arguments against them.
 
 ## 0.2.0
 

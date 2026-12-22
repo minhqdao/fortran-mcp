@@ -79,7 +79,9 @@ claude mcp add --scope user fortran-mcp -- \
 The data packages' license notices are in `/opt/fortran-mcp/data/licenses/`, and the embedding
 model's notice is in `/usr/share/doc/fortran-mcp/model-licenses/`. Keep them with any
 redistributed image. The build fails if the downloaded model revision differs from the one in
-`docs/model-licenses/`, so review the upstream license before updating `EMBEDDING_MODEL_REVISION`.
+`docs/model-licenses/`, so review the upstream license before updating the `EMBEDDING_MODEL_*`
+build arguments and the matching `DEFAULT_MODEL_REPOSITORY` / `DEFAULT_MODEL_REVISION` constants
+in `src/fortran_mcp/semantic.py`.
 
 ## Test an image
 
