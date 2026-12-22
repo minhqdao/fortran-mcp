@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added a Dockerfile for an Ubuntu 26.04 image that serves every search provider offline, with
+  bundled data, embedding model, and license notices. Lexical is the default;
+  `--build-arg FORTRAN_MCP_SEARCH_PROVIDER` selects another. A from-source build mode compiles the
+  required GNU Texinfo 7.3. CI builds the image and runs the end-to-end tests in
+  `tests/test_docker.py`.
+
 ## 0.2.0
 
 - Breaking: `--transport` is gone. `fortran-mcp` serves stdio and `fortran-mcp serve` serves

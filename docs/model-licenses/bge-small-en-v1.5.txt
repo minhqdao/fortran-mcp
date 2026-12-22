@@ -1,0 +1,41 @@
+Embedding model: BAAI/bge-small-en-v1.5
+
+The Docker image redistributes the quantized ONNX port of this model that FastEmbed downloads.
+FastEmbed does not download the model's copyright and license notices, so they are recorded here.
+
+Redistributed files (config.json, model_optimized.onnx, special_tokens_map.json, tokenizer.json,
+tokenizer_config.json):
+  Qdrant/bge-small-en-v1.5-onnx-Q, revision aa8f8b060edb00e03bfdd08813a2949946c8ba55
+  https://huggingface.co/Qdrant/bge-small-en-v1.5-onnx-Q/tree/aa8f8b060edb00e03bfdd08813a2949946c8ba55
+  Model card: "license: mit"; "Quantized ONNX port of BAAI/bge-small-en-v1.5".
+
+Original model:
+  BAAI/bge-small-en-v1.5, revision 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  Model card: "license: mit"; "FlagEmbedding is licensed under the MIT License. The released
+  models can be used for commercial purposes free of charge."
+
+The model card refers to the FlagEmbedding license, reproduced below from
+https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/LICENSE
+
+MIT License
+
+Copyright (c) 2022 staoxiao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
