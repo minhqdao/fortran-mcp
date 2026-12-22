@@ -8,7 +8,7 @@
 #
 # See docs/docker.md for data modes, stdio use, and accepted Host headers.
 
-# Ubuntu 26.04 LTS is ubuntu:latest; pinned for reproducible builds.
+# Ubuntu 26.04 LTS pinned for reproducible builds.
 ARG UBUNTU_VERSION=26.04
 ARG UV_VERSION=0.13.9
 
