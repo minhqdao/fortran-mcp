@@ -8,6 +8,7 @@ import hashlib
 import heapq
 import importlib
 import math
+import os
 import sqlite3
 import tempfile
 import time
@@ -28,6 +29,11 @@ from fortran_mcp.search import (
 
 SEMANTIC_INDEX_FILENAME = "fortran-mcp-semantic.db"
 DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+# FastEmbed downloads the quantized ONNX port of DEFAULT_MODEL and offers no way to choose a
+# revision, so the cached revision is verified instead. Keep these in sync with
+# docs/model-licenses/ and the Dockerfile's EMBEDDING_MODEL_* build arguments.
+DEFAULT_MODEL_REPOSITORY = "qdrant/bge-small-en-v1.5-onnx-q"
+DEFAULT_MODEL_REVISION = "aa8f8b060edb00e03bfdd08813a2949946c8ba55"
 SEMANTIC_SCHEMA_VERSION = "2"
 RUNTIME_HINT = (
     "Semantic and hybrid search need the fastembed package, which isn't installed. "
@@ -56,6 +62,29 @@ class EmbeddingModel(Protocol):
     def embed_query(self, text: str) -> Sequence[float]: ...
 
 
+def _verify_model_revision(model_name: str) -> None:
+    """Fail if FastEmbed's cache holds a known different revision of the default model."""
+    if model_name != DEFAULT_MODEL:
+        return
+    cache = Path(
+        os.environ.get("FASTEMBED_CACHE_PATH") or Path(tempfile.gettempdir()) / "fastembed_cache"
+    )
+    ref = cache / f"models--{DEFAULT_MODEL_REPOSITORY.replace('/', '--')}" / "refs" / "main"
+    try:
+        revision = ref.read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        # The cache layout belongs to FastEmbed; absence is not proof of different weights.
+        return
+    except (OSError, UnicodeError) as error:
+        raise SearchError(f"Could not read the cached model revision at {ref}: {error}") from error
+    if revision != DEFAULT_MODEL_REVISION:
+        raise SearchError(
+            f"The cached embedding model in {ref.parent.parent} is revision {revision}, but "
+            f"this version of Fortran MCP expects {DEFAULT_MODEL_REVISION}. Delete that "
+            "directory and retry; if the revision is still different, upgrade fortran-mcp."
+        )
+
+
 class FastEmbedModel:
     """Local ONNX embedding model loaded through the optional FastEmbed extra."""
 
@@ -67,7 +96,11 @@ class FastEmbedModel:
                 "semantic search requires the optional dependency: uv sync --extra semantic"
             ) from error
         self._name = model_name
+        # Reject a cached mismatch before loading weights; check again in case FastEmbed
+        # downloaded a revision just now.
+        _verify_model_revision(model_name)
         self._model: Any = module.TextEmbedding(model_name=model_name)
+        _verify_model_revision(model_name)
 
     @property
     def name(self) -> str:

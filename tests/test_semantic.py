@@ -10,7 +10,14 @@ import pytest
 
 from fortran_mcp.documents import DocumentChunk
 from fortran_mcp.search import SearchError, SQLiteSearchProvider, build_index
-from fortran_mcp.semantic import SemanticSearchProvider, build_semantic_index
+from fortran_mcp.semantic import (
+    DEFAULT_MODEL,
+    DEFAULT_MODEL_REPOSITORY,
+    DEFAULT_MODEL_REVISION,
+    SemanticSearchProvider,
+    _verify_model_revision,
+    build_semantic_index,
+)
 
 
 class FakeEmbeddingModel:
@@ -201,3 +208,35 @@ def test_build_batches_by_length_and_keeps_vectors_keyed(tmp_path: Path) -> None
         vector = array("f")
         vector.frombytes(vectors[chunk_id])
         assert (vector[0] > vector[1]) is expected
+
+
+def test_model_revision_check_matches_cached_ref(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FASTEMBED_CACHE_PATH", str(tmp_path))
+    ref = tmp_path / f"models--{DEFAULT_MODEL_REPOSITORY.replace('/', '--')}" / "refs" / "main"
+    ref.parent.mkdir(parents=True)
+    ref.write_text(DEFAULT_MODEL_REVISION + "\n", encoding="utf-8")
+
+    _verify_model_revision(DEFAULT_MODEL)
+
+    ref.write_text("0" * 40 + "\n", encoding="utf-8")
+    with pytest.raises(SearchError, match=DEFAULT_MODEL_REVISION):
+        _verify_model_revision(DEFAULT_MODEL)
+    # Only the redistributed default model is checked.
+    _verify_model_revision("other-model")
+
+    # An unknown cache layout is not evidence of different weights.
+    ref.unlink()
+    _verify_model_revision(DEFAULT_MODEL)
+
+    # An unreadable cache entry is reported instead of being treated as a mismatch.
+    ref.mkdir()
+    with pytest.raises(SearchError, match="Could not read"):
+        _verify_model_revision(DEFAULT_MODEL)
+
+    # A corrupted ref is also a read error, not a traceback.
+    ref.rmdir()
+    ref.write_bytes(b"\xff")
+    with pytest.raises(SearchError, match="Could not read"):
+        _verify_model_revision(DEFAULT_MODEL)
