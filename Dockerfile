@@ -177,4 +177,5 @@ HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=3 \
     CMD ["python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 1957), 3).close()"]
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["fortran-mcp", "serve", "--host", "0.0.0.0", "--port", "1957", \
-     "--allowed-host", "localhost:*", "--allowed-host", "127.0.0.1:*"]
+     "--allowed-host", "localhost:*", "--allowed-host", "127.0.0.1:*", \
+     "--allowed-host", "[::1]:*"]

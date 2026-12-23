@@ -45,9 +45,9 @@ claude mcp add --scope user --transport http fortran-mcp http://localhost:1957/m
 The HTTP transport has no authentication. Keep the port bound to localhost or put the container
 behind a reverse proxy that provides TLS and access control.
 
-DNS-rebinding protection accepts only `localhost` and `127.0.0.1` Host headers, on any port, and
-rejects others with HTTP 421. To serve another hostname, replace the default command. This also
-replaces the default hosts, so list every host you need:
+DNS-rebinding protection accepts only `localhost`, `127.0.0.1`, and `[::1]` Host headers, on any
+port, and rejects others with HTTP 421. To serve another hostname, replace the default command. This
+also replaces the default hosts, so list every host you need:
 
 ```bash
 docker run -d -p 1957:1957 fortran-mcp \
