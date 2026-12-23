@@ -39,7 +39,7 @@ Check installation:
 fortran-mcp doctor
 ```
 
-To run the server in a container with bundled data for every search mode, see [docs/docker.md](docs/docker.md):
+To run the server in a container with bundled data, see [docs/docker.md](docs/docker.md):
 
 ```bash
 docker build -t fortran-mcp .
@@ -51,25 +51,25 @@ docker run -d -p 127.0.0.1:1957:1957 fortran-mcp   # http://localhost:1957/mcp
 <details>
 <summary>Claude Code</summary>
 
-Use lexical search (default):
+Lexical search (default):
 
 ```bash
 claude mcp add --scope user fortran-mcp -- fortran-mcp
 ```
 
-Use semantic search:
+Semantic search:
 
 ```bash
 claude mcp add --scope user fortran-mcp --env FORTRAN_MCP_SEARCH_PROVIDER=semantic -- fortran-mcp
 ```
 
-Use hybrid search:
+Hybrid search:
 
 ```bash
 claude mcp add --scope user fortran-mcp --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -- fortran-mcp
 ```
 
-To change the search mode, remove the existing entry first:
+Remove an existing entry before changing the search mode:
 
 ```bash
 claude mcp remove --scope user fortran-mcp
@@ -80,19 +80,19 @@ claude mcp remove --scope user fortran-mcp
 <details>
 <summary>Codex</summary>
 
-Use lexical search (default):
+Lexical search (default):
 
 ```bash
 codex mcp add fortran-mcp -- fortran-mcp
 ```
 
-Use semantic search:
+Semantic search:
 
 ```bash
 codex mcp add fortran-mcp --env FORTRAN_MCP_SEARCH_PROVIDER=semantic -- fortran-mcp
 ```
 
-Use hybrid search:
+Hybrid search:
 
 ```bash
 codex mcp add fortran-mcp --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -- fortran-mcp
@@ -103,19 +103,19 @@ codex mcp add fortran-mcp --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -- fortran-mc
 <details>
 <summary>OpenCode</summary>
 
-Use lexical search (default):
+Lexical search (default):
 
 ```bash
 opencode mcp add fortran-mcp --global -- fortran-mcp
 ```
 
-Use semantic search:
+Semantic search:
 
 ```bash
 opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=semantic -- fortran-mcp
 ```
 
-Use hybrid search:
+Hybrid search:
 
 ```bash
 opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -- fortran-mcp
