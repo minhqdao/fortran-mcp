@@ -8,7 +8,8 @@
 #
 # See docs/docker.md for data modes, stdio use, and accepted Host headers.
 
-# Ubuntu 26.04 LTS pinned for reproducible builds.
+# Ubuntu 26.04 LTS base image. The tag and apt packages are mutable, so builds are not
+# bit-for-bit reproducible; pin the base image digest and packages if that is required.
 ARG UBUNTU_VERSION=26.04
 ARG UV_VERSION=0.13.9
 
