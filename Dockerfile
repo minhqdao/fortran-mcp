@@ -41,7 +41,7 @@ RUN uv sync --locked --no-dev --no-install-project --extra semantic
 # src/fortran_mcp/semantic.py (checked below); failing on any other revision keeps the notice
 # in docs/model-licenses/ accurate for the files actually redistributed.
 ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
-ARG EMBEDDING_MODEL_REPOSITORY=qdrant/bge-small-en-v1.5-onnx-q
+ARG EMBEDDING_MODEL_REPOSITORY=Qdrant/bge-small-en-v1.5-onnx-Q
 ARG EMBEDDING_MODEL_REVISION=aa8f8b060edb00e03bfdd08813a2949946c8ba55
 RUN set -eu; \
     python -c "import sys; from fastembed import TextEmbedding; TextEmbedding(sys.argv[1])" \

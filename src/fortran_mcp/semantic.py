@@ -32,7 +32,7 @@ DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
 # FastEmbed downloads the quantized ONNX port of DEFAULT_MODEL and offers no way to choose a
 # revision, so the cached revision is verified instead. Keep these in sync with
 # docs/model-licenses/ and the Dockerfile's EMBEDDING_MODEL_* build arguments.
-DEFAULT_MODEL_REPOSITORY = "qdrant/bge-small-en-v1.5-onnx-q"
+DEFAULT_MODEL_REPOSITORY = "Qdrant/bge-small-en-v1.5-onnx-Q"
 DEFAULT_MODEL_REVISION = "aa8f8b060edb00e03bfdd08813a2949946c8ba55"
 SEMANTIC_SCHEMA_VERSION = "2"
 RUNTIME_HINT = (

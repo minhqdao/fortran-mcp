@@ -29,7 +29,7 @@ from mcp.client.streamable_http import streamable_http_client
 IMAGE = os.environ.get("FORTRAN_MCP_DOCKER_IMAGE", "")
 # The image's default provider, chosen with --build-arg FORTRAN_MCP_SEARCH_PROVIDER.
 DEFAULT_PROVIDER = os.environ.get("FORTRAN_MCP_DOCKER_PROVIDER", "lexical")
-MODEL_CACHE = "/opt/fortran-mcp/models/models--qdrant--bge-small-en-v1.5-onnx-q"
+MODEL_CACHE = "/opt/fortran-mcp/models/models--Qdrant--bge-small-en-v1.5-onnx-Q"
 MODEL_NOTICE = "/usr/share/doc/fortran-mcp/model-licenses/bge-small-en-v1.5.txt"
 
 pytestmark = pytest.mark.skipif(
