@@ -17,10 +17,13 @@ from fortran_mcp.sources import load_registry
 mcp = MCPServer(
     "Fortran MCP",
     instructions=(
-        "Search the local cited corpus before answering Fortran questions. Use source, compiler, "
-        "version, or topic filters when applicability matters. Cite each result's URL and "
-        "distinguish normative, official, and community guidance. If relevant passages are absent, "
-        "state the coverage gap instead of inventing an answer."
+        "Search the local cited corpus before answering Fortran questions. Pass compiler, "
+        "fortran_version, version, source_id, or topic filters when the user's toolchain, target "
+        "standard, or document release is known. Cite each result's URL, mention its source "
+        "version when it may differ from the user's setup, and distinguish normative, official, "
+        "and community guidance. If relevant passages are absent, state the coverage gap instead "
+        "of inventing an answer. Read fortran-docs://chunks/{chunk_id} for an exact passage and "
+        "fortran-docs://sources for valid source IDs, versions, and topics."
     ),
 )
 
@@ -59,7 +62,21 @@ def search_fortran_docs(
     version: str | None = None,
     fortran_version: str | None = None,
 ) -> list[SearchResult]:
-    """Search cited Fortran docs; use applicability filters and cite returned URLs."""
+    """Search the cited local Fortran documentation corpus.
+
+    Returns ranked passages with a citation URL, source version and revision,
+    authority, topics, compiler and Fortran-standard tags, and a chunk ID that
+    can be read from fortran-docs://chunks/{chunk_id}.
+
+    Compiler and Fortran-standard filters only exclude sources tagged for a
+    different value; untagged sources stay eligible. Use source_id for one
+    document, compiler for the user's compiler, fortran_version for the target
+    standard ("Fortran 2018", "2018", and "F2018" are equivalent), version for a
+    specific source document release (a dotted family prefix such as "16.2"
+    matches "16.2.0"), and document_type, authority, or topic for the kind of
+    evidence wanted. Read fortran-docs://sources for valid source IDs, versions,
+    and topics.
+    """
     filtered = any(value is not None for value in (document_type, authority, topic))
     results = search_provider().search(
         query,
