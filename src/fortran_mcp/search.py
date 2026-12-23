@@ -291,6 +291,11 @@ def _fts_queries(query: str) -> tuple[str, str]:
     return " AND ".join(escaped), " OR ".join(escaped)
 
 
+def _normalize_fortran_version(value: str) -> str:
+    """Normalize standard names such as 'Fortran 2018', '2018', and 'F2018'."""
+    return re.sub(r"^(?:fortran[\s-]*|f[\s-]*(?=\d))", "", value.strip().casefold())
+
+
 def applicable_source_ids(
     *,
     source_id: str | None = None,
@@ -315,13 +320,20 @@ def applicable_source_ids(
         # versions that merely share a textual prefix ("1" for "16.2.0").
         return matches(value, expected) or value.casefold().startswith(expected.casefold() + ".")
 
+    def fortran_version_applicable(values: tuple[str, ...], expected: str) -> bool:
+        normalized = _normalize_fortran_version(expected)
+        return not values or any(_normalize_fortran_version(item) == normalized for item in values)
+
     return tuple(
         source.id
         for source in load_registry().sources
         if (source_id is None or source.id == source_id)
         and (compiler is None or applicable(source.compilers, compiler))
         and (version is None or version_applicable(source.version, version))
-        and (fortran_version is None or applicable(source.fortran_versions, fortran_version))
+        and (
+            fortran_version is None
+            or fortran_version_applicable(source.fortran_versions, fortran_version)
+        )
     )
 
 

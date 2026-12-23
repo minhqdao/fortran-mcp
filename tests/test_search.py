@@ -161,12 +161,15 @@ def test_search_filters_compiler_and_source_version(tmp_path: Path) -> None:
         search("OpenMP dependency", compiler="gfortran", index_path=index_path),
         search("OpenMP dependency", compiler="ifx", index_path=index_path),
         search("OpenMP dependency", fortran_version="Fortran 2018", index_path=index_path),
+        search("OpenMP dependency", fortran_version="2018", index_path=index_path),
     ):
         assert general[0].source_id == "fpm-0.13.0-docs"
 
-    # A source tagged for a standard matches that standard and no other.
-    assert search("team number", fortran_version="Fortran 2018", index_path=index_path)
+    # A source tagged for a standard matches canonical names and year shorthands.
+    for fortran_version in ("Fortran 2018", "fortran 2018", "2018", "F2018"):
+        assert search("team number", fortran_version=fortran_version, index_path=index_path)
     assert not search("team number", fortran_version="Fortran 2023", index_path=index_path)
+    assert not search("team number", fortran_version="2023", index_path=index_path)
 
     # A version family matches ("16.2" for "16.2.0"), an unrelated one does not.
     family = search("f2018 conformance", version="16.2", index_path=index_path)

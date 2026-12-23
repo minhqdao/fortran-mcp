@@ -11,7 +11,8 @@
   instead of silently mixing weights. The reviewed repository and revision live in
   `fortran_mcp.semantic`, and the Docker build cross-checks its model arguments against them.
 - Search filters no longer exclude sources that are untagged for a compiler or Fortran standard,
-  and `version` accepts a dotted family prefix (`16.2` matches `16.2.0`). This fixes empty
+  `version` accepts a dotted family prefix (`16.2` matches `16.2.0`), and `fortran_version`
+  accepts standard shorthands (`2018` and `F2018` match `Fortran 2018`). This fixes empty
   results for queries such as `compiler="ifx"` on general language questions.
 
 ## 0.2.0
