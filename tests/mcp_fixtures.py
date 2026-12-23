@@ -42,7 +42,7 @@ def assert_server_contract(
 ) -> None:
     """Assert the expected MCP surface and search behavior."""
     assert initialized.server_info.name == "Fortran MCP"
-    assert [tool.name for tool in tools.tools] == ["search_fortran_docs"]
+    assert [tool.name for tool in tools.tools] == ["search_fortran_docs", "read_fortran_chunk"]
     assert [str(resource.uri) for resource in resources.resources] == ["fortran-docs://sources"]
     assert len(templates.resource_templates) == 2
     assert result.is_error is False

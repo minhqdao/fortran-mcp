@@ -22,8 +22,8 @@ mcp = MCPServer(
         "standard, or document release is known. Cite each result's URL, mention its source "
         "version when it may differ from the user's setup, and distinguish normative, official, "
         "and community guidance. If relevant passages are absent, state the coverage gap instead "
-        "of inventing an answer. Read fortran-docs://chunks/{chunk_id} for an exact passage and "
-        "fortran-docs://sources for valid source IDs, versions, and topics."
+        "of inventing an answer. Use read_fortran_chunk (or fortran-docs://chunks/{chunk_id}) for "
+        "an exact passage and fortran-docs://sources for valid source IDs, versions, and topics."
     ),
 )
 
@@ -65,8 +65,8 @@ def search_fortran_docs(
     """Search the cited local Fortran documentation corpus.
 
     Returns ranked passages with a citation URL, source version and revision,
-    authority, topics, compiler and Fortran-standard tags, and a chunk ID that
-    can be read from fortran-docs://chunks/{chunk_id}.
+    authority, topics, compiler and Fortran-standard tags, and a chunk ID for
+    read_fortran_chunk or fortran-docs://chunks/{chunk_id}.
 
     Compiler and Fortran-standard filters only exclude sources tagged for a
     different value; untagged sources stay eligible. Use source_id for one
@@ -93,6 +93,16 @@ def search_fortran_docs(
         and (authority is None or result.authority == authority)
         and (topic is None or topic in result.topics)
     ][:limit]
+
+
+@mcp.tool()
+def read_fortran_chunk(chunk_id: str) -> SearchResult:
+    """Read one exact documentation passage by its chunk ID.
+
+    Search results include the chunk ID; use this to re-read a full passage
+    after context compaction or when you only have the ID at hand.
+    """
+    return search_provider().get_chunk(chunk_id)
 
 
 @mcp.resource(

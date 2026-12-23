@@ -166,9 +166,10 @@ uv run fortran-mcp-build gfortran-16.2.0-manual
 
 The MCP server exposes `search_fortran_docs`, which returns ranked passages with
 the source, version, authority, document type, topical facets, heading hierarchy,
-line range, and published documentation URL. Searches can be narrowed by source ID,
-document type, authority, topic, compiler, source version, or Fortran language
-version. For example, clients can combine `compiler="gfortran"` and
+line range, and published documentation URL, and `read_fortran_chunk`, which
+returns one exact passage by the chunk ID from a search result. Searches can be
+narrowed by source ID, document type, authority, topic, compiler, source version,
+or Fortran language version. For example, clients can combine `compiler="gfortran"` and
 `version="16.2.0"`. A Fortran language-version filter is intended for
 edition-specific sources, rather than as a claim that a compiler completely
 implements an edition. Applicability filters are resolved before ranking for

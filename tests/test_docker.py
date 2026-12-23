@@ -61,7 +61,7 @@ async def _assert_search_round_trip(session: ClientSession, provider: str) -> No
     initialized = await session.initialize()
     assert initialized.server_info.name == "Fortran MCP"
     tools = await session.list_tools()
-    assert [tool.name for tool in tools.tools] == ["search_fortran_docs"]
+    assert [tool.name for tool in tools.tools] == ["search_fortran_docs", "read_fortran_chunk"]
 
     found = _results(
         await session.call_tool(

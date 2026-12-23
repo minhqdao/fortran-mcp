@@ -23,7 +23,7 @@ def test_server_has_expected_name() -> None:
 def test_server_exposes_documentation_search() -> None:
     tools = asyncio.run(mcp.list_tools())
 
-    assert [tool.name for tool in tools] == ["search_fortran_docs"]
+    assert [tool.name for tool in tools] == ["search_fortran_docs", "read_fortran_chunk"]
 
 
 def test_server_exposes_source_and_chunk_resources() -> None:
@@ -95,10 +95,13 @@ def test_search_tool_uses_provider_contract(monkeypatch: Any) -> None:
             {"query": "query", "limit": 3, "source_id": "test-source"},
         )
     )
+    read = asyncio.run(mcp.call_tool("read_fortran_chunk", {"chunk_id": expected.chunk_id}))
     resource = asyncio.run(mcp.read_resource(f"fortran-docs://chunks/{expected.chunk_id}"))
 
     tool_result = cast("CallToolResult", searched)
+    read_result = cast("CallToolResult", read)
     assert tool_result.structured_content == {"result": [expected.model_dump(mode="json")]}
+    assert read_result.structured_content == expected.model_dump(mode="json")
     assert expected.chunk_id in next(iter(cast("Iterable[Any]", resource))).content
 
 
