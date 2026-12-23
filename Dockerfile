@@ -37,8 +37,9 @@ WORKDIR /src
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --extra semantic
 # Download the embedding model before copying the sources so code changes reuse this layer.
-# FastEmbed fetches the latest upstream revision; failing on any other revision keeps the
-# notice in docs/model-licenses/ accurate for the files actually redistributed.
+# The repository and revision mirror DEFAULT_MODEL_REPOSITORY / DEFAULT_MODEL_REVISION in
+# src/fortran_mcp/semantic.py (checked below); failing on any other revision keeps the notice
+# in docs/model-licenses/ accurate for the files actually redistributed.
 ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
 ARG EMBEDDING_MODEL_REPOSITORY=qdrant/bge-small-en-v1.5-onnx-q
 ARG EMBEDDING_MODEL_REVISION=aa8f8b060edb00e03bfdd08813a2949946c8ba55
@@ -50,7 +51,8 @@ RUN set -eu; \
     if [ "$revision" != "${EMBEDDING_MODEL_REVISION}" ]; then \
         echo "Expected ${EMBEDDING_MODEL_REPOSITORY} revision ${EMBEDDING_MODEL_REVISION}," \
             "downloaded $revision. Review its license, update docs/model-licenses/," \
-            "then EMBEDDING_MODEL_REVISION." >&2; \
+            "then these EMBEDDING_MODEL_* arguments and DEFAULT_MODEL_REPOSITORY /" \
+            "DEFAULT_MODEL_REVISION in src/fortran_mcp/semantic.py." >&2; \
         exit 1; \
     fi
 COPY README.md LICENSE ./
@@ -58,9 +60,14 @@ COPY src ./src
 COPY docs/sources.toml ./docs/sources.toml
 COPY docs/licenses ./docs/licenses
 RUN uv sync --locked --no-dev --no-editable --extra semantic
-# Fail the build if the server's default model differs from the baked-in one.
+# Fail the build if the pinned model or revision drifts from the server's constants.
 RUN HF_HUB_OFFLINE=1 python -c \
-        "from fortran_mcp.semantic import FastEmbedModel; FastEmbedModel().embed_query('fortran')" \
+        "import sys; from fortran_mcp.semantic import FastEmbedModel, DEFAULT_MODEL, \
+         DEFAULT_MODEL_REPOSITORY, DEFAULT_MODEL_REVISION; \
+         assert sys.argv[1:4] == [DEFAULT_MODEL, DEFAULT_MODEL_REPOSITORY, DEFAULT_MODEL_REVISION], \
+         'Dockerfile model args differ from semantic.py constants'; \
+         FastEmbedModel().embed_query('fortran')" \
+        "${EMBEDDING_MODEL}" "${EMBEDDING_MODEL_REPOSITORY}" "${EMBEDDING_MODEL_REVISION}" \
     && chmod -R a+rX,go-w /opt/fortran-mcp
 
 # Install or build the data in one stage chosen by a shell switch, not by FROM data-${ARG}:
