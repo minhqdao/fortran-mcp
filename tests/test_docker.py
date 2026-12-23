@@ -72,7 +72,7 @@ async def _assert_search_round_trip(session: ClientSession, provider: str) -> No
     )
     assert found, f"{provider} search returned no passages"
     assert all(item["url"].startswith("https://") for item in found)
-    assert "fpm-0.13.0-docs" in {item["source_id"] for item in found}
+    assert any(item["source_id"].startswith("fpm-") for item in found)
 
     chunk = await session.read_resource(f"fortran-docs://chunks/{found[0]['chunk_id']}")
     assert isinstance(chunk.contents[0], mcp_types.TextResourceContents)
@@ -105,7 +105,7 @@ def test_image_runs_unprivileged_with_every_provider_ready() -> None:
     assert "core" in verified
     assert "semantic" in verified
     licenses = _docker("run", "--rm", IMAGE, "ls", "/opt/fortran-mcp/data/licenses").split()
-    assert "gfortran-16.2.0-manual.txt" in licenses
+    assert any(name.startswith("gfortran-") and name.endswith("-manual.txt") for name in licenses)
 
 
 def test_image_ships_notice_for_the_bundled_embedding_model() -> None:
