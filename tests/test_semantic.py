@@ -240,3 +240,21 @@ def test_model_revision_check_matches_cached_ref(
     ref.write_bytes(b"\xff")
     with pytest.raises(SearchError, match="Could not read"):
         _verify_model_revision(DEFAULT_MODEL)
+
+
+def test_model_revision_check_finds_legacy_lowercase_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    legacy_cache = tmp_path / "legacy"
+    legacy_cache.mkdir()
+    monkeypatch.setenv("FASTEMBED_CACHE_PATH", str(legacy_cache))
+    folder = f"models--{DEFAULT_MODEL_REPOSITORY.replace('/', '--').lower()}"
+    ref = legacy_cache / folder / "refs" / "main"
+    ref.parent.mkdir(parents=True)
+    ref.write_text(DEFAULT_MODEL_REVISION + "\n", encoding="utf-8")
+
+    _verify_model_revision(DEFAULT_MODEL)
+
+    ref.write_text("0" * 40 + "\n", encoding="utf-8")
+    with pytest.raises(SearchError, match=DEFAULT_MODEL_REVISION):
+        _verify_model_revision(DEFAULT_MODEL)

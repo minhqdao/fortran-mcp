@@ -62,6 +62,24 @@ class EmbeddingModel(Protocol):
     def embed_query(self, text: str) -> Sequence[float]: ...
 
 
+def _cached_revision_ref(cache: Path) -> Path | None:
+    """Find the cached main ref, including FastEmbed's legacy lowercase cache directory."""
+    folder_name = f"models--{DEFAULT_MODEL_REPOSITORY.replace('/', '--')}"
+    candidates = [cache / folder_name]
+    try:
+        entries = list(cache.iterdir())
+    except OSError:
+        entries = []
+    for entry in entries:
+        if entry.is_dir() and entry.name.casefold() == folder_name.casefold():
+            candidates.append(entry)
+    for directory in candidates:
+        ref = directory / "refs" / "main"
+        if ref.exists():
+            return ref
+    return None
+
+
 def _verify_model_revision(model_name: str) -> None:
     """Fail if FastEmbed's cache holds a known different revision of the default model."""
     if model_name != DEFAULT_MODEL:
@@ -69,12 +87,12 @@ def _verify_model_revision(model_name: str) -> None:
     cache = Path(
         os.environ.get("FASTEMBED_CACHE_PATH") or Path(tempfile.gettempdir()) / "fastembed_cache"
     )
-    ref = cache / f"models--{DEFAULT_MODEL_REPOSITORY.replace('/', '--')}" / "refs" / "main"
-    try:
-        revision = ref.read_text(encoding="utf-8").strip()
-    except FileNotFoundError:
+    ref = _cached_revision_ref(cache)
+    if ref is None:
         # The cache layout belongs to FastEmbed; absence is not proof of different weights.
         return
+    try:
+        revision = ref.read_text(encoding="utf-8").strip()
     except (OSError, UnicodeError) as error:
         raise SearchError(f"Could not read the cached model revision at {ref}: {error}") from error
     if revision != DEFAULT_MODEL_REVISION:
