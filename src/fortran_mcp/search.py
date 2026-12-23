@@ -305,16 +305,23 @@ def applicable_source_ids(
     def matches(value: str, expected: str) -> bool:
         return value.casefold() == expected.casefold()
 
+    def applicable(values: tuple[str, ...], expected: str) -> bool:
+        # An untagged source is not specific to a compiler or standard, so a filter
+        # must not exclude it: only an explicit mismatch narrows the results.
+        return not values or any(matches(item, expected) for item in values)
+
+    def version_applicable(value: str, expected: str) -> bool:
+        # Accept a version family ("14" for "14.2.0") without matching unrelated
+        # versions that merely share a textual prefix ("1" for "16.2.0").
+        return matches(value, expected) or value.casefold().startswith(expected.casefold() + ".")
+
     return tuple(
         source.id
         for source in load_registry().sources
         if (source_id is None or source.id == source_id)
-        and (compiler is None or any(matches(item, compiler) for item in source.compilers))
-        and (version is None or matches(source.version, version))
-        and (
-            fortran_version is None
-            or any(matches(item, fortran_version) for item in source.fortran_versions)
-        )
+        and (compiler is None or applicable(source.compilers, compiler))
+        and (version is None or version_applicable(source.version, version))
+        and (fortran_version is None or applicable(source.fortran_versions, fortran_version))
     )
 
 

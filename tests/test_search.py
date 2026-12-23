@@ -60,6 +60,14 @@ def _index(tmp_path: Path) -> Path:
             source_id="gfortran-16.2.0-manual",
             revision="gcc-16.2.0",
         ),
+        _chunk(
+            "5" * 32,
+            headings=("TEAM_NUMBER",),
+            text="The TEAM_NUMBER intrinsic returns the team number of a coarray.",
+            path="manual/TEAM_NUMBER.md",
+            source_id="fortran-lang-intrinsics-reference",
+            revision="36d35714a4bc4e7d77183ecdfe09ed7107f3fff2",
+        ),
     ]
     chunk_dir = tmp_path / "chunks"
     chunk_dir.mkdir()
@@ -68,7 +76,7 @@ def _index(tmp_path: Path) -> Path:
         encoding="utf-8",
     )
     index_path = tmp_path / "search.db"
-    assert build_index(tmp_path, index_path) == 4
+    assert build_index(tmp_path, index_path) == 5
     return index_path
 
 
@@ -146,8 +154,24 @@ def test_search_filters_compiler_and_source_version(tmp_path: Path) -> None:
     assert [result.source_id for result in results] == ["gfortran-16.2.0-manual"]
     assert results[0].compilers == ("gfortran",)
     assert results[0].fortran_versions == ()
-    assert not search("f2018", fortran_version="Fortran 2018", index_path=index_path)
-    assert not search("f2018", compiler="ifx", index_path=index_path)
+
+    # An untagged source is not specific to a compiler or standard, so a filter
+    # must not starve it.
+    for general in (
+        search("OpenMP dependency", compiler="gfortran", index_path=index_path),
+        search("OpenMP dependency", compiler="ifx", index_path=index_path),
+        search("OpenMP dependency", fortran_version="Fortran 2018", index_path=index_path),
+    ):
+        assert general[0].source_id == "fpm-0.13.0-docs"
+
+    # A source tagged for a standard matches that standard and no other.
+    assert search("team number", fortran_version="Fortran 2018", index_path=index_path)
+    assert not search("team number", fortran_version="Fortran 2023", index_path=index_path)
+
+    # A version family matches ("16.2" for "16.2.0"), an unrelated one does not.
+    family = search("f2018 conformance", version="16.2", index_path=index_path)
+    assert family[0].source_id == "gfortran-16.2.0-manual"
+    assert not search("f2018 conformance", version="15.2.0", index_path=index_path)
     assert not search("f2018", compiler="gfortran", version="15.2.0", index_path=index_path)
 
 
