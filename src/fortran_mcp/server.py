@@ -20,10 +20,12 @@ mcp = MCPServer(
         "fortran_version, source_version, source_id, or topic filters when the user's toolchain, "
         "target standard, or document release is known. Cite each result's URL, mention its "
         "source version when it may differ from the user's setup, and distinguish normative, "
-        "official, and community guidance. If relevant passages are absent, state the coverage "
-        "gap instead of inventing an answer. Use read_fortran_chunk (or "
-        "fortran-docs://chunks/{chunk_id}) for an exact passage and fortran-docs://sources for "
-        "valid source IDs, source versions, and topics."
+        "official, and community guidance. If a result is specific to a compiler or Fortran "
+        "standard the user did not state, name that compiler or standard, or ask which the user "
+        "targets. If relevant passages are absent, state the coverage gap instead of inventing "
+        "an answer. Use read_fortran_chunk (or fortran-docs://chunks/{chunk_id}) for an exact "
+        "passage and fortran-docs://sources for valid source IDs, source versions, topics, "
+        "compilers, and Fortran standards."
     ),
 )
 
@@ -59,7 +61,7 @@ def search_fortran_docs(
     source_version for a specific source document release (a dotted family
     prefix such as "16.2" matches "16.2.0"), and document_type, authority, or
     topic for the kind of evidence wanted. Read fortran-docs://sources for valid
-    source IDs, source versions, and topics.
+    source IDs, source versions, topics, compilers, and Fortran standards.
     """
     filtered = any(value is not None for value in (document_type, authority, topic))
     results = search_provider().search(
