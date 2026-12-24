@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Renamed the `version` search filter to `source_version` (CLI `--source-version`) so source
   document releases are not confused with compiler or Fortran-standard versions.
