@@ -71,10 +71,10 @@ def test_search_tool_uses_provider_contract(monkeypatch: Any) -> None:
             limit: int = 5,
             source_id: str | None = None,
             compiler: str | None = None,
-            version: str | None = None,
+            source_version: str | None = None,
             fortran_version: str | None = None,
         ) -> tuple[SearchResult, ...]:
-            assert (query, limit, source_id, compiler, version, fortran_version) == (
+            assert (query, limit, source_id, compiler, source_version, fortran_version) == (
                 "query",
                 3,
                 "test-source",
@@ -134,11 +134,11 @@ def test_search_tool_filters_source_applicability(monkeypatch: Any) -> None:
             limit: int = 5,
             source_id: str | None = None,
             compiler: str | None = None,
-            version: str | None = None,
+            source_version: str | None = None,
             fortran_version: str | None = None,
         ) -> tuple[SearchResult, ...]:
             assert limit == 20
-            assert (compiler, version, fortran_version) == (
+            assert (compiler, source_version, fortran_version) == (
                 "gfortran",
                 "1",
                 "Fortran 2018",
@@ -156,7 +156,7 @@ def test_search_tool_filters_source_applicability(monkeypatch: Any) -> None:
                 "query": "build",
                 "topic": "build-system",
                 "compiler": "gfortran",
-                "version": "1",
+                "source_version": "1",
                 "fortran_version": "Fortran 2018",
             },
         )

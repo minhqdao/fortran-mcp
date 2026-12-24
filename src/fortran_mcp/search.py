@@ -81,7 +81,7 @@ class SearchProvider(Protocol):
         limit: int = 5,
         source_id: str | None = None,
         compiler: str | None = None,
-        version: str | None = None,
+        source_version: str | None = None,
         fortran_version: str | None = None,
     ) -> tuple[SearchResult, ...]: ...
 
@@ -101,7 +101,7 @@ class SQLiteSearchProvider:
         limit: int = 5,
         source_id: str | None = None,
         compiler: str | None = None,
-        version: str | None = None,
+        source_version: str | None = None,
         fortran_version: str | None = None,
     ) -> tuple[SearchResult, ...]:
         return search(
@@ -109,7 +109,7 @@ class SQLiteSearchProvider:
             limit=limit,
             source_id=source_id,
             compiler=compiler,
-            version=version,
+            source_version=source_version,
             fortran_version=fortran_version,
             index_path=self.index_path,
         )
@@ -300,11 +300,11 @@ def applicable_source_ids(
     *,
     source_id: str | None = None,
     compiler: str | None = None,
-    version: str | None = None,
+    source_version: str | None = None,
     fortran_version: str | None = None,
 ) -> tuple[str, ...] | None:
     """Resolve explicit applicability filters to registered source IDs."""
-    if all(value is None for value in (source_id, compiler, version, fortran_version)):
+    if all(value is None for value in (source_id, compiler, source_version, fortran_version)):
         return None
 
     def matches(value: str, expected: str) -> bool:
@@ -315,8 +315,8 @@ def applicable_source_ids(
         # must not exclude it: only an explicit mismatch narrows the results.
         return not values or any(matches(item, expected) for item in values)
 
-    def version_applicable(value: str, expected: str) -> bool:
-        # Accept a version family ("14" for "14.2.0") without matching unrelated
+    def source_version_applicable(value: str, expected: str) -> bool:
+        # Accept a source version family ("14" for "14.2.0") without matching unrelated
         # versions that merely share a textual prefix ("1" for "16.2.0").
         return matches(value, expected) or value.casefold().startswith(expected.casefold() + ".")
 
@@ -329,7 +329,7 @@ def applicable_source_ids(
         for source in load_registry().sources
         if (source_id is None or source.id == source_id)
         and (compiler is None or applicable(source.compilers, compiler))
-        and (version is None or version_applicable(source.version, version))
+        and (source_version is None or source_version_applicable(source.version, source_version))
         and (
             fortran_version is None
             or fortran_version_applicable(source.fortran_versions, fortran_version)
@@ -343,7 +343,7 @@ def search(
     limit: int = 5,
     source_id: str | None = None,
     compiler: str | None = None,
-    version: str | None = None,
+    source_version: str | None = None,
     fortran_version: str | None = None,
     index_path: Path = DEFAULT_INDEX_PATH,
 ) -> tuple[SearchResult, ...]:
@@ -358,7 +358,7 @@ def search(
     source_ids = applicable_source_ids(
         source_id=source_id,
         compiler=compiler,
-        version=version,
+        source_version=source_version,
         fortran_version=fortran_version,
     )
     if source_ids == ():

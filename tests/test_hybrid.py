@@ -42,10 +42,10 @@ class FakeProvider:
         limit: int = 5,
         source_id: str | None = None,
         compiler: str | None = None,
-        version: str | None = None,
+        source_version: str | None = None,
         fortran_version: str | None = None,
     ) -> tuple[SearchResult, ...]:
-        self.call = (query, limit, source_id, compiler, version, fortran_version)
+        self.call = (query, limit, source_id, compiler, source_version, fortran_version)
         return self.results[:limit]
 
     def get_chunk(self, chunk_id: str) -> SearchResult:
@@ -68,7 +68,7 @@ def test_hybrid_fusion_rewards_results_found_by_both_providers() -> None:
         limit=2,
         source_id="source",
         compiler="gfortran",
-        version="1",
+        source_version="1",
         fortran_version="Fortran 2018",
     )
 

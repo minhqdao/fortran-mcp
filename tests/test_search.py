@@ -147,7 +147,7 @@ def test_search_filters_compiler_and_source_version(tmp_path: Path) -> None:
     results = search(
         "f2018 conformance",
         compiler="GFORTRAN",
-        version="16.2.0",
+        source_version="16.2.0",
         index_path=index_path,
     )
 
@@ -171,11 +171,11 @@ def test_search_filters_compiler_and_source_version(tmp_path: Path) -> None:
     assert not search("team number", fortran_version="Fortran 2023", index_path=index_path)
     assert not search("team number", fortran_version="2023", index_path=index_path)
 
-    # A version family matches ("16.2" for "16.2.0"), an unrelated one does not.
-    family = search("f2018 conformance", version="16.2", index_path=index_path)
+    # A source version family matches ("16.2" for "16.2.0"), an unrelated one does not.
+    family = search("f2018 conformance", source_version="16.2", index_path=index_path)
     assert family[0].source_id == "gfortran-16.2.0-manual"
-    assert not search("f2018 conformance", version="15.2.0", index_path=index_path)
-    assert not search("f2018", compiler="gfortran", version="15.2.0", index_path=index_path)
+    assert not search("f2018 conformance", source_version="15.2.0", index_path=index_path)
+    assert not search("f2018", compiler="gfortran", source_version="15.2.0", index_path=index_path)
 
 
 def test_get_chunk_returns_an_exact_passage(tmp_path: Path) -> None:

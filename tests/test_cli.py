@@ -81,7 +81,7 @@ def test_cli_search_uses_configured_provider(monkeypatch: Any, capsys: CaptureFi
 
     monkeypatch.setattr("fortran_mcp.cli.create_search_provider", FakeProvider)
 
-    main(["search", "OpenMP", "--compiler", "gfortran"])
+    main(["search", "OpenMP", "--compiler", "gfortran", "--source-version", "16.2"])
 
     assert calls == [
         (
@@ -90,7 +90,7 @@ def test_cli_search_uses_configured_provider(monkeypatch: Any, capsys: CaptureFi
                 "limit": 5,
                 "source_id": None,
                 "compiler": "gfortran",
-                "version": None,
+                "source_version": "16.2",
                 "fortran_version": None,
             },
         )

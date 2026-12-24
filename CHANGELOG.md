@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+- Renamed the `version` search filter to `source_version` (CLI `--source-version`) so source
+  document releases are not confused with compiler or Fortran-standard versions.
 - Added `fortran-mcp search`, a terminal search command using the configured provider with
-  source, compiler, version, and Fortran-standard filters and optional JSON output.
+  source ID, compiler, source version, and Fortran-standard filters and optional JSON output.
 - Added a `read_fortran_chunk` MCP tool that returns one exact passage by the chunk ID from a
   search result, alongside the existing chunk resource.
 - Added a Dockerfile for an Ubuntu 26.04 image that serves every search provider offline, with
@@ -15,7 +17,7 @@
   instead of silently mixing weights. The reviewed repository and revision live in
   `fortran_mcp.semantic`, and the Docker build cross-checks its model arguments against them.
 - Search filters no longer exclude sources that are untagged for a compiler or Fortran standard,
-  `version` accepts a dotted family prefix (`16.2` matches `16.2.0`), and `fortran_version`
+  `source_version` accepts a dotted family prefix (`16.2` matches `16.2.0`), and `fortran_version`
   accepts standard shorthands (`2018` and `F2018` match `Fortran 2018`). This fixes empty
   results for queries such as `compiler="ifx"` on general language questions.
 

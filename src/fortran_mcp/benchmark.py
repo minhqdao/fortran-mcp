@@ -25,7 +25,7 @@ class BenchmarkCase(StrictModel):
     query: str = Field(min_length=1)
     source_filter: str | None = None
     compiler_filter: str | None = None
-    version_filter: str | None = None
+    source_version_filter: str | None = None
     fortran_version_filter: str | None = None
     expected_source: str | None = None
     expected_path: str | None = None
@@ -159,7 +159,7 @@ def run_benchmark(
             limit=limit,
             source_id=case.source_filter,
             compiler=case.compiler_filter,
-            version=case.version_filter,
+            source_version=case.source_version_filter,
             fortran_version=case.fortran_version_filter,
         )
         latency_ms = (time.perf_counter() - started) * 1_000

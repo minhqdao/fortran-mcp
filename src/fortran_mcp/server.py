@@ -17,12 +17,13 @@ mcp = MCPServer(
     "Fortran MCP",
     instructions=(
         "Search the local cited corpus before answering Fortran questions. Pass compiler, "
-        "fortran_version, version, source_id, or topic filters when the user's toolchain, target "
-        "standard, or document release is known. Cite each result's URL, mention its source "
-        "version when it may differ from the user's setup, and distinguish normative, official, "
-        "and community guidance. If relevant passages are absent, state the coverage gap instead "
-        "of inventing an answer. Use read_fortran_chunk (or fortran-docs://chunks/{chunk_id}) for "
-        "an exact passage and fortran-docs://sources for valid source IDs, versions, and topics."
+        "fortran_version, source_version, source_id, or topic filters when the user's toolchain, "
+        "target standard, or document release is known. Cite each result's URL, mention its "
+        "source version when it may differ from the user's setup, and distinguish normative, "
+        "official, and community guidance. If relevant passages are absent, state the coverage "
+        "gap instead of inventing an answer. Use read_fortran_chunk (or "
+        "fortran-docs://chunks/{chunk_id}) for an exact passage and fortran-docs://sources for "
+        "valid source IDs, source versions, and topics."
     ),
 )
 
@@ -42,7 +43,7 @@ def search_fortran_docs(
     authority: str | None = None,
     topic: str | None = None,
     compiler: str | None = None,
-    version: str | None = None,
+    source_version: str | None = None,
     fortran_version: str | None = None,
 ) -> list[SearchResult]:
     """Search the cited local Fortran documentation corpus.
@@ -54,11 +55,11 @@ def search_fortran_docs(
     Compiler and Fortran-standard filters only exclude sources tagged for a
     different value; untagged sources stay eligible. Use source_id for one
     document, compiler for the user's compiler, fortran_version for the target
-    standard ("Fortran 2018", "2018", and "F2018" are equivalent), version for a
-    specific source document release (a dotted family prefix such as "16.2"
-    matches "16.2.0"), and document_type, authority, or topic for the kind of
-    evidence wanted. Read fortran-docs://sources for valid source IDs, versions,
-    and topics.
+    standard ("Fortran 2018", "2018", and "F2018" are equivalent),
+    source_version for a specific source document release (a dotted family
+    prefix such as "16.2" matches "16.2.0"), and document_type, authority, or
+    topic for the kind of evidence wanted. Read fortran-docs://sources for valid
+    source IDs, source versions, and topics.
     """
     filtered = any(value is not None for value in (document_type, authority, topic))
     results = search_provider().search(
@@ -66,7 +67,7 @@ def search_fortran_docs(
         limit=20 if filtered else limit,
         source_id=source_id,
         compiler=compiler,
-        version=version,
+        source_version=source_version,
         fortran_version=fortran_version,
     )
     return [

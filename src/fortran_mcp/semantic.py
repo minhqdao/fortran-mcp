@@ -382,7 +382,7 @@ class SemanticSearchProvider:
         limit: int = 5,
         source_id: str | None = None,
         compiler: str | None = None,
-        version: str | None = None,
+        source_version: str | None = None,
         fortran_version: str | None = None,
     ) -> tuple[SearchResult, ...]:
         if not query.strip():
@@ -394,7 +394,7 @@ class SemanticSearchProvider:
         source_ids = applicable_source_ids(
             source_id=source_id,
             compiler=compiler,
-            version=version,
+            source_version=source_version,
             fortran_version=fortran_version,
         )
         if source_ids == ():

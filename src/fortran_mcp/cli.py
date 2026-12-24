@@ -47,7 +47,7 @@ def _search_parser() -> argparse.ArgumentParser:
     parser.add_argument("--limit", type=int, default=5, help="maximum passages to print")
     parser.add_argument("--source-id", help="restrict to one registered source")
     parser.add_argument("--compiler", help="restrict to a compiler, for example gfortran")
-    parser.add_argument("--version", help="restrict to a source version, for example 16.2")
+    parser.add_argument("--source-version", help="restrict to a source version, for example 16.2")
     parser.add_argument(
         "--fortran-version", help="restrict to a Fortran standard, for example 2018"
     )
@@ -62,7 +62,7 @@ def _search(options: argparse.Namespace) -> None:
             limit=options.limit,
             source_id=options.source_id,
             compiler=options.compiler,
-            version=options.version,
+            source_version=options.source_version,
             fortran_version=options.fortran_version,
         )
     except (SearchError, RuntimeError, ValueError) as error:

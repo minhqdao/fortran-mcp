@@ -58,14 +58,14 @@ class HybridSearchProvider:
         limit: int = 5,
         source_id: str | None = None,
         compiler: str | None = None,
-        version: str | None = None,
+        source_version: str | None = None,
         fortran_version: str | None = None,
     ) -> tuple[SearchResult, ...]:
         candidate_limit = min(20, max(10, limit * 2))
         filters = {
             "source_id": source_id,
             "compiler": compiler,
-            "version": version,
+            "source_version": source_version,
             "fortran_version": fortran_version,
         }
         lexical_results = self.lexical.search(query, limit=candidate_limit, **filters)
