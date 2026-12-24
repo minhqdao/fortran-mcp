@@ -1,5 +1,7 @@
 """Tests for the unified Fortran MCP command line."""
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -20,6 +22,95 @@ def test_cli_preserves_no_argument_stdio_behavior(monkeypatch: Any) -> None:
     assert calls == [((), {})]
 
 
+def test_cli_searches_the_configured_data_directory(
+    tmp_path: Path, monkeypatch: Any, capsys: CaptureFixture[str]
+) -> None:
+    from fortran_mcp.documents import DocumentChunk
+    from fortran_mcp.search import build_index
+
+    chunk = DocumentChunk(
+        id="a" * 32,
+        source_id="fpm-0.13.0-docs",
+        revision="5097350c24ea7b5ceec233714f5a2604f79d0c02",
+        path="pages/how-to/compute-pi-openmp.md",
+        headings=("Computing PI with OpenMP",),
+        line_start=17,
+        line_end=29,
+        text='Add the OpenMP metapackage with `dependencies.openmp = "*"`.',
+        sha256="b" * 64,
+    )
+    chunk_dir = tmp_path / "chunks"
+    chunk_dir.mkdir()
+    (chunk_dir / "fpm-0.13.0-docs.jsonl").write_text(
+        json.dumps(chunk.model_dump(mode="json")) + "\n", encoding="utf-8"
+    )
+    build_index(tmp_path)
+    monkeypatch.setenv("FORTRAN_MCP_DATA_DIR", str(tmp_path))
+
+    main(["search", "OpenMP dependency", "--limit", "1"])
+
+    output = capsys.readouterr().out
+    assert "Computing PI with OpenMP" in output
+    assert chunk.text in output
+
+    main(["search", "OpenMP dependency", "--json"])
+
+    payload = json.loads(capsys.readouterr().out)
+    assert [item["chunk_id"] for item in payload] == [chunk.id]
+
+
+def test_cli_search_reports_missing_data(
+    tmp_path: Path, monkeypatch: Any, capsys: CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("FORTRAN_MCP_DATA_DIR", str(tmp_path))
+
+    with pytest.raises(SystemExit) as exit_info:
+        main(["search", "OpenMP"])
+
+    assert exit_info.value.code == 1
+    assert "not installed" in capsys.readouterr().err
+
+
+def test_cli_search_uses_configured_provider(monkeypatch: Any, capsys: CaptureFixture[str]) -> None:
+    calls: list[tuple[str, dict[str, Any]]] = []
+
+    class FakeProvider:
+        def search(self, query: str, **filters: Any) -> tuple[Any, ...]:
+            calls.append((query, filters))
+            return ()
+
+    monkeypatch.setattr("fortran_mcp.cli.create_search_provider", FakeProvider)
+
+    main(["search", "OpenMP", "--compiler", "gfortran"])
+
+    assert calls == [
+        (
+            "OpenMP",
+            {
+                "limit": 5,
+                "source_id": None,
+                "compiler": "gfortran",
+                "version": None,
+                "fortran_version": None,
+            },
+        )
+    ]
+    assert capsys.readouterr().out.strip() == "No matching passages."
+
+
+def test_cli_search_reports_provider_error(monkeypatch: Any, capsys: CaptureFixture[str]) -> None:
+    def fail() -> Any:
+        raise RuntimeError("fastembed missing")
+
+    monkeypatch.setattr("fortran_mcp.cli.create_search_provider", fail)
+
+    with pytest.raises(SystemExit) as exit_info:
+        main(["search", "OpenMP"])
+
+    assert exit_info.value.code == 1
+    assert "fastembed missing" in capsys.readouterr().err
+
+
 def test_cli_routes_data_subcommands(monkeypatch: Any) -> None:
     calls: list[list[str]] = []
     monkeypatch.setattr("fortran_mcp.cli.data_cli.main", lambda args: calls.append(list(args)))
@@ -33,7 +124,7 @@ def test_cli_exposes_first_run_commands(capsys: CaptureFixture[str]) -> None:
     main(["--help"])
 
     output = capsys.readouterr().out
-    assert "{serve,data,doctor,source}" in output
+    assert "{serve,search,data,doctor,source}" in output
     assert "With no command, starts the stdio MCP server" in output
 
 

@@ -1,10 +1,13 @@
 """Unified user-facing command line for Fortran MCP."""
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 
 from fortran_mcp import data_cli, diagnostics, source_cli
+from fortran_mcp.providers import create_search_provider
+from fortran_mcp.search import SearchError
 
 
 def _port(value: str) -> int:
@@ -36,6 +39,51 @@ def _serve_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _search_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="fortran-mcp search", description="Search the installed Fortran documentation"
+    )
+    parser.add_argument("query", help="words or a question to search for")
+    parser.add_argument("--limit", type=int, default=5, help="maximum passages to print")
+    parser.add_argument("--source-id", help="restrict to one registered source")
+    parser.add_argument("--compiler", help="restrict to a compiler, for example gfortran")
+    parser.add_argument("--version", help="restrict to a source version, for example 16.2")
+    parser.add_argument(
+        "--fortran-version", help="restrict to a Fortran standard, for example 2018"
+    )
+    parser.add_argument("--json", action="store_true", help="print results as JSON")
+    return parser
+
+
+def _search(options: argparse.Namespace) -> None:
+    try:
+        results = create_search_provider().search(
+            options.query,
+            limit=options.limit,
+            source_id=options.source_id,
+            compiler=options.compiler,
+            version=options.version,
+            fortran_version=options.fortran_version,
+        )
+    except (SearchError, RuntimeError, ValueError) as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1) from error
+
+    if options.json:
+        print(json.dumps([result.model_dump(mode="json") for result in results], indent=2))
+        return
+    if not results:
+        print("No matching passages.")
+        return
+    for rank, result in enumerate(results, 1):
+        headings = " > ".join(result.headings) or result.path
+        print(f"{rank}. {result.source_title} {result.version} - {headings}")
+        print(f"   {result.url}")
+        print(f"   {result.path}:{result.line_start}-{result.line_end} ({result.authority.value})")
+        print(result.text.strip())
+        print()
+
+
 def _help_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fortran-mcp",
@@ -50,8 +98,11 @@ def _help_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "command",
         nargs="?",
-        choices=("serve", "data", "doctor", "source"),
-        help="serve MCP, manage data, check readiness, or manage reviewed sources",
+        choices=("serve", "search", "data", "doctor", "source"),
+        help=(
+            "serve MCP, search documentation, manage data, check readiness, "
+            "or manage reviewed sources"
+        ),
     )
     return parser
 
@@ -73,6 +124,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
     if arguments and arguments[0] == "source":
         source_cli.main(arguments[1:])
+        return
+    if arguments and arguments[0] == "search":
+        _search(_search_parser().parse_args(arguments[1:]))
         return
     if arguments and arguments[0] == "serve":
         options = _serve_parser().parse_args(arguments[1:])
