@@ -994,3 +994,73 @@ expected_source = "fortran-lang-package-index-additions"
 expected_path = "manual/data/package_index.yml"
 expected_heading = "Examples"
 expected_terms = ["Fortran patterns"]
+
+[[cases]]
+id = "flang-extensions-default"
+category = "paraphrase"
+query = "Which Fortran extensions and deleted legacy features does LLVM Flang accept by default?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Extensions.md"
+expected_heading = "Extensions, deletions, and legacy features supported by default"
+expected_terms = ["flang"]
+
+[[cases]]
+id = "flang-unsupported-extensions"
+category = "paraphrase"
+query = "Which Fortran extensions and legacy features does Flang deliberately not support?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Extensions.md"
+expected_heading = "Extensions and legacy features deliberately not supported"
+expected_terms = ["flang"]
+
+[[cases]]
+id = "flang-standards-support"
+category = "paraphrase"
+query = "Which Fortran standards including Fortran 2023 does LLVM Flang support?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/FortranStandardsSupport.md"
+expected_heading = "Fortran 2023"
+expected_terms = ["flang"]
+
+[[cases]]
+id = "flang-gfortran-options"
+category = "paraphrase"
+query = "How do Flang compiler options compare with gfortran?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/FlangDriver.md"
+expected_heading = "Comparison with GCC/GFortran"
+expected_terms = ["gfortran"]
+
+[[cases]]
+id = "flang-preprocessing"
+category = "paraphrase"
+query = "How does Flang handle Fortran preprocessing behavior?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Extensions.md"
+expected_heading = "Preprocessing behavior"
+expected_terms = ["preprocessing"]
+
+[[cases]]
+id = "flang-drivers"
+category = "paraphrase"
+query = "What is the difference between Flang's compiler driver, linker driver, and frontend driver?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/FlangDriver.md"
+expected_heading = "Flang drivers"
+expected_terms = ["frontend driver", "linker driver"]
+
+[[cases]]
+id = "flang-standard-violations"
+category = "paraphrase"
+query = "What intentional violations of the Fortran standard does LLVM Flang make?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Extensions.md"
+expected_heading = "Intentional violations of the standard"
+expected_terms = ["flang"]

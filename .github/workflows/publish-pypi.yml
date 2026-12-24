@@ -2,8 +2,8 @@ name: Publish PyPI package
 
 # Publishes the Python package to PyPI and nothing else. Documentation data is a
 # separate release (see publish-data.yml) because the two change on different
-# schedules: a code fix must not force a 23-source corpus rebuild and a new
-# data_version, and new documentation must not require a PyPI release.
+# schedules: a code fix must not force a corpus rebuild and a new data_version,
+# and new documentation must not require a PyPI release.
 #
 # Tag push is not covered by ci.yml, which only watches main and pull requests,
 # so the quality gates run again here.
