@@ -1,6 +1,5 @@
 """MCP server entry point."""
 
-import importlib.util
 import json
 import os
 import signal
@@ -10,8 +9,8 @@ from functools import cache
 from mcp.server import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
-from fortran_mcp.config import search_provider_name
-from fortran_mcp.search import SearchProvider, SearchResult, SQLiteSearchProvider
+from fortran_mcp.providers import create_search_provider
+from fortran_mcp.search import SearchProvider, SearchResult
 from fortran_mcp.sources import load_registry
 
 mcp = MCPServer(
@@ -30,24 +29,8 @@ mcp = MCPServer(
 
 @cache
 def search_provider() -> SearchProvider:
-    """Create the configured search backend."""
-    provider_name = search_provider_name()
-    lexical = SQLiteSearchProvider()
-    if provider_name == "lexical":
-        return lexical
-
-    from fortran_mcp.semantic import RUNTIME_HINT, SemanticSearchProvider
-
-    if importlib.util.find_spec("fastembed") is None:
-        raise RuntimeError(RUNTIME_HINT)
-
-    semantic = SemanticSearchProvider()
-    if provider_name == "semantic":
-        return semantic
-
-    from fortran_mcp.hybrid import HybridSearchProvider
-
-    return HybridSearchProvider(lexical, semantic)
+    """Create and cache the configured search backend."""
+    return create_search_provider()
 
 
 @mcp.tool()

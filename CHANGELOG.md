@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `fortran-mcp search`, a terminal search command using the configured provider with
+  source, compiler, version, and Fortran-standard filters and optional JSON output.
 - Added a `read_fortran_chunk` MCP tool that returns one exact passage by the chunk ID from a
   search result, alongside the existing chunk resource.
 - Added a Dockerfile for an Ubuntu 26.04 image that serves every search provider offline, with
