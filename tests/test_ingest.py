@@ -19,6 +19,7 @@ from fortran_mcp.ingest import (
     download,
     ingest_source,
 )
+from fortran_mcp.search import _citation_url
 from fortran_mcp.sources import Source, load_registry
 
 REGISTRY_PATH = Path(__file__).parents[1] / "docs" / "sources.toml"
@@ -531,7 +532,7 @@ Line folding
 
     record = ingest_source(source, tmp_path, downloader=lambda *_args: archive)
 
-    generated = tmp_path / f"raw/{source.id}/manual/fypp.md"
+    generated = tmp_path / f"raw/{source.id}/manual/fypp.rst"
     markdown = generated.read_text()
     assert record.converter == "fypp-rst"
     assert record.converter_version == "builtin fypp-rst 1"
@@ -539,6 +540,9 @@ Line folding
     assert "## Running" in markdown
     assert "```text\nfypp source.fpp source.f90\n```" in markdown
     assert "**Warning:**" in markdown
+    assert str(_citation_url(source, "manual/fypp.rst")) == (
+        f"https://github.com/aradi/fypp/blob/{source.revision}/docs/fypp.rst"
+    )
 
 
 def test_openmpi_ingestion_labels_modern_and_legacy_fortran_syntax(

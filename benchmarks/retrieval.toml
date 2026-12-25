@@ -825,7 +825,7 @@ id = "fypp-command-line"
 category = "exact"
 query = "fypp source.fpp source.f90"
 expected_source = "fypp-3.2-manual"
-expected_path = "manual/fypp.md"
+expected_path = "manual/fypp.rst"
 expected_heading = "Running"
 
 [[cases]]
@@ -833,7 +833,7 @@ id = "fypp-template-loop"
 category = "paraphrase"
 query = "Fypp for directive iterable loop variable every iteration"
 expected_source = "fypp-3.2-manual"
-expected_path = "manual/fypp.md"
+expected_path = "manual/fypp.rst"
 expected_heading = "for"
 
 [[cases]]
@@ -841,7 +841,7 @@ id = "fypp-include-path"
 category = "paraphrase"
 query = "Fypp include directive relative file lookup paths command line option"
 expected_source = "fypp-3.2-manual"
-expected_path = "manual/fypp.md"
+expected_path = "manual/fypp.rst"
 expected_heading = "include"
 
 [[cases]]
@@ -849,7 +849,7 @@ id = "fypp-line-folding-comments"
 category = "paraphrase"
 query = "Why can Fypp line folding make inline Fortran comments invalid inside generated macros?"
 expected_source = "fypp-3.2-manual"
-expected_path = "manual/fypp.md"
+expected_path = "manual/fypp.rst"
 expected_heading = "Line folding"
 
 [[cases]]
@@ -857,7 +857,7 @@ id = "fypp-line-number-markers"
 category = "paraphrase"
 query = "How can Fypp preserve original source line numbers in compiler error messages?"
 expected_source = "fypp-3.2-manual"
-expected_path = "manual/fypp.md"
+expected_path = "manual/fypp.rst"
 expected_heading = "Line numbering markers"
 
 [[cases]]

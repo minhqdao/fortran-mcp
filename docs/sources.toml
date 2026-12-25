@@ -565,14 +565,14 @@ document_paths = ["manual/**"]
 expected_document_count = 1
 homepage_url = "https://fypp.readthedocs.io/en/stable/"
 published_path_prefix = "manual"
-citation_base_url = "https://fypp.readthedocs.io/en/stable/"
-citation_format = "published-html"
+citation_base_url = "https://github.com/aradi/fypp/blob/b8dd58b946a0165a95f5630bfa8b45b1509d0dac/docs"
+citation_format = "source"
 converter = "fypp-rst"
 license = "BSD-2-Clause"
 license_url = "https://github.com/aradi/fypp/blob/b8dd58b946a0165a95f5630bfa8b45b1509d0dac/LICENSE.txt"
 redistribution = "redistributable"
 status = "approved"
-notes = "Complete compact official 3.2 manual. It fills Fypp language and Fortran-specific preprocessing gaps left by the existing fpm configuration and F2PY example material."
+notes = "Complete compact official 3.2 manual. It fills Fypp language and Fortran-specific preprocessing gaps left by the existing fpm configuration and F2PY example material. Citations point to the commit-pinned upstream docs/fypp.rst because the published Read the Docs fypp.html URL returns 404."
 
 [[sources]]
 id = "openmpi-5.0.10-fortran-reference"

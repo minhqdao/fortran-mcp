@@ -27,6 +27,10 @@ def test_project_registry_is_valid() -> None:
     registry.get("gnu-make-4.4.1-build-reference")
     fypp = registry.get("fypp-3.2-manual")
     assert fypp.expected_document_count == 1
+    assert fypp.citation_format == "source"
+    assert str(fypp.citation_base_url) == (
+        f"https://github.com/aradi/fypp/blob/{fypp.revision}/docs"
+    )
     fortitude = registry.get("fortitude-0.9.2-reference")
     assert fortitude.expected_document_count == 111
     codee = registry.get("codee-open-catalog-fortran-subset")

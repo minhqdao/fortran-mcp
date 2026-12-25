@@ -557,7 +557,8 @@ def _convert_fypp_rst(source: Source, root: Path) -> tuple[tuple[FileRecord, ...
     source_path = root / "docs/fypp.rst"
     if not source_path.is_file():
         raise IngestionError("Fypp manual is unavailable: docs/fypp.rst")
-    output_path = root / "manual/fypp.md"
+    # Keep the upstream .rst filename under manual/ so source-format citations map to docs/fypp.rst.
+    output_path = root / "manual/fypp.rst"
     output_path.parent.mkdir()
     output_path.write_text(
         _rst_to_markdown(source_path.read_text(encoding="utf-8")),
