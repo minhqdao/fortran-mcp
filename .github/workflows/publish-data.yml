@@ -14,6 +14,11 @@ name: Publish Data
 #
 # Data tags use the data- prefix so pushing them never triggers publish-pypi.yml,
 # which publishes on v*.
+#
+# After publishing the immutable data-<version> release, this workflow refreshes
+# the moving data-latest release tag with the same three assets. Server and
+# Dockerfile defaults read the catalog from data-latest, not from GitHub's
+# latest-release pointer, which moves to server releases without a catalog.
 
 on:
   workflow_dispatch:
@@ -165,3 +170,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release edit "data-${{ steps.inputs.outputs.data_version }}" --draft=false
+
+      - name: Update latest data pointer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view data-latest >/dev/null 2>&1; then
+            gh release create data-latest \
+              --latest=false \
+              --title "Fortran MCP latest data" \
+              --notes "Moving pointer to the most recent data release. Use a versioned data-* release for pinned installs."
+          fi
+          gh release upload data-latest \
+            dist/fortran-mcp-core.zip dist/fortran-mcp-semantic.zip \
+            --clobber
+          gh release upload data-latest dist/catalog.json --clobber
+
+      - name: Verify latest catalog pointer
+        run: |
+          set -euo pipefail
+          catalog="https://github.com/${{ github.repository }}/releases/download/data-latest/catalog.json"
+          rm -rf "$RUNNER_TEMP/latest-check"
+          uv run fortran-mcp data install core \
+            --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
+          uv run fortran-mcp data install semantic \
+            --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
+          uv run fortran-mcp data verify --data-dir "$RUNNER_TEMP/latest-check"

@@ -30,7 +30,7 @@ from fortran_mcp.sources import (
     load_registry,
 )
 
-DOWNLOAD_LIMIT = 128 * 1024 * 1024
+DOWNLOAD_LIMIT = 192 * 1024 * 1024
 FILE_LIMIT = 5 * 1024 * 1024
 TOTAL_CONTENT_LIMIT = 100 * 1024 * 1024
 ALLOWED_SUFFIXES = frozenset(

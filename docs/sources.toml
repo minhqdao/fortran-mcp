@@ -871,3 +871,85 @@ license_url = "https://github.com/fortran-lang/webpage/blob/36d35714a4bc4e7d7718
 redistribution = "redistributable"
 status = "approved"
 notes = "Secondary ecosystem index using the same pinned Fortran-lang revision as the other project references. The converter retains the 204 entries whose normalized repository URLs are absent from the pinned Beliavsky list and deterministically omits all 68 overlaps. The official index has community review criteria, but inclusion still is not a maintenance or compatibility guarantee."
+
+[[sources]]
+id = "llvm-flang-23.1.8-docs"
+title = "LLVM Flang documentation"
+publisher = "LLVM Project"
+document_type = "compiler-manual"
+authority = "official"
+topics = [
+  "compiler-options",
+  "language-extensions",
+  "legacy-code",
+  "openmp",
+  "preprocessing",
+  "compilation",
+]
+fortran_versions = []
+compilers = ["flang"]
+dialects = ["LLVM Flang"]
+version = "23.1.8"
+revision = "8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3"
+source_url = "https://github.com/llvm/llvm-project/tree/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/flang/docs"
+archive_url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+archive_root = "llvm-project-23.1.8.src"
+include_paths = [
+  "flang/docs/AssumedRank.md",
+  "flang/docs/Directives.md",
+  "flang/docs/DoConcurrent.md",
+  "flang/docs/Extensions.md",
+  "flang/docs/FAQ.md",
+  "flang/docs/FlangDriver.md",
+  "flang/docs/FortranFeatureHistory.md",
+  "flang/docs/FortranStandardsSupport.md",
+  "flang/docs/GettingStarted.md",
+  "flang/docs/Intrinsics.md",
+  "flang/docs/OpenMP-extensions.md",
+  "flang/docs/OpenMPSupport.md",
+  "flang/docs/OptionComparison.md",
+  "flang/docs/Overview.md",
+  "flang/docs/Preprocessing.md",
+  "flang/docs/Real16MathSupport.md",
+  "flang/docs/ReleaseNotes.md",
+  "flang/docs/Unsigned.md",
+  "flang/docs/index.md",
+]
+document_paths = [
+  "flang/docs/AssumedRank.md",
+  "flang/docs/Directives.md",
+  "flang/docs/DoConcurrent.md",
+  "flang/docs/Extensions.md",
+  "flang/docs/FAQ.md",
+  "flang/docs/FlangDriver.md",
+  "flang/docs/FortranFeatureHistory.md",
+  "flang/docs/FortranStandardsSupport.md",
+  "flang/docs/GettingStarted.md",
+  "flang/docs/Intrinsics.md",
+  "flang/docs/OpenMP-extensions.md",
+  "flang/docs/OpenMPSupport.md",
+  "flang/docs/OptionComparison.md",
+  "flang/docs/Overview.md",
+  "flang/docs/Preprocessing.md",
+  "flang/docs/Real16MathSupport.md",
+  "flang/docs/ReleaseNotes.md",
+  "flang/docs/Unsigned.md",
+  "flang/docs/index.md",
+]
+excluded_document_paths = [
+  "flang/docs/AssumedRank.md",
+  "flang/docs/FortranFeatureHistory.md",
+  "flang/docs/Intrinsics.md",
+  "flang/docs/OptionComparison.md",
+  "flang/docs/OpenMPSupport.md",
+]
+expected_document_count = 19
+homepage_url = "https://flang.llvm.org/"
+published_path_prefix = "flang/docs"
+citation_base_url = "https://flang.llvm.org/docs/"
+citation_format = "published-html"
+license = "Apache-2.0 WITH LLVM-exception"
+license_url = "https://llvm.org/LICENSE.txt"
+redistribution = "redistributable"
+status = "approved"
+notes = "User-facing Flang documentation from the pinned LLVM 23.1.8 release source archive; design documents, compiler internals, meeting notes, and generated command-line reference are not included. Excluded five measured retrieval-noise or duplicate files: OpenMPSupport.md is a feature-status table with internal test paths that dominated generic OpenMP queries, Intrinsics.md duplicates the Fortran-lang intrinsics reference, AssumedRank.md is a compiler-internals design note, OptionComparison.md is a large cross-compiler option table that outranked the gfortran manual on gfortran-specific queries, and FortranFeatureHistory.md is a general Fortran history cheat sheet with no Flang-specific value. Native Markdown is published as HTML at flang.llvm.org/docs."

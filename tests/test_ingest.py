@@ -84,6 +84,28 @@ def test_source_download_wraps_network_errors(monkeypatch: pytest.MonkeyPatch) -
         download("https://example.com/source.tar.gz", 1, 1024)
 
 
+@pytest.mark.parametrize("declared_size", [None, "2048"])
+def test_source_download_enforces_size_limit(
+    monkeypatch: pytest.MonkeyPatch, declared_size: str | None
+) -> None:
+    class Response:
+        headers = {} if declared_size is None else {"Content-Length": declared_size}
+
+        def read(self, amount: int) -> bytes:
+            return b"x" * amount
+
+        def __enter__(self) -> "Response":
+            return self
+
+        def __exit__(self, *_args: object) -> None:
+            return None
+
+    monkeypatch.setattr("fortran_mcp.ingest.urlopen", lambda *_args, **_kwargs: Response())
+
+    with pytest.raises(IngestionError, match="download exceeds 1024 bytes"):
+        download("https://example.com/source.tar.gz", 1, 1024)
+
+
 def test_beliavsky_package_ingestion_removes_only_redundant_toc(tmp_path: Path) -> None:
     source = _source_by_id("beliavsky-fortran-packages-list")
     entries = "\n\n".join(

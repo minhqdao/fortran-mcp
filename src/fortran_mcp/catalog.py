@@ -24,8 +24,10 @@ from fortran_mcp.sources import StrictModel
 
 CATALOG_SCHEMA_VERSION: Literal[2] = 2
 CATALOG_DOWNLOAD_LIMIT = 1024 * 1024
+# The data release workflow refreshes the moving data-latest release tag. GitHub's
+# releases/latest pointer moves to server releases, which carry no catalog asset.
 DEFAULT_CATALOG_URL = (
-    "https://github.com/minhqdao/fortran-mcp/releases/latest/download/catalog.json"
+    "https://github.com/minhqdao/fortran-mcp/releases/download/data-latest/catalog.json"
 )
 BundleRole = Literal["core", "semantic"]
 CatalogLocation = str | Path

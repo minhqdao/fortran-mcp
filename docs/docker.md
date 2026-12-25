@@ -19,9 +19,11 @@ To make semantic or hybrid search the image's default, build with
 reviewed retrieval benchmark; hybrid is better at returning nothing when the corpus does not cover
 a question.
 
-By default the build installs the published core and semantic bundles from the latest data
-release, verifying their checksums. Pin a specific release with
-`--build-arg FORTRAN_MCP_CATALOG=https://github.com/minhqdao/fortran-mcp/releases/download/<tag>/catalog.json`.
+By default the build installs the published core and semantic bundles from the current data
+release (`data-latest`, a moving tag refreshed by the data release workflow), verifying their
+checksums. Pin a specific release with
+`--build-arg FORTRAN_MCP_CATALOG=https://github.com/minhqdao/fortran-mcp/releases/download/<tag>/catalog.json`
+(for example `data-2026.10.2`).
 
 To build both indexes from the pinned sources in `docs/sources.toml` instead, as the data release
 workflow does:
