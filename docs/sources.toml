@@ -612,17 +612,21 @@ include_paths = [
   "examples/ring_usempif08.f90",
 ]
 document_paths = ["manual/**"]
-expected_document_count = 71
+expected_document_count = 72
 homepage_url = "https://docs.open-mpi.org/en/v5.0.10/"
 published_path_prefix = "manual"
 citation_base_url = "https://docs.open-mpi.org/en/v5.0.10/man-openmpi/man3/"
 citation_format = "published-html"
+citation_overrides = [
+  { path = "manual/hello_usempif08.f90", url = "https://github.com/open-mpi/ompi/blob/0d48030d410ae8f56790933135b28be1b3920ba1/examples/hello_usempif08.f90" },
+  { path = "manual/ring_usempif08.f90", url = "https://github.com/open-mpi/ompi/blob/0d48030d410ae8f56790933135b28be1b3920ba1/examples/ring_usempif08.f90" },
+]
 converter = "openmpi-fortran-rst"
 license = "BSD-3-Clause-Open-MPI"
 license_url = "https://github.com/open-mpi/ompi/blob/v5.0.10/LICENSE"
 redistribution = "redistributable"
 status = "approved"
-notes = "Curated standardized MPI routine semantics with the official mpi_f08, use mpi, and mpif.h-compatible Fortran signatures, plus the official Fortran 2008 hello and ring examples. Each routine keeps one shared explanation; C syntax and repeated error-handler boilerplate are excluded. mpi_f08 is labeled as the recommended interface, while older bindings are retained for understanding and migrating legacy code. This is an implementation reference, not the normative MPI standard."
+notes = "Curated standardized MPI routine semantics with the official mpi_f08, use mpi, and mpif.h-compatible Fortran signatures, plus the official Fortran 2008 hello and ring examples. Each routine keeps one shared explanation; C syntax and repeated error-handler boilerplate are excluded. mpi_f08 is labeled as the recommended interface, while older bindings are retained for understanding and migrating legacy code. The two converter-emitted example files use citation_overrides pointing to their commit-pinned upstream .f90 sources because no corresponding man3 HTML pages exist. This is an implementation reference, not the normative MPI standard."
 
 [[sources]]
 id = "fortitude-0.9.2-reference"

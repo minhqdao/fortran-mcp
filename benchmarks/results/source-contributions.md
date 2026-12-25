@@ -1,11 +1,11 @@
 # Source contribution report
 
-Measured 2026-12-25 against the 154-case lexical suite, including seven LLVM Flang and twelve
+Measured 2026-12-25 against the 155-case lexical suite, including seven LLVM Flang and twelve
 LFortran-specific questions plus one `compiler="lfortran"` filter canary, with the rendered
 chunk-size cap of 1,600 characters, expansion-aware literal-include sizing, and fence-preserving
 splits. The complete 25-source corpus contains 6,143 chunks, produces a 13,127,680-byte installed
-lexical index and a 3,989,284-byte compressed core bundle, and passes 139 cases. Baseline hit@10
-is 0.965, MRR is 0.800, and mean local query latency was 7.12 ms.
+lexical index and a 3,989,167-byte compressed core bundle, and passes 140 cases. Baseline hit@10
+is 0.966, MRR is 0.801, and mean local query latency was 7.24 ms.
 
 The reproducible command is:
 
@@ -27,31 +27,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 90 | 123668 | 274432 | 8 | 8 | 0 | 3 | 0 | 8.507 |
-| `cmake-4.4.0-fortran-docs` | 117 | 87485 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.868 |
-| `codee-open-catalog-fortran-subset` | 43 | 36296 | 98304 | 5 | 5 | 0 | 0 | 1 | 7.428 |
-| `fortitude-0.9.2-reference` | 488 | 205018 | 651264 | 8 | 8 | 0 | 4 | 5 | 7.195 |
-| `fortran-lang-best-practices` | 42 | 51321 | 110592 | 1 | 1 | 0 | 1 | 0 | 7.781 |
-| `fortran-lang-build-and-link-guide` | 59 | 84870 | 196608 | 1 | 1 | 0 | 1 | 2 | 6.873 |
-| `fortran-lang-floating-point-guide` | 6 | 7270 | 8192 | 1 | 1 | 0 | 0 | 0 | 7.197 |
-| `fortran-lang-fortran-95-reference` | 87 | 86002 | 208896 | 1 | 1 | 0 | 2 | 1 | 6.888 |
-| `fortran-lang-intrinsics-reference` | 533 | 503178 | 1552384 | 3 | 3 | 0 | 3 | 6 | 6.182 |
-| `fortran-lang-object-oriented-programming` | 63 | 78286 | 200704 | 1 | 1 | 0 | 2 | 2 | 7.617 |
-| `fortran-lang-package-index-additions` | 34 | 48831 | 110592 | 7 | 7 | 0 | 2 | 4 | 8.417 |
-| `fortran-lang-python-rosetta-stone` | 29 | 36808 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.257 |
-| `fortran-lang-quickstart` | 51 | 58384 | 131072 | 2 | 2 | 0 | 1 | 1 | 6.893 |
-| `fpm-0.13.0-docs` | 250 | 165636 | 442368 | 8 | 8 | 0 | 2 | 2 | 6.604 |
-| `fypp-3.2-manual` | 75 | 70231 | 180224 | 5 | 5 | 0 | 0 | 1 | 6.871 |
-| `gfortran-16.2.0-manual` | 817 | 732833 | 2256896 | 8 | 9 | 0 | 8 | 8 | 6.096 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80656 | 208896 | 5 | 5 | 0 | 1 | 1 | 6.822 |
-| `lfortran-0.71.0-docs` | 68 | 73730 | 176128 | 12 | 12 | 0 | 0 | 1 | 6.829 |
-| `llvm-flang-23.1.8-docs` | 200 | 213819 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.545 |
-| `numpy-2.5.2-f2py-docs` | 149 | 158662 | 397312 | 5 | 5 | 0 | 1 | 2 | 6.982 |
-| `old-fortran-programming-idioms` | 88 | 111756 | 278528 | 2 | 2 | 0 | 1 | 5 | 6.891 |
-| `openmp-6.0.1-fortran-examples` | 571 | 562106 | 1683456 | 5 | 5 | 0 | 5 | 5 | 6.255 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192877 | 704512 | 10 | 10 | 0 | 4 | 0 | 6.617 |
-| `prima-modernization-case-study` | 3 | 5303 | 4096 | 2 | 2 | 0 | 1 | 0 | 6.793 |
-| `stdlib-0.8.1-docs` | 1854 | 609927 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.774 |
+| `beliavsky-fortran-packages-list` | 90 | 123709 | 274432 | 8 | 8 | 0 | 3 | 0 | 7.349 |
+| `cmake-4.4.0-fortran-docs` | 117 | 87222 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.826 |
+| `codee-open-catalog-fortran-subset` | 43 | 36054 | 98304 | 5 | 5 | 0 | 0 | 1 | 6.726 |
+| `fortitude-0.9.2-reference` | 488 | 204891 | 651264 | 8 | 8 | 0 | 4 | 5 | 6.734 |
+| `fortran-lang-best-practices` | 42 | 51352 | 110592 | 1 | 1 | 0 | 1 | 0 | 7.212 |
+| `fortran-lang-build-and-link-guide` | 59 | 84755 | 196608 | 1 | 1 | 0 | 1 | 2 | 6.838 |
+| `fortran-lang-floating-point-guide` | 6 | 6965 | 8192 | 1 | 1 | 0 | 0 | 0 | 6.935 |
+| `fortran-lang-fortran-95-reference` | 87 | 85944 | 208896 | 1 | 1 | 0 | 2 | 1 | 6.703 |
+| `fortran-lang-intrinsics-reference` | 533 | 502990 | 1552384 | 3 | 3 | 0 | 3 | 6 | 6.316 |
+| `fortran-lang-object-oriented-programming` | 63 | 78125 | 200704 | 1 | 1 | 0 | 2 | 2 | 6.876 |
+| `fortran-lang-package-index-additions` | 34 | 48741 | 110592 | 7 | 7 | 0 | 2 | 4 | 6.925 |
+| `fortran-lang-python-rosetta-stone` | 29 | 36496 | 81920 | 1 | 1 | 0 | 0 | 0 | 6.836 |
+| `fortran-lang-quickstart` | 51 | 58405 | 131072 | 2 | 2 | 0 | 1 | 1 | 6.716 |
+| `fpm-0.13.0-docs` | 250 | 165569 | 442368 | 8 | 8 | 0 | 2 | 2 | 7.043 |
+| `fypp-3.2-manual` | 75 | 70947 | 180224 | 5 | 5 | 0 | 0 | 1 | 7.853 |
+| `gfortran-16.2.0-manual` | 817 | 732435 | 2256896 | 8 | 9 | 0 | 8 | 8 | 6.169 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80480 | 208896 | 5 | 5 | 0 | 1 | 1 | 6.787 |
+| `lfortran-0.71.0-docs` | 68 | 73666 | 176128 | 12 | 12 | 0 | 0 | 1 | 7.110 |
+| `llvm-flang-23.1.8-docs` | 200 | 213681 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.765 |
+| `numpy-2.5.2-f2py-docs` | 149 | 158556 | 397312 | 5 | 5 | 0 | 1 | 2 | 6.780 |
+| `old-fortran-programming-idioms` | 88 | 111635 | 278528 | 2 | 2 | 0 | 1 | 5 | 7.176 |
+| `openmp-6.0.1-fortran-examples` | 571 | 562811 | 1679360 | 5 | 5 | 0 | 5 | 5 | 6.108 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192760 | 704512 | 11 | 11 | 0 | 4 | 0 | 6.611 |
+| `prima-modernization-case-study` | 3 | 5308 | 4096 | 2 | 2 | 0 | 1 | 0 | 7.025 |
+| `stdlib-0.8.1-docs` | 1854 | 610590 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.839 |
 
 ## Unique cases
 
@@ -163,6 +163,7 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `openmpi-cartesian-shift`,
   `openmpi-derived-struct`,
   `openmpi-f08-hello`,
+  `openmpi-f08-ring`,
   `openmpi-file-view`,
   `openmpi-legacy-mpifh`,
   `openmpi-legacy-use-mpi`,
@@ -189,7 +190,7 @@ stdlib, also supply broad unique coverage.
 
 `llvm-flang-23.1.8-docs` was added to close a compiler-specific gap: `compiler="flang"` previously
 returned only untagged general docs. Its 19 stored Markdown files were narrowed to 14 chunked files
-(200 chunks, 213819 core bytes) by excluding five measured-noise or duplicate documents:
+(200 chunks, 213681 core bytes) by excluding five measured-noise or duplicate documents:
 `OpenMPSupport.md` tagged generic OpenMP queries with a repeated feature-status table containing
 internal test paths, `Intrinsics.md` duplicated the Fortran-lang intrinsics reference,
 `AssumedRank.md` is a compiler-internals design note, `OptionComparison.md` is a large
@@ -207,7 +208,7 @@ compiler-specific questions.
 `lfortran-0.71.0-docs` closes the equivalent gap for `compiler="lfortran"`. Six Markdown files are
 ingested from the commit pinned by lightweight tag v0.71.0 (78ac7d0); the auto-generated
 `progress.md` status table (38 chunks of test filenames under a stale 0.12.0 banner) is retained
-in ingestion but excluded from chunking, leaving five chunked files, 68 chunks, and 73730
+in ingestion but excluded from chunking, leaving five chunked files, 68 chunks, and 73666
 compressed core bytes. The initial draft's `language.md` (generic Fortran advocacy that ranked
 first on `fpm-create-project`), `index.md` (stale 2019 roadmap and hidden toctree blocks), and
 `array_of_special_types.md` (LLVM descriptor layout internals) were dropped, `installation.md`

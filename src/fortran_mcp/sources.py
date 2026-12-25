@@ -52,6 +52,13 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class CitationOverride(StrictModel):
+    """Exact citation URL for one synthesized document path."""
+
+    path: str = Field(min_length=1)
+    url: HttpUrl
+
+
 class Source(StrictModel):
     """A reviewed upstream documentation source."""
 
@@ -77,6 +84,7 @@ class Source(StrictModel):
     published_path_prefix: str
     citation_base_url: HttpUrl
     citation_format: Literal["published-html", "source"]
+    citation_overrides: tuple[CitationOverride, ...] = ()
     converter: Literal[
         "none",
         "texinfo",
@@ -116,6 +124,19 @@ class Source(StrictModel):
             entrypoint = PurePosixPath(self.converter_entrypoint)
             if entrypoint.is_absolute() or ".." in entrypoint.parts:
                 raise ValueError("converter entrypoint must be a safe relative path")
+        seen_override_paths: set[str] = set()
+        for override in self.citation_overrides:
+            candidate = PurePosixPath(override.path)
+            if (
+                "\\" in override.path
+                or candidate.is_absolute()
+                or ".." in candidate.parts
+                or candidate.as_posix() != override.path
+            ):
+                raise ValueError("citation override path must be a canonical safe relative path")
+            if override.path in seen_override_paths:
+                raise ValueError(f"duplicate citation override path: {override.path}")
+            seen_override_paths.add(override.path)
         return self
 
 

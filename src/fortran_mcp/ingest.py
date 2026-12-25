@@ -698,18 +698,17 @@ def _convert_openmpi_fortran_rst(source: Source, root: Path) -> tuple[tuple[File
         output_path.write_text(_rst_to_markdown(content), encoding="utf-8")
         records.append(_record_file(output_path, root))
 
-    examples = [root / "examples/hello_usempif08.f90", root / "examples/ring_usempif08.f90"]
-    if not all(path.is_file() for path in examples):
-        raise IngestionError("Open MPI Fortran 2008 examples are unavailable")
-    example_text = ["# Open MPI Fortran 2008 examples"]
-    for path in examples:
-        example_text.extend(
-            (f"## `{path.name}`", f"```fortran\n{path.read_text(encoding='utf-8').rstrip()}\n```")
+    for name in ("hello_usempif08.f90", "ring_usempif08.f90"):
+        path = root / "examples" / name
+        if not path.is_file():
+            raise IngestionError(f"Open MPI Fortran 2008 example is unavailable: {name}")
+        output_path = output_dir / name
+        output_path.write_text(
+            f"# {name}\n\n```fortran\n{path.read_text(encoding='utf-8').rstrip()}\n```\n",
+            encoding="utf-8",
         )
-    output_path = output_dir / "Fortran-2008-examples.md"
-    output_path.write_text("\n\n".join(example_text) + "\n", encoding="utf-8")
-    records.append(_record_file(output_path, root))
-    return tuple(records), "builtin openmpi-fortran-rst 2"
+        records.append(_record_file(output_path, root))
+    return tuple(records), "builtin openmpi-fortran-rst 3"
 
 
 CODEE_FORTRAN_GUIDELINES = ("PWR022", "PWR079", "PWR080", "PWR081", "PWD004")

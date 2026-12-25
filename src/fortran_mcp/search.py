@@ -141,6 +141,9 @@ def _result_from_row(row: tuple[Any, ...]) -> SearchResult:
 
 
 def _citation_url(source: Source, path: str) -> HttpUrl:
+    for override in source.citation_overrides:
+        if override.path == path:
+            return override.url
     relative = PurePosixPath(path)
     prefix = PurePosixPath(source.published_path_prefix)
     try:

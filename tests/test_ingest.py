@@ -549,7 +549,7 @@ def test_openmpi_ingestion_labels_modern_and_legacy_fortran_syntax(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     source = _source_by_id("openmpi-5.0.10-fortran-reference").model_copy(
-        update={"expected_document_count": 2}
+        update={"expected_document_count": 3}
     )
     monkeypatch.setattr("fortran_mcp.ingest.OPEN_MPI_FORTRAN_ROUTINES", ("MPI_Send",))
     archive = _archive(
@@ -599,7 +599,7 @@ Performs a blocking send.
     generated = tmp_path / f"raw/{source.id}/manual/MPI_Send.3.md"
     markdown = generated.read_text()
     assert record.converter == "openmpi-fortran-rst"
-    assert record.converter_version == "builtin openmpi-fortran-rst 2"
+    assert record.converter_version == "builtin openmpi-fortran-rst 3"
     assert "USE mpi_f08" in markdown
     assert "Recommended Fortran Syntax (mpi_f08)" in markdown
     assert "Legacy Fortran Syntax (use mpi or mpif.h)" in markdown
@@ -607,13 +607,21 @@ Performs a blocking send.
     assert "Performs a blocking send" in markdown
     assert "int MPI_Send" not in markdown
     assert "MPI_Send(buffer, 1, MPI_INT," not in markdown
+    assert (tmp_path / f"raw/{source.id}/manual/hello_usempif08.f90").is_file()
+    assert (tmp_path / f"raw/{source.id}/manual/ring_usempif08.f90").is_file()
+    assert str(_citation_url(source, "manual/hello_usempif08.f90")) == (
+        f"https://github.com/open-mpi/ompi/blob/{source.revision}/examples/hello_usempif08.f90"
+    )
+    assert str(_citation_url(source, "manual/ring_usempif08.f90")) == (
+        f"https://github.com/open-mpi/ompi/blob/{source.revision}/examples/ring_usempif08.f90"
+    )
 
 
 def test_openmpi_ingestion_expands_shared_routine_body(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     source = _source_by_id("openmpi-5.0.10-fortran-reference").model_copy(
-        update={"expected_document_count": 2}
+        update={"expected_document_count": 3}
     )
     monkeypatch.setattr("fortran_mcp.ingest.OPEN_MPI_FORTRAN_ROUTINES", ("MPI_Ibcast",))
     archive = _archive(

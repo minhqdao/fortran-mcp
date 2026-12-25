@@ -639,7 +639,16 @@ id = "openmpi-f08-hello"
 category = "paraphrase"
 query = "minimal Fortran mpi_f08 hello world initialize rank size finalize"
 expected_source = "openmpi-5.0.10-fortran-reference"
-expected_path = "manual/Fortran-2008-examples.md"
+expected_path = "manual/hello_usempif08.f90"
+
+[[cases]]
+id = "openmpi-f08-ring"
+category = "paraphrase"
+query = "Fortran mpi_f08 ring pass message around wrap around to rank zero mod"
+expected_source = "openmpi-5.0.10-fortran-reference"
+expected_path = "manual/ring_usempif08.f90"
+expected_heading = "ring_usempif08.f90"
+expected_terms = ["mpi_f08", "ring"]
 
 [[cases]]
 id = "openmpi-nonblocking-send"

@@ -31,6 +31,12 @@ def test_project_registry_is_valid() -> None:
     assert str(fypp.citation_base_url) == (
         f"https://github.com/aradi/fypp/blob/{fypp.revision}/docs"
     )
+    openmpi = registry.get("openmpi-5.0.10-fortran-reference")
+    assert openmpi.expected_document_count == 72
+    assert {override.path for override in openmpi.citation_overrides} == {
+        "manual/hello_usempif08.f90",
+        "manual/ring_usempif08.f90",
+    }
     fortitude = registry.get("fortitude-0.9.2-reference")
     assert fortitude.expected_document_count == 111
     codee = registry.get("codee-open-catalog-fortran-subset")
@@ -75,3 +81,25 @@ def test_registry_rejects_duplicate_source_ids() -> None:
 def test_citation_requires_a_location() -> None:
     with pytest.raises(ValidationError, match="citation requires"):
         CitationLocation()
+
+
+@pytest.mark.parametrize(
+    "paths",
+    [
+        ("manual/example.f90", "manual/example.f90"),
+        ("./manual/example.f90",),
+        ("manual//example.f90",),
+        ("manual\\example.f90",),
+        ("/manual/example.f90",),
+        ("manual/../example.f90",),
+    ],
+)
+def test_citation_overrides_reject_non_canonical_or_duplicate_paths(paths: tuple[str, ...]) -> None:
+    source = load_registry(REGISTRY_PATH).get("openmpi-5.0.10-fortran-reference")
+    data = source.model_dump(mode="json")
+    data["citation_overrides"] = [
+        {"path": path, "url": "https://example.com/source.f90"} for path in paths
+    ]
+
+    with pytest.raises(ValidationError):
+        type(source).model_validate(data)

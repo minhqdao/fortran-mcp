@@ -27,7 +27,9 @@ count, and focused converter tests.
 
 If a fetched document is generated navigation or other measured retrieval noise, list its exact
 converted path in `excluded_document_paths`. Keep exclusions narrow and explain the evidence in the
-registry notes; ingestion still preserves the document while chunk building omits it.
+registry notes; ingestion still preserves the document while chunk building omits it. If a
+converter-synthesized document has no corresponding published HTML page, add an exact
+`citation_overrides` entry mapping its converted path to a pinned upstream URL.
 
 Inspect the result in human- or machine-readable form:
 
