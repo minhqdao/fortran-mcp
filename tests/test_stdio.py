@@ -34,8 +34,7 @@ async def _exercise_server(working_directory: Path, *, catalog: Path | None = No
             "search_fortran_docs",
             {"query": "OpenMP dependency", "limit": 1},
         )
-
-    assert_server_contract(initialized, tools, resources, templates, result)
+        await assert_server_contract(session, initialized, tools, resources, templates, result)
 
 
 def test_stdio_server_round_trip(tmp_path: Path) -> None:

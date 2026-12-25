@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from mcp import ClientSession
 from mcp import types as mcp_types
 
 from fortran_mcp.documents import DocumentChunk
@@ -33,7 +34,8 @@ def prepare_index(data_dir: Path) -> None:
     build_index(data_dir)
 
 
-def assert_server_contract(
+async def assert_server_contract(
+    session: ClientSession,
     initialized: mcp_types.InitializeResult,
     tools: mcp_types.ListToolsResult,
     resources: mcp_types.ListResourcesResult,
@@ -48,3 +50,22 @@ def assert_server_contract(
     assert result.is_error is False
     assert result.structured_content is not None
     assert result.structured_content["result"][0]["chunk_id"] == OMP_CHUNK_ID
+
+    read = await session.call_tool("read_fortran_chunk", {"chunk_id": OMP_CHUNK_ID})
+    assert read.is_error is False
+    assert read.structured_content is not None
+    assert read.structured_content["chunk_id"] == OMP_CHUNK_ID
+
+    chunk = await session.read_resource(f"fortran-docs://chunks/{OMP_CHUNK_ID}")
+    assert isinstance(chunk.contents[0], mcp_types.TextResourceContents)
+    assert json.loads(chunk.contents[0].text)["chunk_id"] == OMP_CHUNK_ID
+
+    sources = await session.read_resource("fortran-docs://sources")
+    assert isinstance(sources.contents[0], mcp_types.TextResourceContents)
+    assert "fpm-0.13.0-docs" in {
+        source["id"] for source in json.loads(sources.contents[0].text)["sources"]
+    }
+
+    source = await session.read_resource("fortran-docs://sources/fpm-0.13.0-docs")
+    assert isinstance(source.contents[0], mcp_types.TextResourceContents)
+    assert json.loads(source.contents[0].text)["id"] == "fpm-0.13.0-docs"

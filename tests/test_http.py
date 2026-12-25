@@ -1,13 +1,17 @@
 """End-to-end MCP test over a real Streamable HTTP subprocess."""
 
 import asyncio
+import json
 import os
 import socket
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
+import pytest
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
@@ -62,12 +66,11 @@ async def _exercise_http_server(port: int) -> None:
             "search_fortran_docs",
             {"query": "OpenMP dependency", "limit": 1},
         )
-
-    assert_server_contract(initialized, tools, resources, templates, result)
+        await assert_server_contract(session, initialized, tools, resources, templates, result)
 
 
 def test_streamable_http_server_round_trip(tmp_path: Path) -> None:
-    """The server accepts MCP requests over Streamable HTTP on a dedicated port."""
+    """The server accepts MCP requests over Streamable HTTP and rejects foreign Host headers."""
     prepare_index(tmp_path / "data")
     port = _free_port()
 
@@ -93,6 +96,21 @@ def test_streamable_http_server_round_trip(tmp_path: Path) -> None:
         assert process.poll() is None, _server_failure_message(process)
         asyncio.run(_exercise_http_server(port))
         assert process.poll() is None, _server_failure_message(process)
+
+        rebinding = urllib.request.Request(
+            f"http://127.0.0.1:{port}/mcp",
+            data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"}).encode(),
+            headers={
+                "Host": "attacker.example",
+                "Accept": "application/json, text/event-stream",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        with pytest.raises(urllib.error.HTTPError) as rejected:
+            urllib.request.urlopen(rebinding, timeout=10)
+        rejected.value.close()
+        assert rejected.value.code == 421
     finally:
         process.terminate()
         try:
