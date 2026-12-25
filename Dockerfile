@@ -85,7 +85,9 @@ RUN HF_HUB_OFFLINE=1 python -c \
 # ingest extra, which is installed into /opt/ingest to keep it out of the runtime environment.
 FROM builder AS data
 ARG FORTRAN_MCP_DATA=release
-ARG FORTRAN_MCP_CATALOG=https://github.com/minhqdao/fortran-mcp/releases/latest/download/catalog.json
+# data-latest is the moving data pointer maintained by publish-data.yml; GitHub's
+# latest-release pointer moves to server releases and has no catalog asset.
+ARG FORTRAN_MCP_CATALOG=https://github.com/minhqdao/fortran-mcp/releases/download/data-latest/catalog.json
 ARG FORTRAN_MCP_DATA_VERSION=0000.00.0
 ARG TEXINFO_VERSION=7.3
 ARG TEXINFO_SHA256=51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e

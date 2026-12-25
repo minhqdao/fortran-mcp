@@ -149,9 +149,22 @@ def test_remote_catalog_resolves_and_verifies_relative_bundle_url(
     assert manifest.role == "core"
     assert requested == [
         DEFAULT_CATALOG_URL,
-        "https://github.com/minhqdao/fortran-mcp/releases/latest/download/fortran-mcp-core.zip",
+        DEFAULT_CATALOG_URL.removesuffix("catalog.json") + "fortran-mcp-core.zip",
     ]
     assert (destination / "fortran-mcp-core.db").is_file()
+
+
+def test_default_catalog_url_uses_moving_data_tag() -> None:
+    # GitHub's latest-release pointer moves to server releases, which have no catalog.
+    assert DEFAULT_CATALOG_URL == (
+        "https://github.com/minhqdao/fortran-mcp/releases/download/data-latest/catalog.json"
+    )
+    assert "/releases/latest/" not in DEFAULT_CATALOG_URL
+
+
+def test_dockerfile_catalog_default_matches_python_constant() -> None:
+    dockerfile = (Path(__file__).parents[1] / "Dockerfile").read_text(encoding="utf-8")
+    assert f"ARG FORTRAN_MCP_CATALOG={DEFAULT_CATALOG_URL}\n" in dockerfile
 
 
 def test_remote_semantic_install_fails_before_downloading_bundle(
