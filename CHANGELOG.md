@@ -5,6 +5,8 @@
 - Added LLVM Flang 23.1.8 documentation as a source tagged `compiler="flang"`, covering user-facing
   extensions, standards support, driver options, preprocessing, and directives. Raised the ingestion
   download limit from 128 MiB to 192 MiB to accommodate the pinned LLVM source archive.
+- Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
+  instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 
 ## 0.3.0
 

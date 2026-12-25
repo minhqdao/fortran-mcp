@@ -82,8 +82,10 @@ A catalog is a deterministic JSON discovery document for one data release. Its `
 the relative bundle path, compressed byte size, whole-archive SHA-256 checksum, and bundle ID.
 
 Catalog paths are relative to the catalog file and cannot escape its directory. The normal data
-command loads `catalog.json` from the latest GitHub Release over HTTPS; `--catalog` overrides it with
-another HTTPS URL or a local path. Remote paths resolve against the requested catalog URL; this lets
-GitHub redirect each named release asset independently through its download service.
+command loads `catalog.json` from the moving `data-latest` release tag over HTTPS; the data release
+workflow refreshes that tag after publishing each immutable `data-YYYY.MM.N` release, so server
+releases do not affect data installs. `--catalog` overrides the default with another HTTPS URL or a
+local path. Remote paths resolve against the requested catalog URL; this lets GitHub redirect each
+named release asset independently through its download service.
 Installation verifies the advertised archive size and whole-archive SHA-256, then verifies that the
 bundle ID matches the internal manifest before invoking normal installation.
