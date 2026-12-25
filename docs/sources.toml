@@ -953,3 +953,53 @@ license_url = "https://llvm.org/LICENSE.txt"
 redistribution = "redistributable"
 status = "approved"
 notes = "User-facing Flang documentation from the pinned LLVM 23.1.8 release source archive; design documents, compiler internals, meeting notes, and generated command-line reference are not included. Excluded five measured retrieval-noise or duplicate files: OpenMPSupport.md is a feature-status table with internal test paths that dominated generic OpenMP queries, Intrinsics.md duplicates the Fortran-lang intrinsics reference, AssumedRank.md is a compiler-internals design note, OptionComparison.md is a large cross-compiler option table that outranked the gfortran manual on gfortran-specific queries, and FortranFeatureHistory.md is a general Fortran history cheat sheet with no Flang-specific value. Native Markdown is published as HTML at flang.llvm.org/docs."
+
+[[sources]]
+id = "lfortran-0.71.0-docs"
+title = "LFortran documentation"
+publisher = "LFortran contributors"
+document_type = "compiler-manual"
+authority = "official"
+topics = [
+  "compilation",
+  "compiler-options",
+  "language-extensions",
+  "portability",
+  "preprocessing",
+  "strings",
+]
+fortran_versions = []
+compilers = ["lfortran"]
+dialects = ["LFortran"]
+version = "0.71.0"
+revision = "78ac7d0837b283abbc104dc477727ed1f7f98f57"
+source_url = "https://github.com/lfortran/lfortran/tree/78ac7d0837b283abbc104dc477727ed1f7f98f57/doc"
+archive_url = "https://github.com/lfortran/lfortran/archive/78ac7d0837b283abbc104dc477727ed1f7f98f57.tar.gz"
+archive_root = "lfortran-78ac7d0837b283abbc104dc477727ed1f7f98f57"
+include_paths = [
+  "doc/man/lfortran.md",
+  "doc/src/interactive_cells.md",
+  "doc/src/interactive_evaluation.md",
+  "doc/src/progress.md",
+  "doc/src/string_allocation.md",
+  "doc/src/usage.md",
+]
+document_paths = [
+  "doc/man/lfortran.md",
+  "doc/src/interactive_cells.md",
+  "doc/src/interactive_evaluation.md",
+  "doc/src/progress.md",
+  "doc/src/string_allocation.md",
+  "doc/src/usage.md",
+]
+excluded_document_paths = ["doc/src/progress.md"]
+expected_document_count = 6
+homepage_url = "https://lfortran.org/"
+published_path_prefix = "doc"
+citation_base_url = "https://github.com/lfortran/lfortran/blob/78ac7d0837b283abbc104dc477727ed1f7f98f57/doc"
+citation_format = "source"
+license = "BSD-3-Clause"
+license_url = "https://github.com/lfortran/lfortran/blob/78ac7d0837b283abbc104dc477727ed1f7f98f57/LICENSE"
+redistribution = "redistributable"
+status = "approved"
+notes = "User-facing LFortran documentation pinned to the immutable commit of lightweight tag v0.71.0; commit-pinned GitHub blob URLs are used for citations so links resolve to the ingested revision rather than moving documentation. Six files are ingested: usage.md, doc/man/lfortran.md, string_allocation.md, interactive_cells.md, and interactive_evaluation.md are chunked, while progress.md (an auto-generated compiler-tester table with test filenames and a stale 0.12.0 version banner) is excluded from chunking. The two interactive pages sit under upstream's Developer's Guide toctree but supply unique user-facing cell-redefinition and %% inspection-magic semantics and added zero pre-existing pass losses or extra semantic top-10 appearances beyond usage.md plus man/lfortran.md. Not ingested: compiler-internals and design notes (design.md, gpu_offloading.md which self-identifies as a design document with known divergences, gpu_optimization_passes.md, asr/, passes/, llvm/), contributor build/test guides (installation.md, contributing.md, jupyterlite.md), notebooks, and buggy intrinsic duplicates of the Fortran-lang reference. Initial-draft files language.md (generic Fortran advocacy that took rank 1 on fpm-create-project), index.md (2019 roadmap plus hidden toctree navigation blocks), and array_of_special_types.md (LLVM descriptor layout internals) were dropped after measurement. installation.md was measured and rejected (+48 chunks and a rank-1 lexical hit on negative-netcdf-filters for one conda-install question); doc/man/lfortran.md was added because usage.md omits flags such as -fdefault-real-8, --show-ast, and --stack-arrays."

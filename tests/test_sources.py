@@ -14,7 +14,7 @@ def test_project_registry_is_valid() -> None:
     registry = load_registry(REGISTRY_PATH)
 
     assert registry.schema_version == 1
-    assert len(registry.sources) == 24
+    assert len(registry.sources) == 25
     # Spot-check key properties of specific sources by ID, not by position.
     registry.get("fpm-0.13.0-docs")
     gfortran = registry.get("gfortran-16.2.0-manual")
@@ -40,6 +40,13 @@ def test_project_registry_is_valid() -> None:
     assert flang.compilers == ("flang",)
     assert flang.expected_document_count == 19
     assert len(flang.excluded_document_paths) == 5
+    lfortran = registry.get("lfortran-0.71.0-docs")
+    assert lfortran.compilers == ("lfortran",)
+    assert lfortran.expected_document_count == 6
+    assert lfortran.excluded_document_paths == ("doc/src/progress.md",)
+    assert lfortran.citation_format == "source"
+    assert lfortran.published_path_prefix == "doc"
+    assert "doc/man/lfortran.md" in lfortran.document_paths
 
 
 def test_registry_get_missing_id_raises_keyerror() -> None:
