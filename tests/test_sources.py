@@ -16,7 +16,8 @@ def test_project_registry_is_valid() -> None:
     assert registry.schema_version == 1
     assert len(registry.sources) == 25
     # Spot-check key properties of specific sources by ID, not by position.
-    registry.get("fpm-0.13.0-docs")
+    fpm = registry.get("fpm-0.13.0-docs")
+    assert fpm.excluded_document_paths == ("pages/conf.py",)
     gfortran = registry.get("gfortran-16.2.0-manual")
     assert gfortran.expected_document_count == 485
     assert gfortran.excluded_document_paths == ("manual/Keyword-Index.md",)

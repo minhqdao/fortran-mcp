@@ -22,6 +22,7 @@ include_paths = [
 document_paths = [
   "pages/**",
 ]
+excluded_document_paths = ["pages/conf.py"]
 homepage_url = "https://fpm.fortran-lang.org/"
 published_path_prefix = "pages"
 citation_base_url = "https://fpm.fortran-lang.org/"
@@ -30,7 +31,7 @@ license = "MIT"
 license_url = "https://github.com/fortran-lang/fpm-docs/blob/5097350c24ea7b5ceec233714f5a2604f79d0c02/LICENSE"
 redistribution = "redistributable"
 status = "approved"
-notes = "English website sources pinned after the fpm 0.13.0 release; generated API docs are separate."
+notes = "English website sources pinned after the fpm 0.13.0 release; generated API docs are separate. pages/conf.py is excluded from chunking because Sphinx build configuration was indexed as noise and cited to a nonexistent conf.html."
 
 [[sources]]
 id = "stdlib-0.8.1-docs"

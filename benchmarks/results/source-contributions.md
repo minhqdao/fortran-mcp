@@ -3,9 +3,9 @@
 Measured 2026-12-25 against the 154-case lexical suite, including seven LLVM Flang and twelve
 LFortran-specific questions plus one `compiler="lfortran"` filter canary, with the rendered
 chunk-size cap of 1,600 characters, expansion-aware literal-include sizing, and fence-preserving
-splits. The complete 25-source corpus contains 6,145 chunks, produces a 13,131,776-byte installed
-lexical index and a 3,991,310-byte compressed core bundle, and passes 139 cases. Baseline hit@10
-is 0.965, MRR is 0.800, and mean local query latency was 7.03 ms.
+splits. The complete 25-source corpus contains 6,143 chunks, produces a 13,123,584-byte installed
+lexical index and a 3,989,074-byte compressed core bundle, and passes 139 cases. Baseline hit@10
+is 0.965, MRR is 0.800, and mean local query latency was 7.01 ms.
 
 The reproducible command is:
 
@@ -27,31 +27,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 90 | 121545 | 270336 | 8 | 8 | 0 | 3 | 0 | 6.772 |
-| `cmake-4.4.0-fortran-docs` | 117 | 84342 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.770 |
-| `codee-open-catalog-fortran-subset` | 43 | 35658 | 90112 | 5 | 5 | 0 | 0 | 1 | 6.984 |
-| `fortitude-0.9.2-reference` | 488 | 204291 | 651264 | 8 | 8 | 0 | 4 | 5 | 6.987 |
-| `fortran-lang-best-practices` | 42 | 48336 | 110592 | 1 | 1 | 0 | 1 | 0 | 6.789 |
-| `fortran-lang-build-and-link-guide` | 59 | 83591 | 192512 | 1 | 1 | 0 | 1 | 2 | 6.768 |
-| `fortran-lang-floating-point-guide` | 6 | 4573 | 8192 | 1 | 1 | 0 | 0 | 0 | 6.859 |
-| `fortran-lang-fortran-95-reference` | 87 | 83317 | 200704 | 1 | 1 | 0 | 2 | 1 | 7.112 |
-| `fortran-lang-intrinsics-reference` | 533 | 503191 | 1548288 | 3 | 3 | 0 | 3 | 6 | 6.255 |
-| `fortran-lang-object-oriented-programming` | 63 | 79841 | 200704 | 1 | 1 | 0 | 2 | 2 | 6.775 |
-| `fortran-lang-package-index-additions` | 34 | 50353 | 110592 | 7 | 7 | 0 | 2 | 4 | 6.790 |
-| `fortran-lang-python-rosetta-stone` | 29 | 33783 | 77824 | 1 | 1 | 0 | 0 | 0 | 6.845 |
-| `fortran-lang-quickstart` | 51 | 56241 | 131072 | 2 | 2 | 0 | 1 | 1 | 6.785 |
-| `fpm-0.13.0-docs` | 252 | 167895 | 450560 | 8 | 8 | 0 | 2 | 2 | 6.653 |
-| `fypp-3.2-manual` | 75 | 69934 | 167936 | 5 | 5 | 0 | 0 | 1 | 7.071 |
-| `gfortran-16.2.0-manual` | 817 | 732660 | 2252800 | 8 | 9 | 0 | 8 | 8 | 5.977 |
-| `gnu-make-4.4.1-build-reference` | 64 | 81726 | 208896 | 5 | 5 | 0 | 1 | 1 | 6.787 |
-| `lfortran-0.71.0-docs` | 68 | 78186 | 176128 | 12 | 12 | 0 | 0 | 1 | 6.767 |
-| `llvm-flang-23.1.8-docs` | 200 | 215538 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.631 |
-| `numpy-2.5.2-f2py-docs` | 149 | 160694 | 393216 | 5 | 5 | 0 | 1 | 2 | 6.738 |
-| `old-fortran-programming-idioms` | 88 | 113391 | 270336 | 2 | 2 | 0 | 1 | 5 | 6.776 |
-| `openmp-6.0.1-fortran-examples` | 571 | 564345 | 1683456 | 5 | 5 | 0 | 5 | 5 | 6.171 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 195145 | 704512 | 10 | 10 | 0 | 4 | 0 | 6.882 |
-| `prima-modernization-case-study` | 3 | 7081 | 4096 | 2 | 2 | 0 | 1 | 0 | 6.889 |
-| `stdlib-0.8.1-docs` | 1854 | 611554 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.754 |
+| `beliavsky-fortran-packages-list` | 90 | 123689 | 274432 | 8 | 8 | 0 | 3 | 0 | 6.845 |
+| `cmake-4.4.0-fortran-docs` | 117 | 87492 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.892 |
+| `codee-open-catalog-fortran-subset` | 43 | 36333 | 98304 | 5 | 5 | 0 | 0 | 1 | 6.937 |
+| `fortitude-0.9.2-reference` | 488 | 205081 | 651264 | 8 | 8 | 0 | 4 | 5 | 6.630 |
+| `fortran-lang-best-practices` | 42 | 51274 | 110592 | 1 | 1 | 0 | 1 | 0 | 6.976 |
+| `fortran-lang-build-and-link-guide` | 59 | 84825 | 196608 | 1 | 1 | 0 | 1 | 2 | 6.939 |
+| `fortran-lang-floating-point-guide` | 6 | 7283 | 8192 | 1 | 1 | 0 | 0 | 0 | 7.302 |
+| `fortran-lang-fortran-95-reference` | 87 | 85981 | 208896 | 1 | 1 | 0 | 2 | 1 | 7.215 |
+| `fortran-lang-intrinsics-reference` | 533 | 503131 | 1552384 | 3 | 3 | 0 | 3 | 6 | 6.257 |
+| `fortran-lang-object-oriented-programming` | 63 | 78295 | 200704 | 1 | 1 | 0 | 2 | 2 | 7.282 |
+| `fortran-lang-package-index-additions` | 34 | 48826 | 110592 | 7 | 7 | 0 | 2 | 4 | 7.147 |
+| `fortran-lang-python-rosetta-stone` | 29 | 36856 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.275 |
+| `fortran-lang-quickstart` | 51 | 58362 | 131072 | 2 | 2 | 0 | 1 | 1 | 7.176 |
+| `fpm-0.13.0-docs` | 250 | 165659 | 442368 | 8 | 8 | 0 | 2 | 2 | 6.733 |
+| `fypp-3.2-manual` | 75 | 70021 | 176128 | 5 | 5 | 0 | 0 | 1 | 6.838 |
+| `gfortran-16.2.0-manual` | 817 | 732878 | 2256896 | 8 | 9 | 0 | 8 | 8 | 6.104 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80631 | 208896 | 5 | 5 | 0 | 1 | 1 | 7.194 |
+| `lfortran-0.71.0-docs` | 68 | 73721 | 176128 | 12 | 12 | 0 | 0 | 1 | 6.854 |
+| `llvm-flang-23.1.8-docs` | 200 | 213861 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.597 |
+| `numpy-2.5.2-f2py-docs` | 149 | 160193 | 401408 | 5 | 5 | 0 | 1 | 2 | 7.015 |
+| `old-fortran-programming-idioms` | 88 | 111745 | 278528 | 2 | 2 | 0 | 1 | 5 | 7.303 |
+| `openmp-6.0.1-fortran-examples` | 571 | 562108 | 1683456 | 5 | 5 | 0 | 5 | 5 | 6.518 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192913 | 704512 | 10 | 10 | 0 | 4 | 0 | 7.493 |
+| `prima-modernization-case-study` | 3 | 5311 | 4096 | 2 | 2 | 0 | 1 | 0 | 6.901 |
+| `stdlib-0.8.1-docs` | 1854 | 609917 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.884 |
 
 ## Unique cases
 
