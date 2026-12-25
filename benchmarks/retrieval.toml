@@ -1064,3 +1064,129 @@ expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/Extensions.md"
 expected_heading = "Intentional violations of the standard"
 expected_terms = ["flang"]
+
+[[cases]]
+id = "lfortran-type-inference"
+category = "paraphrase"
+query = "How does LFortran's := type inference extension work and how do I silence its warning?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Type Inference with `:="
+expected_terms = ["--infer", "not standard"]
+
+[[cases]]
+id = "lfortran-standards"
+category = "paraphrase"
+query = "Which Fortran standards does LFortran support and which --std mode is the default?"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Standards"
+expected_terms = ["--std=f23", "--std=lf"]
+
+[[cases]]
+id = "lfortran-formatting"
+category = "paraphrase"
+query = "How do I format Fortran source files in place with LFortran and set the indentation width?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Formatting Fortran source files"
+expected_terms = ["lfortran fmt", "--spaces"]
+
+[[cases]]
+id = "lfortran-differences"
+category = "paraphrase"
+query = "How does LFortran's print leading-space behavior and -flto support differ from GNU Fortran?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Differences from other compilers"
+expected_terms = ["--print-leading-space", "-flto"]
+
+[[cases]]
+id = "lfortran-fast-safe-checks"
+category = "paraphrase"
+query = "How do I turn on LFortran optimizations while keeping runtime array bounds checks?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Compiler feature selections"
+expected_terms = ["--fast-safe", "--array-bounds-checking"]
+
+[[cases]]
+id = "lfortran-c-compiler-override"
+category = "paraphrase"
+query = "How can I override the C compiler used by LFortran's C backend for LFortran alone?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/usage.md"
+expected_heading = "Selecting the C Compiler"
+expected_terms = ["LFORTRAN_CC", "--backend=c"]
+
+[[cases]]
+id = "lfortran-f-default-real8"
+category = "exact"
+query = "-fdefault-real-8"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/man/lfortran.md"
+expected_heading = "OPTIONS"
+expected_terms = ["-fdefault-real-8", "-fPIC"]
+
+[[cases]]
+id = "lfortran-no-color"
+category = "paraphrase"
+query = "How does the NO_COLOR environment variable control colored diagnostics and AST output in LFortran?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/man/lfortran.md"
+expected_heading = "OPTIONS"
+expected_terms = ["NO_COLOR", "--color=never"]
+
+[[cases]]
+id = "lfortran-gpu-fallback"
+category = "paraphrase"
+query = "When does LFortran run a GPU loop on the CPU with a warning instead of failing compilation?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/man/lfortran.md"
+expected_heading = "OPTIONS"
+expected_terms = ["--gpu-allow-cpu-fallback"]
+
+[[cases]]
+id = "lfortran-cell-shadowing"
+category = "paraphrase"
+query = "If I redefine a function in a later LFortran notebook cell, do earlier cells call the new version?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/interactive_cells.md"
+expected_terms = ["shadow"]
+
+[[cases]]
+id = "lfortran-cell-magics"
+category = "paraphrase"
+query = "Which cell magic commands inspect AST, ASR, or LLVM IR in an LFortran notebook without running the cell?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/interactive_evaluation.md"
+expected_terms = ["%%showasr", "%%showllvm"]
+
+[[cases]]
+id = "lfortran-string-allocation"
+category = "paraphrase"
+query = "Does LFortran allow zero-length allocatable strings and copying from an unallocated string?"
+compiler_filter = "lfortran"
+expected_source = "lfortran-0.71.0-docs"
+expected_path = "doc/src/string_allocation.md"
+expected_heading = "General Rules"
+expected_terms = ["character(0)", "unallocated"]
+
+[[cases]]
+id = "lfortran-filter-general-docs"
+category = "filter"
+query = "How do I write a parallelizable do concurrent loop?"
+compiler_filter = "lfortran"
+expected_source = "fortran-lang-quickstart"
+expected_path = "manual/learn/quickstart/operators_control_flow/index.md"
+expected_terms = ["do concurrent"]

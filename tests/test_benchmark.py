@@ -110,7 +110,7 @@ def test_benchmark_can_match_source_neutral_content_terms() -> None:
 def test_reviewed_benchmark_suite_is_valid() -> None:
     suite = load_suite(Path(__file__).parents[1] / "benchmarks" / "retrieval.toml")
 
-    assert len(suite.cases) == 141
+    assert len(suite.cases) == 154
     assert {case.category for case in suite.cases} == {
         "exact",
         "filter",

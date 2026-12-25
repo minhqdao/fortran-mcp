@@ -1,11 +1,11 @@
 # Source contribution report
 
-Measured 2026-12-25 against the 141-case lexical suite, including seven LLVM Flang questions and
-the rendered chunk-size cap of 1,600 characters with expansion-aware literal-include sizing and
-fence-preserving splits. The complete 24-source corpus contains 6,077 chunks, produces a
-12,955,648-byte installed lexical index and a 3,913,124-byte compressed core bundle, and passes
-126 cases. Baseline hit@10 is 0.962, MRR is 0.788,
-and mean local query latency was 7.82 ms.
+Measured 2026-12-25 against the 154-case lexical suite, including seven LLVM Flang and twelve
+LFortran-specific questions plus one `compiler="lfortran"` filter canary, with the rendered
+chunk-size cap of 1,600 characters, expansion-aware literal-include sizing, and fence-preserving
+splits. The complete 25-source corpus contains 6,145 chunks, produces a 13,131,776-byte installed
+lexical index and a 3,991,310-byte compressed core bundle, and passes 139 cases. Baseline hit@10
+is 0.965, MRR is 0.800, and mean local query latency was 7.03 ms.
 
 The reproducible command is:
 
@@ -27,30 +27,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 90 | 117290 | 274432 | 8 | 8 | 0 | 3 | 0 | 7.857 |
-| `cmake-4.4.0-fortran-docs` | 117 | 86413 | 241664 | 6 | 6 | 0 | 2 | 1 | 7.759 |
-| `codee-open-catalog-fortran-subset` | 43 | 35014 | 94208 | 5 | 5 | 0 | 0 | 1 | 7.172 |
-| `fortitude-0.9.2-reference` | 488 | 196359 | 647168 | 8 | 8 | 0 | 3 | 5 | 7.279 |
-| `fortran-lang-best-practices` | 42 | 46569 | 106496 | 1 | 1 | 0 | 2 | 0 | 7.834 |
-| `fortran-lang-build-and-link-guide` | 59 | 82935 | 196608 | 1 | 1 | 0 | 1 | 2 | 7.848 |
-| `fortran-lang-floating-point-guide` | 6 | 2968 | 8192 | 1 | 1 | 0 | 0 | 0 | 7.829 |
-| `fortran-lang-fortran-95-reference` | 87 | 82441 | 208896 | 1 | 1 | 0 | 2 | 1 | 7.596 |
-| `fortran-lang-intrinsics-reference` | 533 | 497742 | 1556480 | 3 | 3 | 0 | 4 | 5 | 6.676 |
-| `fortran-lang-object-oriented-programming` | 63 | 78509 | 204800 | 1 | 1 | 0 | 2 | 2 | 7.450 |
-| `fortran-lang-package-index-additions` | 34 | 45462 | 106496 | 7 | 7 | 0 | 2 | 4 | 7.680 |
-| `fortran-lang-python-rosetta-stone` | 29 | 34264 | 73728 | 1 | 1 | 0 | 0 | 1 | 9.043 |
-| `fortran-lang-quickstart` | 51 | 52651 | 135168 | 1 | 1 | 0 | 2 | 1 | 7.279 |
-| `fpm-0.13.0-docs` | 252 | 164871 | 450560 | 8 | 8 | 0 | 2 | 1 | 7.149 |
-| `fypp-3.2-manual` | 75 | 68386 | 176128 | 5 | 5 | 0 | 1 | 1 | 7.722 |
-| `gfortran-16.2.0-manual` | 817 | 720744 | 2252800 | 8 | 9 | 0 | 7 | 7 | 6.777 |
-| `gnu-make-4.4.1-build-reference` | 64 | 77697 | 212992 | 5 | 5 | 0 | 1 | 1 | 7.815 |
-| `llvm-flang-23.1.8-docs` | 200 | 212402 | 491520 | 9 | 10 | 0 | 1 | 3 | 7.152 |
-| `numpy-2.5.2-f2py-docs` | 149 | 156082 | 397312 | 5 | 5 | 0 | 2 | 2 | 7.109 |
-| `old-fortran-programming-idioms` | 88 | 111416 | 282624 | 2 | 2 | 0 | 1 | 5 | 7.147 |
-| `openmp-6.0.1-fortran-examples` | 571 | 555109 | 1691648 | 5 | 5 | 0 | 4 | 6 | 8.060 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 191528 | 704512 | 10 | 10 | 0 | 4 | 0 | 7.522 |
-| `prima-modernization-case-study` | 3 | 2567 | 4096 | 2 | 2 | 0 | 1 | 0 | 7.514 |
-| `stdlib-0.8.1-docs` | 1854 | 602859 | 2338816 | 8 | 8 | 0 | 9 | 8 | 6.053 |
+| `beliavsky-fortran-packages-list` | 90 | 121545 | 270336 | 8 | 8 | 0 | 3 | 0 | 6.772 |
+| `cmake-4.4.0-fortran-docs` | 117 | 84342 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.770 |
+| `codee-open-catalog-fortran-subset` | 43 | 35658 | 90112 | 5 | 5 | 0 | 0 | 1 | 6.984 |
+| `fortitude-0.9.2-reference` | 488 | 204291 | 651264 | 8 | 8 | 0 | 4 | 5 | 6.987 |
+| `fortran-lang-best-practices` | 42 | 48336 | 110592 | 1 | 1 | 0 | 1 | 0 | 6.789 |
+| `fortran-lang-build-and-link-guide` | 59 | 83591 | 192512 | 1 | 1 | 0 | 1 | 2 | 6.768 |
+| `fortran-lang-floating-point-guide` | 6 | 4573 | 8192 | 1 | 1 | 0 | 0 | 0 | 6.859 |
+| `fortran-lang-fortran-95-reference` | 87 | 83317 | 200704 | 1 | 1 | 0 | 2 | 1 | 7.112 |
+| `fortran-lang-intrinsics-reference` | 533 | 503191 | 1548288 | 3 | 3 | 0 | 3 | 6 | 6.255 |
+| `fortran-lang-object-oriented-programming` | 63 | 79841 | 200704 | 1 | 1 | 0 | 2 | 2 | 6.775 |
+| `fortran-lang-package-index-additions` | 34 | 50353 | 110592 | 7 | 7 | 0 | 2 | 4 | 6.790 |
+| `fortran-lang-python-rosetta-stone` | 29 | 33783 | 77824 | 1 | 1 | 0 | 0 | 0 | 6.845 |
+| `fortran-lang-quickstart` | 51 | 56241 | 131072 | 2 | 2 | 0 | 1 | 1 | 6.785 |
+| `fpm-0.13.0-docs` | 252 | 167895 | 450560 | 8 | 8 | 0 | 2 | 2 | 6.653 |
+| `fypp-3.2-manual` | 75 | 69934 | 167936 | 5 | 5 | 0 | 0 | 1 | 7.071 |
+| `gfortran-16.2.0-manual` | 817 | 732660 | 2252800 | 8 | 9 | 0 | 8 | 8 | 5.977 |
+| `gnu-make-4.4.1-build-reference` | 64 | 81726 | 208896 | 5 | 5 | 0 | 1 | 1 | 6.787 |
+| `lfortran-0.71.0-docs` | 68 | 78186 | 176128 | 12 | 12 | 0 | 0 | 1 | 6.767 |
+| `llvm-flang-23.1.8-docs` | 200 | 215538 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.631 |
+| `numpy-2.5.2-f2py-docs` | 149 | 160694 | 393216 | 5 | 5 | 0 | 1 | 2 | 6.738 |
+| `old-fortran-programming-idioms` | 88 | 113391 | 270336 | 2 | 2 | 0 | 1 | 5 | 6.776 |
+| `openmp-6.0.1-fortran-examples` | 571 | 564345 | 1683456 | 5 | 5 | 0 | 5 | 5 | 6.171 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 195145 | 704512 | 10 | 10 | 0 | 4 | 0 | 6.882 |
+| `prima-modernization-case-study` | 3 | 7081 | 4096 | 2 | 2 | 0 | 1 | 0 | 6.889 |
+| `stdlib-0.8.1-docs` | 1854 | 611554 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.754 |
 
 ## Unique cases
 
@@ -64,6 +65,7 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `ecosystem-unit-testing`
 - `cmake-4.4.0-fortran-docs`: `cmake-check-fortran-source`,
   `cmake-fortran-c-interface`,
+  `cmake-fortran-modules`,
   `cmake-fortran-preprocess-source`,
   `cmake-openmp-fortran`,
   `cmake-source-filter`
@@ -96,7 +98,8 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `ecosystem-source-formatter`,
   `ecosystem-yaml-parser`
 - `fortran-lang-python-rosetta-stone`: `fortran-lang-python-array-indexing`
-- `fortran-lang-quickstart`: `fortran-lang-do-concurrent`
+- `fortran-lang-quickstart`: `fortran-lang-do-concurrent`,
+  `lfortran-filter-general-docs`
 - `fpm-0.13.0-docs`: `fpm-clean-output`,
   `fpm-compile-commands`,
   `fpm-create-project`,
@@ -123,6 +126,18 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `gnu-make-fortran-implicit-rule`,
   `gnu-make-missing-separator`,
   `gnu-make-pattern-rule`
+- `lfortran-0.71.0-docs`: `lfortran-c-compiler-override`,
+  `lfortran-cell-magics`,
+  `lfortran-cell-shadowing`,
+  `lfortran-differences`,
+  `lfortran-f-default-real8`,
+  `lfortran-fast-safe-checks`,
+  `lfortran-formatting`,
+  `lfortran-gpu-fallback`,
+  `lfortran-no-color`,
+  `lfortran-standards`,
+  `lfortran-string-allocation`,
+  `lfortran-type-inference`
 - `llvm-flang-23.1.8-docs`: `flang-drivers`,
   `flang-extensions-default`,
   `flang-gfortran-options`,
@@ -167,7 +182,7 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 ## Decision
 
-Keep all 24 sources in the first core. Every source owns at least one matching benchmark answer,
+Keep all 25 sources in the first core. Every source owns at least one matching benchmark answer,
 and most own several. Small sources such as the floating-point guide and PRIMA case study deliver a
 unique pass for negligible byte cost. The two largest installed-index contributors, gfortran and
 stdlib, also supply broad unique coverage.
@@ -188,6 +203,31 @@ cases it moves one rank better and three worse, and all seven Flang-specific cas
 three providers. Unfiltered generic queries will occasionally surface Flang passages, so the
 server's compiler-qualification guidance and `compiler` filter remain the guard for
 compiler-specific questions.
+
+`lfortran-0.71.0-docs` closes the equivalent gap for `compiler="lfortran"`. Six Markdown files are
+ingested from the commit pinned by lightweight tag v0.71.0 (78ac7d0); the auto-generated
+`progress.md` status table (38 chunks of test filenames under a stale 0.12.0 banner) is retained
+in ingestion but excluded from chunking, leaving five chunked files, 68 chunks, and 78186
+compressed core bytes. The initial draft's `language.md` (generic Fortran advocacy that ranked
+first on `fpm-create-project`), `index.md` (stale 2019 roadmap and hidden toctree blocks), and
+`array_of_special_types.md` (LLVM descriptor layout internals) were dropped, `installation.md`
+was measured and rejected (+48 chunks and a rank-one lexical hit on `negative-netcdf-filters`
+for one conda-install question), and `doc/man/lfortran.md` was added for compiler flags missing
+from `usage.md`. All twelve LFortran-specific cases pass on lexical (ranks 1-2) and hybrid
+(ranks 1-3), and eleven of twelve pass on semantic (the bare `-fdefault-real-8` exact-flag query
+passes lexical and hybrid at rank 1 but is outside the semantic top ten). LFortran owns twelve
+unique lexical passes and has zero pass regressions and zero recovered passes on the 141
+pre-existing cases on every provider, with hybrid negative accuracy still 10/10. Pre-existing
+hit@1 on positive cases is identical to the 24-source corpus on all three providers; pre-existing
+MRR moves from 0.787944 to 0.787689 on lexical (one still-passing case to a worse rank), from
+0.663398 to 0.662020 on semantic (two worse), and improves from 0.702439 to 0.703075 on hybrid
+(one better). LFortran appears in the lexical top ten of 8/141 pre-existing cases (0.65% of slots
+versus 1.11% of chunks) and takes no lexical or hybrid rank-one position. On semantic it appears
+in the top ten of 32/141 pre-existing cases (2.77% of slots), including rank 1 on the
+already-failing semantic negative case `negative-nvfortran-memory` from man-page boilerplate;
+unfiltered hybrid queries still abstain on it. The thirteenth case, `lfortran-filter-general-docs`,
+verifies that `compiler="lfortran"` still returns untagged general documentation. Citations use
+commit-pinned GitHub blob URLs rather than a moving HTML docs site.
 
 The first run placed `language-coarray-teams` just outside the lexical top ten and recovered it after
 several unrelated omissions. Removing gfortran's generated, link-only keyword index eliminated 114
