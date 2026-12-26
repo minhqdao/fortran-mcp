@@ -1,7 +1,12 @@
 """Tests for leave-one-source-out contribution metrics."""
 
+import json
+from pathlib import Path
+
 from fortran_mcp.benchmark import BenchmarkReport, CaseResult
 from fortran_mcp.contribution import _compare_reports
+
+RESULTS_DIR = Path(__file__).parents[1] / "benchmarks" / "results"
 
 
 def _report(results: tuple[CaseResult, ...]) -> BenchmarkReport:
@@ -58,3 +63,38 @@ def test_compare_reports_separates_unique_passes_interference_and_rank_changes()
         1,
         1,
     )
+
+
+def test_reviewed_contribution_summary_matches_json() -> None:
+    data = json.loads((RESULTS_DIR / "source-contributions.json").read_text(encoding="utf-8"))
+    lines = (RESULTS_DIR / "source-contributions.md").read_text(encoding="utf-8").splitlines()
+
+    for source in data["sources"]:
+        row = (
+            f"| `{source['source_id']}` | {source['chunks']} | {source['compressed_core_bytes']} | "
+            f"{source['installed_index_bytes']} | {len(source['unique_passes'])} | "
+            f"{len(source['passes_lost_without_source'])} | "
+            f"{len(source['recovered_passes_without_source'])} | "
+            f"{source['rank_regressions_without_source']} | "
+            f"{source['rank_improvements_without_source']} | "
+            f"{source['mean_latency_ms_without_source']:.3f} |"
+        )
+        assert row in lines, f"summary table row mismatch for {source['source_id']}"
+
+    expected_bullets = "\n".join(
+        f"- `{source['source_id']}`: "
+        + ",\n  ".join(f"`{case}`" for case in source["unique_passes"])
+        for source in sorted(data["sources"], key=lambda item: item["source_id"])
+        if source["unique_passes"]
+    )
+    unique_section = (
+        "\n".join(lines).split("## Unique cases\n\n", 1)[1].split("\n\n## Decision", 1)[0]
+    )
+    assert unique_section == expected_bullets
+
+    baseline = data["baseline"]
+    summary_text = "\n".join(lines)
+    assert f"contains {data['chunks']:,} chunks" in summary_text
+    assert f"{data['installed_index_bytes']:,}-byte" in summary_text
+    assert f"{data['compressed_core_bytes']:,}-byte" in summary_text
+    assert f"passes {baseline['passed']} cases" in summary_text

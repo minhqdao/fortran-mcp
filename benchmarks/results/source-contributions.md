@@ -1,11 +1,12 @@
 # Source contribution report
 
-Measured 2026-12-25 against the 155-case lexical suite, including seven LLVM Flang and twelve
-LFortran-specific questions plus one `compiler="lfortran"` filter canary, with the rendered
-chunk-size cap of 1,600 characters, expansion-aware literal-include sizing, and fence-preserving
-splits. The complete 25-source corpus contains 6,143 chunks, produces a 13,127,680-byte installed
-lexical index and a 3,989,167-byte compressed core bundle, and passes 140 cases. Baseline hit@10
-is 0.966, MRR is 0.801, and mean local query latency was 7.24 ms.
+Measured 2026-12-26 against the 155-case lexical suite, including seven LLVM Flang and twelve
+LFortran-specific questions plus one `compiler="lfortran"` filter canary, with a 1,600-character
+rendered chunk cap, expansion-aware literal-include sizing, and fence-balanced splits for oversized
+code blocks. The complete 25-source corpus contains 6,118 chunks, produces a
+13,094,912-byte installed lexical index and a 3,986,040-byte
+compressed core bundle, and passes 139 cases. Baseline hit@10 is 0.959, MRR is
+0.800, and mean local query latency was 7.04 ms.
 
 The reproducible command is:
 
@@ -27,31 +28,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 90 | 123709 | 274432 | 8 | 8 | 0 | 3 | 0 | 7.349 |
-| `cmake-4.4.0-fortran-docs` | 117 | 87222 | 233472 | 6 | 6 | 0 | 1 | 1 | 6.826 |
-| `codee-open-catalog-fortran-subset` | 43 | 36054 | 98304 | 5 | 5 | 0 | 0 | 1 | 6.726 |
-| `fortitude-0.9.2-reference` | 488 | 204891 | 651264 | 8 | 8 | 0 | 4 | 5 | 6.734 |
-| `fortran-lang-best-practices` | 42 | 51352 | 110592 | 1 | 1 | 0 | 1 | 0 | 7.212 |
-| `fortran-lang-build-and-link-guide` | 59 | 84755 | 196608 | 1 | 1 | 0 | 1 | 2 | 6.838 |
-| `fortran-lang-floating-point-guide` | 6 | 6965 | 8192 | 1 | 1 | 0 | 0 | 0 | 6.935 |
-| `fortran-lang-fortran-95-reference` | 87 | 85944 | 208896 | 1 | 1 | 0 | 2 | 1 | 6.703 |
-| `fortran-lang-intrinsics-reference` | 533 | 502990 | 1552384 | 3 | 3 | 0 | 3 | 6 | 6.316 |
-| `fortran-lang-object-oriented-programming` | 63 | 78125 | 200704 | 1 | 1 | 0 | 2 | 2 | 6.876 |
-| `fortran-lang-package-index-additions` | 34 | 48741 | 110592 | 7 | 7 | 0 | 2 | 4 | 6.925 |
-| `fortran-lang-python-rosetta-stone` | 29 | 36496 | 81920 | 1 | 1 | 0 | 0 | 0 | 6.836 |
-| `fortran-lang-quickstart` | 51 | 58405 | 131072 | 2 | 2 | 0 | 1 | 1 | 6.716 |
-| `fpm-0.13.0-docs` | 250 | 165569 | 442368 | 8 | 8 | 0 | 2 | 2 | 7.043 |
-| `fypp-3.2-manual` | 75 | 70947 | 180224 | 5 | 5 | 0 | 0 | 1 | 7.853 |
-| `gfortran-16.2.0-manual` | 817 | 732435 | 2256896 | 8 | 9 | 0 | 8 | 8 | 6.169 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80480 | 208896 | 5 | 5 | 0 | 1 | 1 | 6.787 |
-| `lfortran-0.71.0-docs` | 68 | 73666 | 176128 | 12 | 12 | 0 | 0 | 1 | 7.110 |
-| `llvm-flang-23.1.8-docs` | 200 | 213681 | 499712 | 9 | 10 | 0 | 1 | 3 | 6.765 |
-| `numpy-2.5.2-f2py-docs` | 149 | 158556 | 397312 | 5 | 5 | 0 | 1 | 2 | 6.780 |
-| `old-fortran-programming-idioms` | 88 | 111635 | 278528 | 2 | 2 | 0 | 1 | 5 | 7.176 |
-| `openmp-6.0.1-fortran-examples` | 571 | 562811 | 1679360 | 5 | 5 | 0 | 5 | 5 | 6.108 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192760 | 704512 | 11 | 11 | 0 | 4 | 0 | 6.611 |
-| `prima-modernization-case-study` | 3 | 5308 | 4096 | 2 | 2 | 0 | 1 | 0 | 7.025 |
-| `stdlib-0.8.1-docs` | 1854 | 610590 | 2338816 | 8 | 8 | 0 | 9 | 8 | 5.839 |
+| `beliavsky-fortran-packages-list` | 91 | 118810 | 278528 | 8 | 8 | 0 | 2 | 3 | 7.269 |
+| `cmake-4.4.0-fortran-docs` | 117 | 82924 | 233472 | 5 | 5 | 0 | 3 | 4 | 6.905 |
+| `codee-open-catalog-fortran-subset` | 43 | 31476 | 94208 | 5 | 5 | 0 | 0 | 3 | 7.015 |
+| `fortitude-0.9.2-reference` | 491 | 204381 | 655360 | 8 | 8 | 0 | 5 | 6 | 6.622 |
+| `fortran-lang-best-practices` | 42 | 48054 | 114688 | 1 | 1 | 0 | 0 | 2 | 6.925 |
+| `fortran-lang-build-and-link-guide` | 60 | 79233 | 196608 | 1 | 1 | 1 | 3 | 5 | 6.912 |
+| `fortran-lang-floating-point-guide` | 6 | 2284 | 8192 | 1 | 1 | 0 | 0 | 0 | 7.019 |
+| `fortran-lang-fortran-95-reference` | 86 | 79789 | 204800 | 1 | 1 | 0 | 3 | 2 | 7.027 |
+| `fortran-lang-intrinsics-reference` | 528 | 498937 | 1540096 | 3 | 3 | 0 | 2 | 11 | 6.232 |
+| `fortran-lang-object-oriented-programming` | 63 | 75484 | 200704 | 1 | 1 | 0 | 3 | 4 | 6.954 |
+| `fortran-lang-package-index-additions` | 35 | 46120 | 110592 | 7 | 7 | 0 | 0 | 4 | 7.324 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29855 | 81920 | 1 | 1 | 0 | 0 | 2 | 6.971 |
+| `fortran-lang-quickstart` | 51 | 54523 | 131072 | 2 | 2 | 0 | 0 | 2 | 6.913 |
+| `fpm-0.13.0-docs` | 250 | 163337 | 442368 | 8 | 8 | 0 | 2 | 4 | 6.658 |
+| `fypp-3.2-manual` | 72 | 72608 | 172032 | 5 | 5 | 0 | 0 | 2 | 6.946 |
+| `gfortran-16.2.0-manual` | 817 | 732103 | 2256896 | 8 | 9 | 0 | 6 | 9 | 6.129 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80705 | 208896 | 5 | 5 | 0 | 3 | 4 | 6.947 |
+| `lfortran-0.71.0-docs` | 68 | 76484 | 172032 | 12 | 12 | 0 | 0 | 3 | 6.815 |
+| `llvm-flang-23.1.8-docs` | 200 | 210683 | 503808 | 9 | 9 | 0 | 1 | 7 | 6.975 |
+| `numpy-2.5.2-f2py-docs` | 148 | 158161 | 397312 | 5 | 5 | 1 | 1 | 3 | 6.828 |
+| `old-fortran-programming-idioms` | 89 | 111716 | 274432 | 2 | 2 | 0 | 0 | 8 | 6.891 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558474 | 1667072 | 5 | 5 | 0 | 4 | 7 | 6.350 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 195598 | 704512 | 11 | 11 | 0 | 2 | 1 | 6.546 |
+| `prima-modernization-case-study` | 3 | 6972 | 4096 | 2 | 2 | 0 | 0 | 0 | 7.099 |
+| `stdlib-0.8.1-docs` | 1853 | 610312 | 2334720 | 8 | 8 | 1 | 7 | 9 | 5.874 |
 
 ## Unique cases
 
@@ -65,7 +66,6 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `ecosystem-unit-testing`
 - `cmake-4.4.0-fortran-docs`: `cmake-check-fortran-source`,
   `cmake-fortran-c-interface`,
-  `cmake-fortran-modules`,
   `cmake-fortran-preprocess-source`,
   `cmake-openmp-fortran`,
   `cmake-source-filter`
@@ -183,6 +183,9 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 ## Decision
 
+The header and table reflect the current corpus; the source-specific paragraphs below
+record measurements taken when each source was added.
+
 Keep all 25 sources in the first core. Every source owns at least one matching benchmark answer,
 and most own several. Small sources such as the floating-point guide and PRIMA case study deliver a
 unique pass for negligible byte cost. The two largest installed-index contributors, gfortran and
@@ -242,3 +245,20 @@ Lexical retrieval traded two marginal passes (`language-coarray-teams`, `cmake-f
 1.6 points of hit@1; semantic and hybrid retrieval improved materially because chunks no longer
 exceed the embedding model's 512-token budget, and the hybrid abstention threshold was reswept from
 0.785 to 0.79 to restore negative-query accuracy under the new score distribution.
+
+The 2026-12-26 chunking change splits oversized code fences at inner blank lines with balanced
+language fences while reserving wrapper characters in the 1,600-character rendered budget, keeps
+fences non-nested under CommonMark rules with exact source line ranges, and treats literal-include
+directives as indivisible spans so all 12 registered literal includes stay expanded in chunks.
+Corpus chunk count drops from 6,143 to 6,118, with zero chunks over 1,600 characters and zero
+chunks ending inside an open CommonMark fence. Measured against commit 9b1b7ed, lexical passes 140
+to 139 (losing `cmake-fortran-modules` from lexical rank 10 to rank 12 behind re-chunked NumPy and
+Fortran-lang CMake tutorial passages; hit@1 rises 0.724 to 0.731 and MRR moves 0.8013 to 0.7998).
+Semantic passes 128 to 130 with zero pass losses, gaining `fypp-template-loop` (rank 1) and
+`legacy-unformatted-io-compatibility` (rank 2), and improves hit@10 from 0.883 to 0.897 and MRR
+from 0.673 to 0.676 while positive hit@1 moves 0.579 to 0.572. Hybrid passes 133 to 132:
+`language-submodules-dependency` moves below the calibrated 0.79 semantic abstention gate (hybrid
+returns no results while lexical ranks it first and semantic still passes it at rank 5), leaving
+hybrid hit@10 at 0.841 and negative accuracy at 1.00. Lowering `semantic_threshold` to 0.785 in a
+cached sweep would recover positive passes but drop hybrid negative accuracy from 1.00 to 0.90, so
+the calibrated threshold stays 0.79.

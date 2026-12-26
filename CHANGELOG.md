@@ -10,6 +10,12 @@
   allocation. The auto-generated `progress.md` status table is excluded from chunking.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
+- Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence
+  with balanced language fences on every piece and exact source line ranges. Literal-include blocks
+  stay whole and are always expanded once per directive.
+- Fixed broken or unpinned documentation citations for fpm (excluding Sphinx `conf.py` from chunking),
+  Fypp (commit-pinned upstream `docs/fypp.rst`), and Open MPI Fortran 2008 examples (commit-pinned
+  upstream `.f90` files via `citation_overrides`).
 
 ## 0.3.0
 

@@ -1,5 +1,6 @@
 """Tests for retrieval benchmark metrics."""
 
+import json
 from pathlib import Path
 
 from fortran_mcp.benchmark import BenchmarkCase, BenchmarkSuite, load_suite, run_benchmark
@@ -121,3 +122,21 @@ def test_reviewed_benchmark_suite_is_valid() -> None:
     new_cases = [case for case in suite.cases if case.id.startswith("language-")]
     assert len(new_cases) == 11
     assert {case.answer_authority for case in new_cases} == {"guidance", "normative"}
+
+
+def test_checked_in_benchmark_reports_match_reviewed_suite() -> None:
+    root = Path(__file__).parents[1]
+    suite = load_suite(root / "benchmarks" / "retrieval.toml")
+    expected_ids = {case.id for case in suite.cases}
+
+    for filename in (
+        "sqlite-fts5.json",
+        "semantic-bge-small-en-v1.5.json",
+        "hybrid-bge-small-en-v1.5.json",
+    ):
+        report = json.loads(
+            (root / "benchmarks" / "results" / filename).read_text(encoding="utf-8")
+        )
+        assert report["cases"] == len(suite.cases)
+        assert len(report["results"]) == len(suite.cases)
+        assert {result["id"] for result in report["results"]} == expected_ids

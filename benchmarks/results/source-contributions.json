@@ -1,26 +1,26 @@
 {
   "cases": 155,
-  "chunks": 6143,
-  "installed_index_bytes": 13127680,
-  "compressed_core_bytes": 3989167,
+  "chunks": 6118,
+  "installed_index_bytes": 13094912,
+  "compressed_core_bytes": 3986040,
   "baseline": {
-    "passed": 140,
-    "hit_at_1": 0.7241379310344828,
-    "hit_at_3": 0.8482758620689655,
+    "passed": 139,
+    "hit_at_1": 0.7310344827586207,
+    "hit_at_3": 0.8275862068965517,
     "hit_at_5": 0.9103448275862069,
-    "hit_at_10": 0.9655172413793104,
-    "mean_reciprocal_rank": 0.8012917350848385,
+    "hit_at_10": 0.9586206896551724,
+    "mean_reciprocal_rank": 0.7997865353037766,
     "negative_accuracy": 0.0,
-    "mean_latency_ms": 7.239135483870968
+    "mean_latency_ms": 7.042445161290322
   },
   "sources": [
     {
       "source_id": "beliavsky-fortran-packages-list",
-      "chunks": 90,
-      "semantic_vectors": 90,
-      "chunk_bytes": 128156,
-      "installed_index_bytes": 274432,
-      "compressed_core_bytes": 123709,
+      "chunks": 91,
+      "semantic_vectors": 91,
+      "chunk_bytes": 128569,
+      "installed_index_bytes": 278528,
+      "compressed_core_bytes": 118810,
       "unique_passes": [
         "ecosystem-automatic-differentiation",
         "ecosystem-command-line-parser",
@@ -42,21 +42,20 @@
         "ecosystem-unit-testing"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 3,
-      "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 7.349348387096773
+      "rank_regressions_without_source": 2,
+      "rank_improvements_without_source": 3,
+      "mean_latency_ms_without_source": 7.269303225806452
     },
     {
       "source_id": "cmake-4.4.0-fortran-docs",
       "chunks": 117,
       "semantic_vectors": 117,
-      "chunk_bytes": 124548,
+      "chunk_bytes": 124540,
       "installed_index_bytes": 233472,
-      "compressed_core_bytes": 87222,
+      "compressed_core_bytes": 82924,
       "unique_passes": [
         "cmake-check-fortran-source",
         "cmake-fortran-c-interface",
-        "cmake-fortran-modules",
         "cmake-fortran-preprocess-source",
         "cmake-openmp-fortran",
         "cmake-source-filter"
@@ -64,23 +63,22 @@
       "passes_lost_without_source": [
         "cmake-check-fortran-source",
         "cmake-fortran-c-interface",
-        "cmake-fortran-modules",
         "cmake-fortran-preprocess-source",
         "cmake-openmp-fortran",
         "cmake-source-filter"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 6.826199999999999
+      "rank_regressions_without_source": 3,
+      "rank_improvements_without_source": 4,
+      "mean_latency_ms_without_source": 6.905109677419354
     },
     {
       "source_id": "codee-open-catalog-fortran-subset",
       "chunks": 43,
       "semantic_vectors": 43,
-      "chunk_bytes": 45814,
-      "installed_index_bytes": 98304,
-      "compressed_core_bytes": 36054,
+      "chunk_bytes": 45818,
+      "installed_index_bytes": 94208,
+      "compressed_core_bytes": 31476,
       "unique_passes": [
         "codee-array-bounds",
         "codee-conditional-initialization",
@@ -97,16 +95,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 0,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 6.7259806451612905
+      "rank_improvements_without_source": 3,
+      "mean_latency_ms_without_source": 7.0154258064516135
     },
     {
       "source_id": "fortitude-0.9.2-reference",
-      "chunks": 488,
-      "semantic_vectors": 488,
-      "chunk_bytes": 375884,
-      "installed_index_bytes": 651264,
-      "compressed_core_bytes": 204891,
+      "chunks": 491,
+      "semantic_vectors": 491,
+      "chunk_bytes": 377133,
+      "installed_index_bytes": 655360,
+      "compressed_core_bytes": 204381,
       "unique_passes": [
         "fortitude-common-block",
         "fortitude-config-discovery",
@@ -128,17 +126,17 @@
         "fortitude-target-standard"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 4,
-      "rank_improvements_without_source": 5,
-      "mean_latency_ms_without_source": 6.734483870967742
+      "rank_regressions_without_source": 5,
+      "rank_improvements_without_source": 6,
+      "mean_latency_ms_without_source": 6.621761290322581
     },
     {
       "source_id": "fortran-lang-best-practices",
       "chunks": 42,
       "semantic_vectors": 42,
-      "chunk_bytes": 60924,
-      "installed_index_bytes": 110592,
-      "compressed_core_bytes": 51352,
+      "chunk_bytes": 60940,
+      "installed_index_bytes": 114688,
+      "compressed_core_bytes": 48054,
       "unique_passes": [
         "fortran-lang-allocatable-practice"
       ],
@@ -146,27 +144,29 @@
         "fortran-lang-allocatable-practice"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 7.211535483870968
+      "rank_regressions_without_source": 0,
+      "rank_improvements_without_source": 2,
+      "mean_latency_ms_without_source": 6.925225806451613
     },
     {
       "source_id": "fortran-lang-build-and-link-guide",
-      "chunks": 59,
-      "semantic_vectors": 59,
-      "chunk_bytes": 100304,
+      "chunks": 60,
+      "semantic_vectors": 60,
+      "chunk_bytes": 100799,
       "installed_index_bytes": 196608,
-      "compressed_core_bytes": 84755,
+      "compressed_core_bytes": 79233,
       "unique_passes": [
         "fortran-lang-link-objects"
       ],
       "passes_lost_without_source": [
         "fortran-lang-link-objects"
       ],
-      "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 2,
-      "mean_latency_ms_without_source": 6.8378903225806456
+      "recovered_passes_without_source": [
+        "cmake-fortran-modules"
+      ],
+      "rank_regressions_without_source": 3,
+      "rank_improvements_without_source": 5,
+      "mean_latency_ms_without_source": 6.911870967741935
     },
     {
       "source_id": "fortran-lang-floating-point-guide",
@@ -174,7 +174,7 @@
       "semantic_vectors": 6,
       "chunk_bytes": 4996,
       "installed_index_bytes": 8192,
-      "compressed_core_bytes": 6965,
+      "compressed_core_bytes": 2284,
       "unique_passes": [
         "fortran-lang-floating-tolerance"
       ],
@@ -184,55 +184,55 @@
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 0,
       "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 6.93501935483871
+      "mean_latency_ms_without_source": 7.018748387096774
     },
     {
       "source_id": "fortran-lang-fortran-95-reference",
-      "chunks": 87,
-      "semantic_vectors": 87,
-      "chunk_bytes": 106480,
-      "installed_index_bytes": 208896,
-      "compressed_core_bytes": 85944,
+      "chunks": 86,
+      "semantic_vectors": 86,
+      "chunk_bytes": 106063,
+      "installed_index_bytes": 204800,
+      "compressed_core_bytes": 79789,
       "unique_passes": [
         "fortran-lang-assumed-shape"
       ],
       "passes_lost_without_source": [
         "fortran-lang-assumed-shape"
-      ],
-      "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 2,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 6.702974193548387
-    },
-    {
-      "source_id": "fortran-lang-intrinsics-reference",
-      "chunks": 533,
-      "semantic_vectors": 533,
-      "chunk_bytes": 829264,
-      "installed_index_bytes": 1552384,
-      "compressed_core_bytes": 502990,
-      "unique_passes": [
-        "fortran-lang-intrinsic-c-pointer",
-        "fortran-lang-intrinsics-source-filter",
-        "fortran-lang-move-alloc"
-      ],
-      "passes_lost_without_source": [
-        "fortran-lang-intrinsic-c-pointer",
-        "fortran-lang-intrinsics-source-filter",
-        "fortran-lang-move-alloc"
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 3,
-      "rank_improvements_without_source": 6,
-      "mean_latency_ms_without_source": 6.316077419354839
+      "rank_improvements_without_source": 2,
+      "mean_latency_ms_without_source": 7.026806451612903
+    },
+    {
+      "source_id": "fortran-lang-intrinsics-reference",
+      "chunks": 528,
+      "semantic_vectors": 528,
+      "chunk_bytes": 828318,
+      "installed_index_bytes": 1540096,
+      "compressed_core_bytes": 498937,
+      "unique_passes": [
+        "fortran-lang-intrinsic-c-pointer",
+        "fortran-lang-intrinsics-source-filter",
+        "fortran-lang-move-alloc"
+      ],
+      "passes_lost_without_source": [
+        "fortran-lang-intrinsic-c-pointer",
+        "fortran-lang-intrinsics-source-filter",
+        "fortran-lang-move-alloc"
+      ],
+      "recovered_passes_without_source": [],
+      "rank_regressions_without_source": 2,
+      "rank_improvements_without_source": 11,
+      "mean_latency_ms_without_source": 6.23196129032258
     },
     {
       "source_id": "fortran-lang-object-oriented-programming",
       "chunks": 63,
       "semantic_vectors": 63,
-      "chunk_bytes": 104114,
+      "chunk_bytes": 104177,
       "installed_index_bytes": 200704,
-      "compressed_core_bytes": 78125,
+      "compressed_core_bytes": 75484,
       "unique_passes": [
         "fortran-lang-type-extension"
       ],
@@ -240,17 +240,17 @@
         "fortran-lang-type-extension"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 2,
-      "rank_improvements_without_source": 2,
-      "mean_latency_ms_without_source": 6.875935483870967
+      "rank_regressions_without_source": 3,
+      "rank_improvements_without_source": 4,
+      "mean_latency_ms_without_source": 6.953819354838711
     },
     {
       "source_id": "fortran-lang-package-index-additions",
-      "chunks": 34,
-      "semantic_vectors": 34,
-      "chunk_bytes": 54456,
+      "chunks": 35,
+      "semantic_vectors": 35,
+      "chunk_bytes": 54872,
       "installed_index_bytes": 110592,
-      "compressed_core_bytes": 48741,
+      "compressed_core_bytes": 46120,
       "unique_passes": [
         "ecosystem-automatic-differentiation-tool",
         "ecosystem-design-patterns",
@@ -270,17 +270,17 @@
         "ecosystem-yaml-parser"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 2,
+      "rank_regressions_without_source": 0,
       "rank_improvements_without_source": 4,
-      "mean_latency_ms_without_source": 6.925451612903226
+      "mean_latency_ms_without_source": 7.32396129032258
     },
     {
       "source_id": "fortran-lang-python-rosetta-stone",
-      "chunks": 29,
-      "semantic_vectors": 29,
-      "chunk_bytes": 44945,
+      "chunks": 28,
+      "semantic_vectors": 28,
+      "chunk_bytes": 44612,
       "installed_index_bytes": 81920,
-      "compressed_core_bytes": 36496,
+      "compressed_core_bytes": 29855,
       "unique_passes": [
         "fortran-lang-python-array-indexing"
       ],
@@ -289,16 +289,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 0,
-      "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 6.836490322580645
+      "rank_improvements_without_source": 2,
+      "mean_latency_ms_without_source": 6.970967741935484
     },
     {
       "source_id": "fortran-lang-quickstart",
       "chunks": 51,
       "semantic_vectors": 51,
-      "chunk_bytes": 69433,
+      "chunk_bytes": 69476,
       "installed_index_bytes": 131072,
-      "compressed_core_bytes": 58405,
+      "compressed_core_bytes": 54523,
       "unique_passes": [
         "fortran-lang-do-concurrent",
         "lfortran-filter-general-docs"
@@ -308,17 +308,17 @@
         "lfortran-filter-general-docs"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 6.715909677419354
+      "rank_regressions_without_source": 0,
+      "rank_improvements_without_source": 2,
+      "mean_latency_ms_without_source": 6.91298064516129
     },
     {
       "source_id": "fpm-0.13.0-docs",
       "chunks": 250,
       "semantic_vectors": 250,
-      "chunk_bytes": 242571,
+      "chunk_bytes": 242563,
       "installed_index_bytes": 442368,
-      "compressed_core_bytes": 165569,
+      "compressed_core_bytes": 163337,
       "unique_passes": [
         "fpm-clean-output",
         "fpm-compile-commands",
@@ -341,16 +341,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 2,
-      "rank_improvements_without_source": 2,
-      "mean_latency_ms_without_source": 7.043193548387096
+      "rank_improvements_without_source": 4,
+      "mean_latency_ms_without_source": 6.658161290322581
     },
     {
       "source_id": "fypp-3.2-manual",
-      "chunks": 75,
-      "semantic_vectors": 75,
-      "chunk_bytes": 92311,
-      "installed_index_bytes": 180224,
-      "compressed_core_bytes": 70947,
+      "chunks": 72,
+      "semantic_vectors": 72,
+      "chunk_bytes": 91375,
+      "installed_index_bytes": 172032,
+      "compressed_core_bytes": 72608,
       "unique_passes": [
         "fypp-command-line",
         "fypp-include-path",
@@ -367,16 +367,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 0,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 7.853322580645162
+      "rank_improvements_without_source": 2,
+      "mean_latency_ms_without_source": 6.946470967741935
     },
     {
       "source_id": "gfortran-16.2.0-manual",
       "chunks": 817,
       "semantic_vectors": 817,
-      "chunk_bytes": 1168064,
+      "chunk_bytes": 1168181,
       "installed_index_bytes": 2256896,
-      "compressed_core_bytes": 732435,
+      "compressed_core_bytes": 732103,
       "unique_passes": [
         "gfortran-argument-mismatch",
         "gfortran-c-pointer",
@@ -399,17 +399,17 @@
         "legacy-dec-structure-derived-type"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 8,
-      "rank_improvements_without_source": 8,
-      "mean_latency_ms_without_source": 6.168529032258064
+      "rank_regressions_without_source": 6,
+      "rank_improvements_without_source": 9,
+      "mean_latency_ms_without_source": 6.1293870967741935
     },
     {
       "source_id": "gnu-make-4.4.1-build-reference",
       "chunks": 64,
       "semantic_vectors": 64,
-      "chunk_bytes": 104817,
+      "chunk_bytes": 104829,
       "installed_index_bytes": 208896,
-      "compressed_core_bytes": 80480,
+      "compressed_core_bytes": 80705,
       "unique_passes": [
         "gnu-make-automatic-variables",
         "gnu-make-disable-parallel",
@@ -425,17 +425,17 @@
         "gnu-make-pattern-rule"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 6.7869935483870965
+      "rank_regressions_without_source": 3,
+      "rank_improvements_without_source": 4,
+      "mean_latency_ms_without_source": 6.9472129032258065
     },
     {
       "source_id": "lfortran-0.71.0-docs",
       "chunks": 68,
       "semantic_vectors": 68,
-      "chunk_bytes": 86756,
-      "installed_index_bytes": 176128,
-      "compressed_core_bytes": 73666,
+      "chunk_bytes": 86755,
+      "installed_index_bytes": 172032,
+      "compressed_core_bytes": 76484,
       "unique_passes": [
         "lfortran-c-compiler-override",
         "lfortran-cell-magics",
@@ -466,16 +466,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 0,
-      "rank_improvements_without_source": 1,
-      "mean_latency_ms_without_source": 7.109529032258065
+      "rank_improvements_without_source": 3,
+      "mean_latency_ms_without_source": 6.81461935483871
     },
     {
       "source_id": "llvm-flang-23.1.8-docs",
       "chunks": 200,
       "semantic_vectors": 200,
-      "chunk_bytes": 258712,
-      "installed_index_bytes": 499712,
-      "compressed_core_bytes": 213681,
+      "chunk_bytes": 258765,
+      "installed_index_bytes": 503808,
+      "compressed_core_bytes": 210683,
       "unique_passes": [
         "flang-drivers",
         "flang-extensions-default",
@@ -488,7 +488,6 @@
         "language-generic-distinguishability"
       ],
       "passes_lost_without_source": [
-        "cmake-fortran-modules",
         "flang-drivers",
         "flang-extensions-default",
         "flang-gfortran-options",
@@ -501,16 +500,16 @@
       ],
       "recovered_passes_without_source": [],
       "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 3,
-      "mean_latency_ms_without_source": 6.764735483870967
+      "rank_improvements_without_source": 7,
+      "mean_latency_ms_without_source": 6.974600000000001
     },
     {
       "source_id": "numpy-2.5.2-f2py-docs",
-      "chunks": 149,
-      "semantic_vectors": 149,
-      "chunk_bytes": 200544,
+      "chunks": 148,
+      "semantic_vectors": 148,
+      "chunk_bytes": 200253,
       "installed_index_bytes": 397312,
-      "compressed_core_bytes": 158556,
+      "compressed_core_bytes": 158161,
       "unique_passes": [
         "f2py-array-copy",
         "f2py-callback",
@@ -525,18 +524,20 @@
         "f2py-quick-wrap",
         "f2py-signature-intent"
       ],
-      "recovered_passes_without_source": [],
+      "recovered_passes_without_source": [
+        "cmake-fortran-modules"
+      ],
       "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 2,
-      "mean_latency_ms_without_source": 6.779709677419355
+      "rank_improvements_without_source": 3,
+      "mean_latency_ms_without_source": 6.828251612903225
     },
     {
       "source_id": "old-fortran-programming-idioms",
-      "chunks": 88,
-      "semantic_vectors": 88,
-      "chunk_bytes": 128963,
-      "installed_index_bytes": 278528,
-      "compressed_core_bytes": 111635,
+      "chunks": 89,
+      "semantic_vectors": 89,
+      "chunk_bytes": 129418,
+      "installed_index_bytes": 274432,
+      "compressed_core_bytes": 111716,
       "unique_passes": [
         "legacy-alternate-return",
         "legacy-assigned-goto"
@@ -546,17 +547,17 @@
         "legacy-assigned-goto"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
-      "rank_improvements_without_source": 5,
-      "mean_latency_ms_without_source": 7.175993548387097
+      "rank_regressions_without_source": 0,
+      "rank_improvements_without_source": 8,
+      "mean_latency_ms_without_source": 6.891483870967742
     },
     {
       "source_id": "openmp-6.0.1-fortran-examples",
-      "chunks": 571,
-      "semantic_vectors": 571,
-      "chunk_bytes": 886281,
-      "installed_index_bytes": 1679360,
-      "compressed_core_bytes": 562811,
+      "chunks": 551,
+      "semantic_vectors": 551,
+      "chunk_bytes": 879784,
+      "installed_index_bytes": 1667072,
+      "compressed_core_bytes": 558474,
       "unique_passes": [
         "openmp-atomic-capture-fortran",
         "openmp-collapse-fortran",
@@ -572,17 +573,17 @@
         "openmp-task-depend-fortran"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 5,
-      "rank_improvements_without_source": 5,
-      "mean_latency_ms_without_source": 6.107625806451613
+      "rank_regressions_without_source": 4,
+      "rank_improvements_without_source": 7,
+      "mean_latency_ms_without_source": 6.349922580645161
     },
     {
       "source_id": "openmpi-5.0.10-fortran-reference",
       "chunks": 362,
       "semantic_vectors": 362,
-      "chunk_bytes": 350685,
+      "chunk_bytes": 350931,
       "installed_index_bytes": 704512,
-      "compressed_core_bytes": 192760,
+      "compressed_core_bytes": 195598,
       "unique_passes": [
         "openmpi-allreduce",
         "openmpi-cartesian-shift",
@@ -610,9 +611,9 @@
         "openmpi-source-filter"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 4,
-      "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 6.6106
+      "rank_regressions_without_source": 2,
+      "rank_improvements_without_source": 1,
+      "mean_latency_ms_without_source": 6.545690322580645
     },
     {
       "source_id": "prima-modernization-case-study",
@@ -620,7 +621,7 @@
       "semantic_vectors": 3,
       "chunk_bytes": 3897,
       "installed_index_bytes": 4096,
-      "compressed_core_bytes": 5308,
+      "compressed_core_bytes": 6972,
       "unique_passes": [
         "legacy-differential-testing",
         "legacy-incremental-migration"
@@ -630,17 +631,17 @@
         "legacy-incremental-migration"
       ],
       "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 1,
+      "rank_regressions_without_source": 0,
       "rank_improvements_without_source": 0,
-      "mean_latency_ms_without_source": 7.024987096774193
+      "mean_latency_ms_without_source": 7.098761290322581
     },
     {
       "source_id": "stdlib-0.8.1-docs",
-      "chunks": 1854,
-      "semantic_vectors": 1854,
-      "chunk_bytes": 1354473,
-      "installed_index_bytes": 2338816,
-      "compressed_core_bytes": 610590,
+      "chunks": 1853,
+      "semantic_vectors": 1853,
+      "chunk_bytes": 1354016,
+      "installed_index_bytes": 2334720,
+      "compressed_core_bytes": 610312,
       "unique_passes": [
         "stdlib-dynamic-text",
         "stdlib-hashmap",
@@ -661,10 +662,12 @@
         "stdlib-string-number",
         "stdlib-string-type"
       ],
-      "recovered_passes_without_source": [],
-      "rank_regressions_without_source": 9,
-      "rank_improvements_without_source": 8,
-      "mean_latency_ms_without_source": 5.8386387096774195
+      "recovered_passes_without_source": [
+        "cmake-fortran-modules"
+      ],
+      "rank_regressions_without_source": 7,
+      "rank_improvements_without_source": 9,
+      "mean_latency_ms_without_source": 5.874122580645161
     }
   ]
 }

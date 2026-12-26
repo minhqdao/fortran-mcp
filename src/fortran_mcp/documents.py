@@ -7,10 +7,10 @@ import json
 import re
 import tempfile
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 from posixpath import normpath
-from typing import Self
+from typing import NamedTuple, Self
 
 from pydantic import Field, model_validator
 
@@ -19,7 +19,11 @@ from fortran_mcp.ingest import IngestionError
 from fortran_mcp.sources import IngestionRecord, StrictModel, load_registry
 
 MAX_CHUNK_CHARS = 1_600
+MIN_TRAILING_CHARS = 400
+OUTSIDE_BREAK_MIN_RATIO = 0.6
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?$")
+FENCE_LINE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+ANNOTATION_INFO = re.compile(r"\[\d*\]")
 LITERAL_INCLUDE = re.compile(r"^```\{literalinclude\}\s+(.+?)\s*$")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 INLINE_SECTION_TITLES = frozenset(
@@ -66,6 +70,25 @@ class DocumentBuildError(RuntimeError):
     """Raised when ingested documents cannot be built safely."""
 
 
+class Fence(NamedTuple):
+    """Open Markdown fence marker and its stripped opening line."""
+
+    char: str
+    length: int
+    line: str
+
+
+class _FenceLayout(NamedTuple):
+    """Per-line fence context and indivisible literal-include spans."""
+
+    before: list[Fence | None]
+    after: list[Fence | None]
+    outside_blank: list[bool]
+    inside_blank: list[bool]
+    in_atomic: list[bool]
+    span_end: list[int]
+
+
 def _content_start(lines: list[str]) -> int:
     if not lines or lines[0].strip() != "---":
         return 0
@@ -83,18 +106,71 @@ def _has_substantive_body(lines: list[str]) -> bool:
     )
 
 
-def _sections(lines: list[str]) -> Iterator[tuple[tuple[str, ...], int, int]]:
+def _advance_fence(open_fence: Fence | None, line: str) -> Fence | None:
+    """Advance CommonMark fenced-code state on one line (fences never nest)."""
+    match = FENCE_LINE.match(line)
+    if match is None:
+        return open_fence
+    marker, info_raw = match.group(1), match.group(2)
+    info = info_raw.strip()
+    char, length = marker[0], len(marker)
+    if open_fence is not None:
+        if char == open_fence.char and length >= open_fence.length and not info:
+            return None
+        return open_fence
+    if char == "`" and "`" in info_raw:
+        return None
+    return Fence(char, length, line.strip())
+
+
+def _advance_layout_fence(open_fence: Fence | None, line: str) -> Fence | None:
+    """Track real openers/closers while ignoring trailing } or [n] closers as openers."""
+    match = FENCE_LINE.match(line.lstrip())
+    if match is None:
+        return open_fence
+    marker, info_raw = match.group(1), match.group(2)
+    info = info_raw.strip()
+    char, length = marker[0], len(marker)
+    if open_fence is not None:
+        annotation_close = info == "}" or ANNOTATION_INFO.fullmatch(info) is not None
+        if (
+            char == open_fence.char
+            and length >= open_fence.length
+            and (not info or annotation_close)
+        ):
+            return None
+        return open_fence
+    if info and info[0] in "}]":
+        return None
+    return Fence(char, length, line.strip())
+
+
+def _is_literal_include_closer(line: str) -> bool:
+    return line.lstrip().startswith("```")
+
+
+def _literal_include_end(lines: list[str], start: int) -> int:
+    """Return the exclusive end index of a literal-include block starting at start."""
+    index = start + 1
+    while index < len(lines) and not _is_literal_include_closer(lines[index]):
+        index += 1
+    if index < len(lines):
+        index += 1
+    return index
+
+
+def _sections(lines: list[str], layout: _FenceLayout) -> Iterator[tuple[tuple[str, ...], int, int]]:
     start = _content_start(lines)
     section_start = start
     headings: list[str] = []
     section_headings: tuple[str, ...] = ()
-    in_fence = False
 
     for index in range(start, len(lines)):
-        stripped = lines[index].lstrip()
-        if stripped.startswith(("```", "~~~")):
-            in_fence = not in_fence
-        match = None if in_fence else HEADING.match(lines[index])
+        match = (
+            None
+            if layout.before[index] is not None or layout.in_atomic[index]
+            else HEADING.match(lines[index])
+        )
         if match is None:
             continue
         level = len(match.group(1))
@@ -114,44 +190,159 @@ def _sections(lines: list[str]) -> Iterator[tuple[tuple[str, ...], int, int]]:
         yield section_headings, section_start, len(lines) - 1
 
 
-def _fence_safe_blanks(lines: list[str]) -> list[bool]:
-    """Flag blank lines that sit outside every code fence, so splits keep fences whole."""
-    depth = 0
-    safe: list[bool] = []
-    for line in lines:
-        if line.lstrip().startswith(("```", "~~~")):
-            depth += 1
-        safe.append(not line.strip() and depth % 2 == 0)
-    return safe
+def _fence_state(lines: list[str]) -> _FenceLayout:
+    """Return fence contexts and literal-include spans so sections and cuts agree."""
+    count = len(lines)
+    before: list[Fence | None] = [None] * count
+    after: list[Fence | None] = [None] * count
+    outside_blank = [False] * count
+    inside_blank = [False] * count
+    in_atomic = [False] * count
+    span_end = list(range(count))
+    open_fence: Fence | None = None
+    index = 0
+    while index < count:
+        line = lines[index]
+        if LITERAL_INCLUDE.match(line):
+            last = _literal_include_end(lines, index) - 1
+            for position in range(index, last + 1):
+                before[position] = open_fence
+                after[position] = open_fence
+                in_atomic[position] = True
+                span_end[position] = last
+            index = last + 1
+            continue
+        before[index] = open_fence
+        open_fence = _advance_layout_fence(open_fence, line)
+        after[index] = open_fence
+        if not line.strip():
+            outside_blank[index] = open_fence is None
+            inside_blank[index] = before[index] is not None
+        index += 1
+    return _FenceLayout(before, after, outside_blank, inside_blank, in_atomic, span_end)
+
+
+def _rebalance_ranges(
+    ranges: list[tuple[int, int]],
+    lines: list[str],
+    cost: Callable[[int, int], int],
+    layout: _FenceLayout,
+) -> list[tuple[int, int]]:
+    """Avoid tiny trailing orphan chunks by merging or re-cutting the last two ranges."""
+    while len(ranges) >= 2:
+        prev_start, prev_end = ranges[-2]
+        start, end = ranges[-1]
+        if cost(start, end) >= MIN_TRAILING_CHARS:
+            break
+        if cost(prev_start, end) <= MAX_CHUNK_CHARS:
+            ranges[-2:] = [(prev_start, end)]
+            continue
+        best: tuple[int, int, int] | None = None
+        for cut in range(prev_start + 1, prev_end):
+            if layout.in_atomic[cut] or not lines[cut].strip():
+                continue
+            right_start = cut + 1
+            while (
+                right_start <= end
+                and not layout.in_atomic[right_start]
+                and not lines[right_start].strip()
+                and layout.before[right_start] is None
+            ):
+                right_start += 1
+            if right_start > end or layout.in_atomic[right_start]:
+                continue
+            left = cost(prev_start, cut)
+            right = cost(right_start, end)
+            if left > MAX_CHUNK_CHARS or right > MAX_CHUNK_CHARS:
+                continue
+            score = max(left, right)
+            if best is None or score < best[0]:
+                best = (score, cut, right_start)
+        if best is None:
+            break
+        ranges[-2:] = [(prev_start, best[1]), (best[2], end)]
+    return ranges
 
 
 def _bounded_ranges(
-    lines: list[str], start: int, end: int, sizes: Sequence[int], safe_blank: Sequence[bool]
-) -> Iterator[tuple[int, int]]:
+    lines: list[str],
+    start: int,
+    end: int,
+    layout: _FenceLayout,
+    cost: Callable[[int, int], int],
+) -> list[tuple[int, int]]:
+    """Split a section into non-overlapping ranges that never cut atomic spans."""
+
+    def trim_pair(a: int, b: int) -> tuple[int, int]:
+        while a <= b and not layout.in_atomic[a] and not lines[a].strip():
+            a += 1
+        while b > a and not layout.in_atomic[b] and not lines[b].strip():
+            b -= 1
+        return a, b
+
+    ranges: list[tuple[int, int]] = []
     chunk_start = start
-    size = 0
-    last_blank: int | None = None
     index = start
+    cur_end: int | None = None
+    last_outside_cut: int | None = None
+    last_inside_cut: int | None = None
+
     while index <= end:
-        line_size = sizes[index]
-        if size and size + line_size > MAX_CHUNK_CHARS:
-            chunk_end = (
-                last_blank if last_blank is not None and last_blank > chunk_start + 1 else index - 1
-            )
-            yield chunk_start, chunk_end
-            chunk_start = chunk_end + 1
-            while chunk_start <= end and not lines[chunk_start].strip():
-                chunk_start += 1
-            index = chunk_start
-            size = 0
-            last_blank = None
+        unit_start = index
+        unit_end = min(layout.span_end[index], end)
+        if cur_end is not None and cost(*trim_pair(chunk_start, unit_end)) > MAX_CHUNK_CHARS:
+            cut_candidates: list[int] = []
+            if last_outside_cut is not None and last_outside_cut >= chunk_start:
+                pair = trim_pair(chunk_start, last_outside_cut)
+                outside_cost = cost(*pair)
+                if (
+                    pair[0] <= pair[1]
+                    and outside_cost >= MAX_CHUNK_CHARS * OUTSIDE_BREAK_MIN_RATIO
+                    and outside_cost <= MAX_CHUNK_CHARS
+                ):
+                    cut_candidates.append(pair[1])
+            for candidate in (last_inside_cut, last_outside_cut):
+                if candidate is not None and candidate > chunk_start:
+                    pair = trim_pair(chunk_start, candidate)
+                    if pair[0] < pair[1] and cost(*pair) <= MAX_CHUNK_CHARS:
+                        cut_candidates.append(pair[1])
+            fallback = trim_pair(chunk_start, cur_end)
+            chunk_end = cut_candidates[0] if cut_candidates else fallback[1]
+            chunk_end = min(max(chunk_end, chunk_start), fallback[1])
+            first_start, first_end = trim_pair(chunk_start, chunk_end)
+            if first_start <= first_end:
+                ranges.append((first_start, first_end))
+                next_start = first_end + 1
+            else:
+                next_start = chunk_start + 1
+            while (
+                next_start < unit_start
+                and not layout.in_atomic[next_start]
+                and not lines[next_start].strip()
+                and layout.before[next_start] is None
+            ):
+                next_start += 1
+            chunk_start = next_start
+            index = next_start
+            cur_end = None
+            last_outside_cut = last_inside_cut = None
             continue
-        size += line_size
-        if safe_blank[index]:
-            last_blank = index
-        index += 1
-    if chunk_start <= end:
-        yield chunk_start, end
+
+        cur_end = unit_end
+        if layout.outside_blank[unit_end] or layout.inside_blank[unit_end]:
+            cut = unit_end - 1
+            if cut >= chunk_start and lines[cut].strip() and not layout.in_atomic[cut]:
+                if layout.outside_blank[unit_end]:
+                    last_outside_cut = cut
+                else:
+                    last_inside_cut = cut
+        index = unit_end + 1
+
+    if cur_end is not None:
+        last_start, last_end = trim_pair(chunk_start, cur_end)
+        if last_start <= last_end:
+            ranges.append((last_start, last_end))
+    return _rebalance_ranges(ranges, lines, cost, layout)
 
 
 def _matches(path: str, patterns: tuple[str, ...]) -> bool:
@@ -171,18 +362,67 @@ def _include_target(page_path: str, relative_target: str, documents: dict[str, s
     return target
 
 
-def _line_sizes(lines: list[str], *, page_path: str, documents: dict[str, str]) -> list[int]:
-    """Return rendered byte budgets per line, charging literal includes their expanded size."""
-    sizes: list[int] = []
-    for line in lines:
-        match = LITERAL_INCLUDE.match(line)
-        if match is None:
-            sizes.append(len(line) + 1)
+def _range_cost_fn(
+    lines: list[str],
+    layout: _FenceLayout,
+    *,
+    page_path: str,
+    documents: dict[str, str],
+) -> Callable[[int, int], int]:
+    """Return a prefix-sum cost function bounding rendered chunk length including wrappers."""
+    count = len(lines)
+    chars = [0] * count
+    pieces = [0] * count
+    index = 0
+    while index < count:
+        if layout.in_atomic[index]:
+            last = layout.span_end[index]
+            match = LITERAL_INCLUDE.match(lines[index])
+            if match is None:
+                raise DocumentBuildError(f"literal include state mismatch: {page_path}:{index + 1}")
+            target = _include_target(page_path, match.group(1), documents)
+            suffix = Path(target).suffix.lstrip(".")
+            body = documents[target].rstrip()
+            chars[index] = (len(suffix) + 3) + len(body) + 3
+            pieces[index] = 3
+            for position in range(index + 1, last + 1):
+                chars[position] = 0
+                pieces[position] = 0
+            index = last + 1
             continue
-        target = _include_target(page_path, match.group(1), documents)
-        suffix = Path(target).suffix.lstrip(".")
-        sizes.append(len(documents[target].rstrip()) + len(suffix) + 8)
-    return sizes
+        chars[index] = len(lines[index])
+        pieces[index] = 1
+        index += 1
+
+    prefix_chars = [0] * (count + 1)
+    prefix_pieces = [0] * (count + 1)
+    for i in range(count):
+        prefix_chars[i + 1] = prefix_chars[i] + chars[i]
+        prefix_pieces[i + 1] = prefix_pieces[i] + pieces[i]
+    max_close_len = max(
+        (len(m.group(1)) for line in lines if (m := FENCE_LINE.match(line.lstrip()))),
+        default=3,
+    )
+
+    def cost(a: int, b: int) -> int:
+        if a > b:
+            return 0
+        body_chars = prefix_chars[b + 1] - prefix_chars[a]
+        joins = max(0, prefix_pieces[b + 1] - prefix_pieces[a] - 1)
+        opening = layout.before[a]
+        open_extra = (len(opening.line) + 1) if opening is not None else 0
+        close_extra = max_close_len + 1
+        return body_chars + joins + open_extra + close_extra
+
+    return cost
+
+
+def _commonmark_open_fence(text: str) -> Fence | None:
+    """Return the CommonMark fence left open at the end of text, if any."""
+    open_fence: Fence | None = None
+    for line in text.splitlines():
+        open_fence = _advance_fence(open_fence, line)
+    return open_fence
 
 
 def _render_range(
@@ -197,22 +437,18 @@ def _render_range(
     included_paths: list[str] = []
     index = start
     while index <= end:
-        match = LITERAL_INCLUDE.match(lines[index])
+        line = lines[index]
+        match = LITERAL_INCLUDE.match(line)
         if match is None:
-            rendered.append(lines[index])
+            rendered.append(line)
             index += 1
             continue
 
-        relative_target = match.group(1)
-        target = _include_target(page_path, relative_target, documents)
+        target = _include_target(page_path, match.group(1), documents)
         suffix = Path(target).suffix.lstrip(".")
         rendered.extend((f"```{suffix}", documents[target].rstrip(), "```"))
         included_paths.append(target)
-        index += 1
-        while index <= end and not lines[index].startswith("```"):
-            index += 1
-        if index <= end:
-            index += 1
+        index = min(end + 1, _literal_include_end(lines, index))
     return "\n".join(rendered).strip(), tuple(included_paths)
 
 
@@ -225,10 +461,16 @@ def _chunks_for_file(
     documents: dict[str, str],
 ) -> Iterator[DocumentChunk]:
     lines = content.splitlines()
-    sizes = _line_sizes(lines, page_path=path, documents=documents)
-    safe_blank = _fence_safe_blanks(lines)
-    for headings, section_start, section_end in _sections(lines):
-        for start, end in _bounded_ranges(lines, section_start, section_end, sizes, safe_blank):
+    layout = _fence_state(lines)
+    cost = _range_cost_fn(lines, layout, page_path=path, documents=documents)
+    for headings, section_start, section_end in _sections(lines, layout):
+        for start, end in _bounded_ranges(lines, section_start, section_end, layout, cost):
+            while start <= end and not layout.in_atomic[start] and not lines[start].strip():
+                start += 1
+            while end > start and not layout.in_atomic[end] and not lines[end].strip():
+                end -= 1
+            if start > end:
+                continue
             text, included_paths = _render_range(
                 lines,
                 start,
@@ -238,6 +480,12 @@ def _chunks_for_file(
             )
             if not text:
                 continue
+            opening = layout.before[start]
+            if opening is not None:
+                text = f"{opening.line}\n{text}"
+            still_open = _commonmark_open_fence(text)
+            if still_open is not None:
+                text = f"{text}\n{still_open.char * still_open.length}"
             content_hash = hashlib.sha256(text.encode()).hexdigest()
             identity = f"{source_id}\0{revision}\0{path}\0{start + 1}\0{end + 1}\0{content_hash}"
             yield DocumentChunk(

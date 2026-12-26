@@ -11,6 +11,7 @@ from fortran_mcp.documents import (
     MAX_CHUNK_CHARS,
     DocumentBuildError,
     DocumentChunk,
+    _commonmark_open_fence,
     build_documents,
 )
 from fortran_mcp.ingest import ingest_source
@@ -23,12 +24,18 @@ def _source() -> Source:
     return load_registry(REGISTRY_PATH).sources[0]
 
 
-def _archive(source: Source, content: bytes, include_content: bytes = b'name = "demo"\n') -> bytes:
+def _archive(
+    source: Source,
+    content: bytes,
+    include_content: bytes = b'name = "demo"\n',
+    extra_files: dict[str, bytes] | None = None,
+) -> bytes:
     buffer = BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
         files = {
             f"{source.archive_root}/pages/guide.md": content,
             f"{source.archive_root}/src/example.toml": include_content,
+            **{f"{source.archive_root}/{name}": data for name, data in (extra_files or {}).items()},
         }
         for name, file_content in files.items():
             member = tarfile.TarInfo(name)
@@ -38,12 +45,26 @@ def _archive(source: Source, content: bytes, include_content: bytes = b'name = "
 
 
 def _build_chunks(
-    content: bytes, tmp_path: Path, include_content: bytes = b'name = "demo"\n'
+    content: bytes,
+    tmp_path: Path,
+    include_content: bytes = b'name = "demo"\n',
+    extra_files: dict[str, bytes] | None = None,
 ) -> tuple[DocumentChunk, ...]:
     source = _source()
-    archive = _archive(source, content, include_content)
+    archive = _archive(source, content, include_content, extra_files)
     ingest_source(source, tmp_path, downloader=lambda _url, _timeout, _limit: archive)
     return build_documents(source.id, tmp_path)
+
+
+def _assert_well_formed_chunks(
+    chunks: list[DocumentChunk] | tuple[DocumentChunk, ...], content: bytes
+) -> None:
+    lines = content.decode("utf-8").splitlines()
+    assert all(len(chunk.text) <= MAX_CHUNK_CHARS for chunk in chunks)
+    assert all(_commonmark_open_fence(chunk.text) is None for chunk in chunks)
+    assert all(lines[chunk.line_start - 1].strip() for chunk in chunks)
+    assert all(lines[chunk.line_end - 1].strip() for chunk in chunks)
+    assert all(left.line_end < right.line_start for left, right in pairwise(chunks))
 
 
 def _ingest_fixture(tmp_path: Path) -> None:
@@ -190,3 +211,142 @@ def test_splits_prefer_boundaries_outside_code_fences(tmp_path: Path) -> None:
     assert len(chunks) > 1
     assert all(len(chunk.text) <= MAX_CHUNK_CHARS for chunk in chunks)
     assert all(chunk.text.count("```") % 2 == 0 for chunk in chunks)
+
+
+def test_oversized_single_fence_splits_at_inner_blanks_and_stays_balanced(
+    tmp_path: Path,
+) -> None:
+    blocks = [
+        "\n".join(f"! {block}-{index:03d} " + "y" * 60 for index in range(6)) for block in range(5)
+    ]
+    content = "# Guide\n\n```fortran\n" + "\n\n".join(blocks) + "\n```\n"
+    raw = content.encode()
+    chunks = _build_chunks(raw, tmp_path)
+
+    assert len(chunks) > 1
+    _assert_well_formed_chunks(chunks, raw)
+    assert all("```fortran" in chunk.text for chunk in chunks)
+    assert all(chunk.headings == ("Guide",) for chunk in chunks)
+    # Splits land at the blank lines between code blocks, not mid-comment.
+    lines = content.splitlines()
+    assert any(
+        chunk.line_start > 1 and not lines[chunk.line_start - 2].strip() for chunk in chunks[1:]
+    )
+
+
+@pytest.mark.parametrize("marker", ["~~~", "````"])
+def test_oversized_fence_uses_matching_marker_length(tmp_path: Path, marker: str) -> None:
+    code = "\n".join(f"! {index:03d} " + "y" * 70 for index in range(40))
+    content = f"# Guide\n\n{marker}fortran\n{code}\n{marker}\n"
+    raw = content.encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    assert len(chunks) > 1
+    _assert_well_formed_chunks(chunks, raw)
+    assert all(f"{marker}fortran" in chunk.text for chunk in chunks)
+    assert all(chunk.text.rstrip().endswith(marker) for chunk in chunks)
+
+
+def test_nonstandard_fence_wrappers_do_not_invert_parity(tmp_path: Path) -> None:
+    code = "\n".join(f"! {index:03d} " + "y" * 70 for index in range(40))
+    raw = (
+        f"# Guide\n\n{{small```text\nsmall output\n```}}\n\n## Code\n\n```fortran\n{code}\n```\n"
+    ).encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    assert len(chunks) > 1
+    _assert_well_formed_chunks(chunks, raw)
+    assert not any("```\n```fortran" in chunk.text for chunk in chunks)
+    assert all(
+        "```fortran" in chunk.text
+        for chunk in chunks
+        if "! 000" in chunk.text or "! 03" in chunk.text
+    )
+
+
+def test_literal_include_stays_atomic(tmp_path: Path) -> None:
+    include = "```{literalinclude} ../src/example.toml\n:language: toml\n```"
+    filler = ("\n".join(f"line {index} " + "z" * 60 for index in range(30)) + "\n\n") * 2
+    raw = f"# Guide\n\n{filler}{include}\n\n{filler}".encode()
+
+    chunks = _build_chunks(raw, tmp_path, include_content=b'name = "demo"\n')
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert all("{literalinclude}" not in chunk.text for chunk in chunks)
+    assert sum(len(chunk.included_paths) for chunk in chunks) == 1
+    assert any('```toml\nname = "demo"\n```' in chunk.text for chunk in chunks)
+
+
+def test_literal_includes_are_never_dropped_at_section_or_budget_cuts(tmp_path: Path) -> None:
+    filler = "\n".join(f"text {index} " + "x" * 90 for index in range(18))
+    directives = []
+    extra: dict[str, bytes] = {}
+    for index in range(5):
+        rel = f"src/tutorial/file_{index}.f90"
+        extra[rel] = f"program demo_{index}\nend program demo_{index}\n".encode()
+        closing = "   ```" if index % 2 else "```"
+        directives.append(
+            f"## Step {index}\n\nText before include {index}.\n\n"
+            f"```{{literalinclude}} ../{rel}\n:language: fortran\n:linenos:\n{closing}"
+        )
+    parts = [f"# Guide\n\n{filler}"]
+    for directive in directives:
+        parts.append(f"{directive}\n\n{filler}")
+    raw = "\n\n".join(parts).encode()
+
+    chunks = _build_chunks(raw, tmp_path, extra_files=extra)
+
+    _assert_well_formed_chunks(chunks, raw)
+    expected_paths = {f"src/tutorial/file_{index}.f90": 1 for index in range(5)}
+    found: dict[str, int] = {}
+    for chunk in chunks:
+        assert "{literalinclude}" not in chunk.text
+        assert ":language: fortran" not in chunk.text
+        for path in chunk.included_paths:
+            found[path] = found.get(path, 0) + 1
+    assert found == expected_paths
+    for index in range(5):
+        assert any(f"program demo_{index}" in chunk.text for chunk in chunks)
+
+
+@pytest.mark.parametrize("trailing", ["\n", ""])
+def test_eof_footnote_closer_does_not_leave_open_fence(tmp_path: Path, trailing: str) -> None:
+    code = "\n".join(f"! line {index:02d} " + "y" * 60 for index in range(40))
+    raw = f"# Example\n\n```fortran\n{code}\n```[1]{trailing}".encode()
+    chunks = _build_chunks(raw, tmp_path)
+    assert len(chunks) > 1
+    _assert_well_formed_chunks(chunks, raw)
+
+
+def test_info_fence_line_inside_code_block_does_not_nest(tmp_path: Path) -> None:
+    inner = "\n".join(f"print *, {index} " + "z" * 50 for index in range(20))
+    raw = (
+        f"# Callbacks\n\n```python\n>>> run()\n{inner}\n```text\nresult = 1\n```\n\n"
+        "Trailing prose after the python block that must sit outside any fence.\n"
+        + "\n".join(f"More explanation {index} " + "w" * 70 for index in range(30))
+        + "\n\n## Next section\n\nBody of next section.\n"
+    ).encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any("Trailing prose after the python block" in chunk.text for chunk in chunks)
+    assert any(chunk.headings == ("Callbacks", "Next section") for chunk in chunks)
+
+
+def test_tilde_lines_inside_backtick_fence_do_not_open_nested_fence(tmp_path: Path) -> None:
+    raw = (
+        "# Guide\n\n```fortran\nreal :: x\n~~~\n"
+        + "call step(x) ! "
+        + "q" * 1500
+        + "\nend\n```\n\n## After\n\nParagraph after the code fence.\n"
+    ).encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(
+        chunk.headings == ("Guide", "After") and "Paragraph after" in chunk.text for chunk in chunks
+    )
