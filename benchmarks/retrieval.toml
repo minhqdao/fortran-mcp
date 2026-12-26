@@ -1007,42 +1007,41 @@ expected_terms = ["Fortran patterns"]
 [[cases]]
 id = "flang-extensions-default"
 category = "paraphrase"
-query = "Which Fortran extensions and deleted legacy features does LLVM Flang accept by default?"
+query = "Which legacy Fortran features such as REAL*4 kind declarations and DEC STRUCTURE records does LLVM Flang accept by default?"
 compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/Extensions.md"
 expected_heading = "Extensions, deletions, and legacy features supported by default"
-expected_terms = ["flang"]
+expected_terms = ["REAL*4", "STRUCTURE"]
 
 [[cases]]
 id = "flang-unsupported-extensions"
 category = "paraphrase"
-query = "Which Fortran extensions and legacy features does Flang deliberately not support?"
+query = "Which legacy Fortran features such as REDIMENSION, ENCODE and DECODE does Flang deliberately not support?"
 compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/Extensions.md"
 expected_heading = "Extensions and legacy features deliberately not supported"
-expected_terms = ["flang"]
+expected_terms = ["REDIMENSION", "ENCODE"]
 
 [[cases]]
 id = "flang-standards-support"
 category = "paraphrase"
-query = "Which Fortran standards including Fortran 2023 does LLVM Flang support?"
+query = "Which Fortran standards including Fortran 2023 does LLVM Flang support, and which major features are still missing?"
 compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/FortranStandardsSupport.md"
-expected_heading = "Fortran 2023"
-expected_terms = ["flang"]
+expected_terms = ["coarrays", "parameterized derived types"]
 
 [[cases]]
 id = "flang-gfortran-options"
 category = "paraphrase"
-query = "How do Flang compiler options compare with gfortran?"
+query = "How do Flang's -Ofast and -ffast-math flags compare with gfortran, and which gfortran warning flags are supported?"
 compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/FlangDriver.md"
 expected_heading = "Comparison with GCC/GFortran"
-expected_terms = ["gfortran"]
+expected_terms = ["-ffast-math", "crtfastmath.o", "-Werror"]
 
 [[cases]]
 id = "flang-preprocessing"
@@ -1052,7 +1051,7 @@ compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/Extensions.md"
 expected_heading = "Preprocessing behavior"
-expected_terms = ["preprocessing"]
+expected_terms = ["always run", "__COUNTER__"]
 
 [[cases]]
 id = "flang-drivers"
@@ -1061,8 +1060,7 @@ query = "What is the difference between Flang's compiler driver, linker driver, 
 compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/FlangDriver.md"
-expected_heading = "Flang drivers"
-expected_terms = ["frontend driver", "linker driver"]
+expected_terms = ["compiler driver", "frontend driver"]
 
 [[cases]]
 id = "flang-standard-violations"
@@ -1072,7 +1070,93 @@ compiler_filter = "flang"
 expected_source = "llvm-flang-23.1.8-docs"
 expected_path = "flang/docs/Extensions.md"
 expected_heading = "Intentional violations of the standard"
-expected_terms = ["flang"]
+expected_terms = ["BLOCK DATA", "NAMELIST"]
+
+[[cases]]
+id = "flang-fortran-2023-status"
+category = "paraphrase"
+query = "Does Flang support the Fortran 2023 typeof and classof specifiers and conditional expressions?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/FortranStandardsSupport.md"
+expected_heading = "Fortran 2023"
+expected_terms = ["classof", "Conditional expressions"]
+
+[[cases]]
+id = "flang-ignore-tkr"
+category = "paraphrase"
+query = "How do I disable type, kind, and rank checks for a dummy argument in a Flang interface block?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Directives.md"
+expected_terms = ["!dir$ ignore_tkr", "rank"]
+
+[[cases]]
+id = "flang-do-concurrent-restrictions"
+category = "paraphrase"
+query = "Which statements are prohibited in the body of a DO CONCURRENT loop?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/DoConcurrent.md"
+expected_terms = ["Image control statements", "PURE"]
+
+[[cases]]
+id = "flang-preprocessor-literals"
+category = "paraphrase"
+query = "Does the Fortran preprocessor expand macros inside quoted character literals and FORMAT edit descriptors?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Preprocessing.md"
+expected_heading = "Behavior common to (nearly) all compilers"
+expected_terms = ["character literals", "edit descriptors"]
+
+[[cases]]
+id = "flang-unsigned-type"
+category = "paraphrase"
+query = "Which Flang option enables the UNSIGNED data type and what can it be used with?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Unsigned.md"
+expected_terms = ["-funsigned", "SELECT CASE"]
+
+[[cases]]
+id = "flang-executable-stack"
+category = "paraphrase"
+query = "How do I stop the linker from failing with 'requires executable stack' when linking Flang objects?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/FAQ.md"
+expected_heading = "executable stack"
+expected_terms = ["-Wl,-z,execstack"]
+
+[[cases]]
+id = "flang-gpu-offload-runtime"
+category = "paraphrase"
+query = "How do I build the Flang runtime for AMDGPU and NVPTX GPU offloading?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/GettingStarted.md"
+expected_heading = "Building Flang-RT for accelerators"
+expected_terms = ["FlangOffload.cmake"]
+
+[[cases]]
+id = "flang-openmp-atomic-extensions"
+category = "paraphrase"
+query = "What extensions does Flang support for the OpenMP ATOMIC UPDATE construct?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/OpenMP-extensions.md"
+expected_heading = "ATOMIC Construct"
+expected_terms = ["ATOMIC UPDATE", "x = x"]
+
+[[cases]]
+id = "flang-real16-libquadmath"
+category = "paraphrase"
+query = "How does Flang provide REAL(16) math intrinsics and which CMake option links libquadmath?"
+compiler_filter = "flang"
+expected_source = "llvm-flang-23.1.8-docs"
+expected_path = "flang/docs/Real16MathSupport.md"
+expected_terms = ["libquadmath", "FLANG_RUNTIME_F128_MATH_LIB"]
 
 [[cases]]
 id = "lfortran-type-inference"

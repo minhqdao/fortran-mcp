@@ -50,7 +50,9 @@ def test_project_registry_is_valid() -> None:
     flang = registry.get("llvm-flang-23.1.8-docs")
     assert flang.compilers == ("flang",)
     assert flang.expected_document_count == 19
-    assert len(flang.excluded_document_paths) == 5
+    assert len(flang.excluded_document_paths) == 7
+    assert "flang/docs/ReleaseNotes.md" in flang.excluded_document_paths
+    assert "flang/docs/index.md" in flang.excluded_document_paths
     lfortran = registry.get("lfortran-0.71.0-docs")
     assert lfortran.compilers == ("lfortran",)
     assert lfortran.expected_document_count == 6

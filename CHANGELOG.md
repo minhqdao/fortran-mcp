@@ -4,7 +4,10 @@
 
 - Added LLVM Flang 23.1.8 documentation as a source tagged `compiler="flang"`, covering user-facing
   extensions, standards support, driver options, preprocessing, and directives. Raised the ingestion
-  download limit from 128 MiB to 192 MiB to accommodate the pinned LLVM source archive.
+  download limit from 128 MiB to 192 MiB to accommodate the pinned LLVM source archive. The toctree
+  index page and the unrendered release-notes template are excluded from chunking, and the Flang
+  benchmark cases use body-verified terms, with eight added for previously untested documents and
+  one for the Fortran 2023 status table.
 - Added LFortran 0.71.0 documentation as a source tagged `compiler="lfortran"`, covering the user
   guide and man-page compiler options, standards, extensions, interactive evaluation, and string
   allocation. The auto-generated `progress.md` status table is excluded from chunking.

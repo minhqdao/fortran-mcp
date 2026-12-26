@@ -1,12 +1,12 @@
 # Source contribution report
 
-Measured 2026-12-26 against the 169-case lexical suite, including seven LLVM Flang and twelve
+Measured 2026-12-27 against the 178-case lexical suite, including sixteen LLVM Flang and twelve
 LFortran-specific questions plus one `compiler="lfortran"` filter canary, and 23 stdlib cases.
 Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, and fence-balanced
-oversized-fence splits. The 25-source corpus contains 5,038 chunks, a
-12,664,832-byte installed index, and a 3,975,177-byte
-compressed core bundle, and passes 154 cases. Baseline hit@10 is 0.969,
-MRR is 0.795, and mean local query latency is 6.84 ms.
+oversized-fence splits. The 25-source corpus contains 5,026 chunks, a
+12,652,544-byte installed index, and a 3,968,224-byte
+compressed core bundle, and passes 163 cases. Baseline hit@10 is 0.970,
+MRR is 0.806, and mean local query latency is 7.65 ms.
 
 The reproducible command is:
 
@@ -28,31 +28,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 117592 | 278528 | 8 | 8 | 0 | 0 | 2 | 6.526 |
-| `cmake-4.4.0-fortran-docs` | 117 | 82340 | 229376 | 6 | 6 | 0 | 0 | 3 | 6.539 |
-| `codee-open-catalog-fortran-subset` | 43 | 33019 | 90112 | 5 | 5 | 0 | 0 | 1 | 6.615 |
-| `fortitude-0.9.2-reference` | 491 | 203125 | 651264 | 8 | 8 | 0 | 3 | 9 | 6.378 |
-| `fortran-lang-best-practices` | 42 | 49782 | 110592 | 1 | 1 | 0 | 0 | 0 | 6.651 |
-| `fortran-lang-build-and-link-guide` | 60 | 80960 | 200704 | 1 | 1 | 0 | 2 | 3 | 6.565 |
-| `fortran-lang-floating-point-guide` | 6 | 3611 | 8192 | 1 | 1 | 0 | 0 | 0 | 6.691 |
-| `fortran-lang-fortran-95-reference` | 86 | 81146 | 204800 | 1 | 1 | 0 | 1 | 2 | 6.589 |
-| `fortran-lang-intrinsics-reference` | 528 | 499961 | 1531904 | 3 | 3 | 0 | 4 | 7 | 6.135 |
-| `fortran-lang-object-oriented-programming` | 63 | 77016 | 204800 | 1 | 1 | 0 | 3 | 2 | 6.896 |
-| `fortran-lang-package-index-additions` | 35 | 45442 | 106496 | 7 | 7 | 0 | 2 | 4 | 6.665 |
-| `fortran-lang-python-rosetta-stone` | 28 | 31766 | 77824 | 1 | 1 | 0 | 0 | 1 | 6.661 |
-| `fortran-lang-quickstart` | 51 | 54552 | 135168 | 2 | 2 | 0 | 0 | 0 | 6.588 |
-| `fpm-0.13.0-docs` | 250 | 160821 | 438272 | 8 | 9 | 0 | 2 | 2 | 6.444 |
-| `fypp-3.2-manual` | 72 | 73456 | 172032 | 5 | 5 | 0 | 0 | 3 | 6.887 |
-| `gfortran-16.2.0-manual` | 817 | 733332 | 2256896 | 8 | 9 | 0 | 3 | 12 | 5.788 |
-| `gnu-make-4.4.1-build-reference` | 64 | 82054 | 212992 | 5 | 5 | 0 | 0 | 2 | 6.572 |
-| `lfortran-0.71.0-docs` | 68 | 78046 | 176128 | 12 | 12 | 0 | 0 | 2 | 6.566 |
-| `llvm-flang-23.1.8-docs` | 200 | 210694 | 499712 | 9 | 9 | 0 | 1 | 5 | 6.590 |
-| `numpy-2.5.2-f2py-docs` | 148 | 156119 | 389120 | 5 | 5 | 0 | 2 | 2 | 6.787 |
-| `old-fortran-programming-idioms` | 89 | 113829 | 278528 | 2 | 2 | 0 | 0 | 5 | 6.551 |
-| `openmp-6.0.1-fortran-examples` | 551 | 559513 | 1662976 | 5 | 5 | 0 | 3 | 8 | 5.981 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 193504 | 700416 | 11 | 11 | 0 | 3 | 2 | 6.341 |
-| `prima-modernization-case-study` | 3 | 6449 | 8192 | 2 | 2 | 0 | 0 | 0 | 6.661 |
-| `stdlib-0.8.1-docs` | 773 | 599449 | 1904640 | 22 | 22 | 0 | 3 | 11 | 5.945 |
+| `beliavsky-fortran-packages-list` | 91 | 117118 | 278528 | 8 | 8 | 0 | 0 | 2 | 7.420 |
+| `cmake-4.4.0-fortran-docs` | 117 | 83636 | 233472 | 6 | 6 | 0 | 0 | 3 | 7.269 |
+| `codee-open-catalog-fortran-subset` | 43 | 35677 | 98304 | 5 | 5 | 0 | 0 | 1 | 7.307 |
+| `fortitude-0.9.2-reference` | 491 | 202703 | 651264 | 8 | 8 | 0 | 2 | 9 | 7.100 |
+| `fortran-lang-best-practices` | 42 | 49107 | 118784 | 1 | 1 | 0 | 0 | 1 | 7.626 |
+| `fortran-lang-build-and-link-guide` | 60 | 83130 | 204800 | 1 | 1 | 0 | 2 | 3 | 7.315 |
+| `fortran-lang-floating-point-guide` | 6 | 4260 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.339 |
+| `fortran-lang-fortran-95-reference` | 86 | 82894 | 208896 | 1 | 1 | 0 | 1 | 3 | 7.219 |
+| `fortran-lang-intrinsics-reference` | 528 | 497386 | 1536000 | 3 | 3 | 0 | 4 | 7 | 6.662 |
+| `fortran-lang-object-oriented-programming` | 63 | 77434 | 204800 | 1 | 1 | 0 | 3 | 3 | 7.388 |
+| `fortran-lang-package-index-additions` | 35 | 47314 | 106496 | 7 | 7 | 0 | 2 | 5 | 7.213 |
+| `fortran-lang-python-rosetta-stone` | 28 | 32120 | 81920 | 1 | 1 | 0 | 0 | 2 | 7.341 |
+| `fortran-lang-quickstart` | 51 | 53758 | 135168 | 2 | 2 | 0 | 0 | 1 | 7.254 |
+| `fpm-0.13.0-docs` | 250 | 158019 | 442368 | 8 | 9 | 0 | 2 | 2 | 7.074 |
+| `fypp-3.2-manual` | 72 | 72743 | 176128 | 5 | 5 | 0 | 0 | 4 | 7.574 |
+| `gfortran-16.2.0-manual` | 817 | 732953 | 2256896 | 8 | 9 | 0 | 2 | 11 | 6.481 |
+| `gnu-make-4.4.1-build-reference` | 64 | 82484 | 217088 | 5 | 5 | 0 | 0 | 3 | 7.629 |
+| `lfortran-0.71.0-docs` | 68 | 80973 | 176128 | 12 | 12 | 0 | 0 | 2 | 7.221 |
+| `llvm-flang-23.1.8-docs` | 188 | 203741 | 487424 | 18 | 18 | 0 | 1 | 4 | 7.541 |
+| `numpy-2.5.2-f2py-docs` | 148 | 154874 | 389120 | 5 | 5 | 0 | 2 | 2 | 7.173 |
+| `old-fortran-programming-idioms` | 89 | 112613 | 282624 | 2 | 2 | 0 | 0 | 5 | 7.281 |
+| `openmp-6.0.1-fortran-examples` | 551 | 560558 | 1671168 | 5 | 5 | 0 | 2 | 8 | 6.670 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 193788 | 704512 | 11 | 11 | 0 | 3 | 2 | 6.969 |
+| `prima-modernization-case-study` | 3 | 6213 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.293 |
+| `stdlib-0.8.1-docs` | 773 | 599508 | 1908736 | 22 | 22 | 0 | 3 | 11 | 6.690 |
 
 ## Unique cases
 
@@ -139,12 +139,21 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `lfortran-standards`,
   `lfortran-string-allocation`,
   `lfortran-type-inference`
-- `llvm-flang-23.1.8-docs`: `flang-drivers`,
+- `llvm-flang-23.1.8-docs`: `flang-do-concurrent-restrictions`,
+  `flang-drivers`,
+  `flang-executable-stack`,
   `flang-extensions-default`,
+  `flang-fortran-2023-status`,
   `flang-gfortran-options`,
+  `flang-gpu-offload-runtime`,
+  `flang-ignore-tkr`,
+  `flang-openmp-atomic-extensions`,
   `flang-preprocessing`,
+  `flang-preprocessor-literals`,
+  `flang-real16-libquadmath`,
   `flang-standard-violations`,
   `flang-standards-support`,
+  `flang-unsigned-type`,
   `flang-unsupported-extensions`,
   `language-coarray-teams`,
   `language-generic-distinguishability`
@@ -199,7 +208,7 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 ## Decision
 
 The header and table reflect the current corpus; the source-specific paragraphs below
-record measurements taken when each source was added.
+record measurements taken when each source was added or reworked.
 
 Keep all 25 sources in the first core. Every source owns at least one matching benchmark answer,
 and most own several. Small sources such as the floating-point guide and PRIMA case study deliver a
@@ -305,3 +314,29 @@ passes. stdlib now owns 22 unique lexical passes (up from 8) and every source st
 one. The sole remaining existing-case gap is lexical `stdlib-sort-array`: the query's literal word
 "smallest" favors `selection` chunks on keyword search, while semantic and hybrid both retrieve
 `sort`.
+
+`llvm-flang-23.1.8-docs` was re-measured on 2026-12-27 after a review found false passes in its
+benchmark expectations. Two more stored files were excluded from chunking: `index.md` is a toctree
+navigation page and `ReleaseNotes.md` is an unrendered template with literal `{{version}}` tokens
+and five empty sections, which together contributed 12 chunks, matched no benchmark answer, and
+surfaced in the lexical top ten of four cases. The exclusion alone moves no pass and ranks
+`fortran-lang-allocatable-practice` one better. Seven Flang cases were tightened to body-verified
+terms: the opposite questions about extensions accepted by default and extensions deliberately not
+supported both passed on the same tail fragment of the not-supported list on all three providers,
+because that H3 section inherits its parent H2 heading and the term `flang` was satisfied by the H1
+alone; four cases matched passages whose body never says "flang", `flang-drivers` used the file's
+H1 as its expected heading, which matched all 35 of its chunks, and `flang-gfortran-options` took its
+only term from its own heading. The two extension questions now
+resolve to disjoint passages. Nine cases were added to cover the eight chunked documents that had
+no dedicated question (`Directives.md`, `DoConcurrent.md`, `Preprocessing.md`, `Unsigned.md`,
+`FAQ.md`, `GettingStarted.md`, `OpenMP-extensions.md`, and `Real16MathSupport.md`) plus the
+Fortran 2023 status table, so every chunked Flang document except `Overview.md` has one. All
+sixteen Flang-specific cases pass on all three
+providers, and the 163 untouched cases show zero pass changes on every provider (hybrid moves
+`fortran-lang-allocatable-practice` one better and `ecosystem-source-formatter` one worse). Lexical
+passes rise 154 to 163 (hit@1 0.711 to 0.726, MRR 0.7953 to 0.8060), semantic 146 to 155 (hit@1 0.604
+to 0.625, MRR 0.7046 to 0.7237), and hybrid 152 to 161 (hit@1 0.667 to 0.696, MRR 0.7478 to 0.7695)
+with negative accuracy unchanged at 1.00. Flang's 18 unique lexical passes are its sixteen specific
+cases plus the same two source-neutral cases as before; those two match a Fortran 2018 status-table
+row and a passage calling the standard's generic-distinguishability rules inadequate, so they
+reflect loose expectations in the language cases rather than Flang's content value.

@@ -1041,6 +1041,8 @@ excluded_document_paths = [
   "flang/docs/Intrinsics.md",
   "flang/docs/OptionComparison.md",
   "flang/docs/OpenMPSupport.md",
+  "flang/docs/ReleaseNotes.md",
+  "flang/docs/index.md",
 ]
 expected_document_count = 19
 homepage_url = "https://flang.llvm.org/"
@@ -1051,7 +1053,7 @@ license = "Apache-2.0 WITH LLVM-exception"
 license_url = "https://llvm.org/LICENSE.txt"
 redistribution = "redistributable"
 status = "approved"
-notes = "User-facing Flang documentation from the pinned LLVM 23.1.8 release source archive; design documents, compiler internals, meeting notes, and generated command-line reference are not included. Excluded five measured retrieval-noise or duplicate files: OpenMPSupport.md is a feature-status table with internal test paths that dominated generic OpenMP queries, Intrinsics.md duplicates the Fortran-lang intrinsics reference, AssumedRank.md is a compiler-internals design note, OptionComparison.md is a large cross-compiler option table that outranked the gfortran manual on gfortran-specific queries, and FortranFeatureHistory.md is a general Fortran history cheat sheet with no Flang-specific value. Native Markdown is published as HTML at flang.llvm.org/docs."
+notes = "User-facing Flang documentation from the pinned LLVM 23.1.8 release source archive; design documents, compiler internals, meeting notes, and generated command-line reference are not included. Excluded seven files measured as retrieval noise, duplicates, or out of scope: OpenMPSupport.md is a feature-status table with internal test paths that dominated generic OpenMP queries, Intrinsics.md duplicates the Fortran-lang intrinsics reference, AssumedRank.md is a compiler-internals design note, OptionComparison.md is a large cross-compiler option table that outranked the gfortran manual on gfortran-specific queries, FortranFeatureHistory.md is a general Fortran history cheat sheet with no Flang-specific value, index.md is a toctree navigation page whose bare link lists surfaced for ecosystem queries, and ReleaseNotes.md is an unrendered template (literal {{version}} and {{in_progress}} tokens, five empty sections) with only a handful of substantive bullets, none of which answers a benchmark question, that surfaced for allocatable-array and compiler-option queries. Native Markdown is published as HTML at flang.llvm.org/docs."
 
 [[sources]]
 id = "lfortran-0.71.0-docs"
