@@ -39,6 +39,13 @@ def test_project_registry_is_valid() -> None:
     }
     fortitude = registry.get("fortitude-0.9.2-reference")
     assert fortitude.expected_document_count == 111
+    assert fortitude.converter == "fortitude-rules"
+    assert fortitude.document_paths == ("manual/**",)
+    assert fortitude.published_path_prefix == "manual"
+    assert fortitude.citation_format == "source"
+    assert str(fortitude.citation_base_url) == (
+        f"https://github.com/PlasmaFAIR/fortitude/blob/{fortitude.revision}/docs"
+    )
     codee = registry.get("codee-open-catalog-fortran-subset")
     assert codee.expected_document_count == 5
     idioms = registry.get("old-fortran-programming-idioms")

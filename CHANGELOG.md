@@ -11,6 +11,12 @@
 - Added LFortran 0.71.0 documentation as a source tagged `compiler="lfortran"`, covering the user
   guide and man-page compiler options, standards, extensions, interactive evaluation, and string
   allocation. The auto-generated `progress.md` status table is excluded from chunking.
+- Reworked Fortitude 0.9.2 ingestion with a deterministic `fortitude-rules` converter that keeps each
+  rule as one self-contained passage, compacts the rule index, and pins citations to the
+  commit-pinned upstream sources because every published Read the Docs `.html` citation returned
+  404. Fortitude chunks drop from 491 to 207, its benchmark cases now use body-verified terms (a
+  fixed-form case that no page answered is replaced), and nine cases were added across rule pages
+  and the index.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

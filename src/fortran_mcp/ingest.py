@@ -985,6 +985,156 @@ def _convert_stdlib_specs(source: Source, root: Path) -> tuple[tuple[FileRecord,
     return tuple(sorted(records, key=lambda item: item.path)), "builtin stdlib-specs 1"
 
 
+_FORTITUDE_GUIDE_PAGES = (
+    "configuration.md",
+    "faq.md",
+    "installation.md",
+    "linter.md",
+    "settings.md",
+)
+_FORTITUDE_HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?$")
+_FORTITUDE_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+_FORTITUDE_SPAN = re.compile(r"<span\b([^>]*)>([^<]*)</span>")
+_FORTITUDE_SPAN_TITLE = re.compile(r"title='([^']*)'")
+_FORTITUDE_HTML = re.compile(r"</?[a-zA-Z][^>]*>|&[a-zA-Z]+;")
+_FORTITUDE_REMOVED_RULE_WRAPPER = "This rule has been removed"
+_FORTITUDE_RULE_LINK = re.compile(r"\[([^\]]+)\]\(rules/[^)\s]+\)")
+_FORTITUDE_STATUS_TOKENS = {
+    "Rule is stable": "stable",
+    "Rule is in preview": "preview",
+    "Rule has been removed": "removed",
+    "Automatic fix available": "fixable",
+    "Rule turned on by default": "on-by-default",
+    "Automatic fix not available": "",
+    "Rule not on by default": "",
+}
+_FORTITUDE_LEGEND = """Rule index status words:
+- `stable`: the rule is stable.
+- `preview`: the rule is unstable and is in preview.
+- `removed`: the rule has been removed; only the documentation is available.
+- `fixable`: the rule is automatically fixable by the `--fix` command-line option.
+- `on-by-default`: the rule is turned on by default."""
+
+
+def _fortitude_rule_page(text: str, page_path: str) -> str:
+    """Keep a rule's single title and turn its section headings into inline labels."""
+    out: list[str] = []
+    in_fence = False
+    titled = False
+    for line in text.splitlines():
+        if _FORTITUDE_FENCE.match(line):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        match = None if in_fence else _FORTITUDE_HEADING.match(line)
+        if match is None:
+            out.append(line)
+            continue
+        level = len(match.group(1))
+        title = match.group(2).strip()
+        if level > 1:
+            out.append(f"**{title}**")
+            continue
+        if titled:
+            raise IngestionError(f"fortitude rule page has a second title: {page_path}")
+        titled = True
+        out.append(f"# {title}")
+    if not titled:
+        raise IngestionError(f"fortitude rule page lacks a title: {page_path}")
+    rendered = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    return rendered + "\n"
+
+
+def _fortitude_span_parts(match: re.Match[str], page_path: str) -> tuple[str, str]:
+    """Classify one index span as a status word or as cell text to unwrap."""
+    title_match = _FORTITUDE_SPAN_TITLE.search(match.group(1))
+    title = title_match.group(1) if title_match else ""
+    inner = match.group(2)
+    if title in _FORTITUDE_STATUS_TOKENS:
+        if re.search(r"[A-Za-z0-9]", inner):
+            raise IngestionError(f"fortitude status span wraps text in {page_path}")
+        return "status", _FORTITUDE_STATUS_TOKENS[title]
+    if title == _FORTITUDE_REMOVED_RULE_WRAPPER:
+        return "text", inner
+    raise IngestionError(f"unknown fortitude rule span in {page_path}: {title}")
+
+
+def _fortitude_rules_index(text: str, page_path: str) -> str:
+    """Replace the rule index's status-icon spans and legend with plain status words."""
+    out: list[str] = []
+    in_legend = False
+    for line in text.splitlines():
+        if line.startswith("### "):
+            if line[4:].strip().casefold() == "legend":
+                out.append(_FORTITUDE_LEGEND)
+                in_legend = True
+                continue
+            in_legend = False
+            # Upstream skips H2; promote the category tables so chunk heading stacks stay exact.
+            line = f"## {line[4:].strip()}"
+        if in_legend:
+            continue
+        if line.rstrip() == "| Code | Name | Message | |":
+            line = "| Code | Name | Message | Status |"
+        if _FORTITUDE_SPAN.search(line) is not None:
+            # Inner spans resolve first, so the removed-rule row's dimming wrapper unwraps last.
+            tokens: list[str] = []
+            without_spans = line
+            while (match := _FORTITUDE_SPAN.search(without_spans)) is not None:
+                kind, value = _fortitude_span_parts(match, page_path)
+                if kind == "status":
+                    if value:
+                        tokens.append(value)
+                    value = ""
+                without_spans = (
+                    without_spans[: match.start()] + value + without_spans[match.end() :]
+                )
+            without_spans = without_spans.rstrip()
+            if not without_spans.endswith("|"):
+                raise IngestionError(f"malformed fortitude rule row in {page_path}: {line.strip()}")
+            line = f"{without_spans[:-1].rstrip()} {' '.join(tokens)} |"
+        out.append(_FORTITUDE_RULE_LINK.sub(r"\1", line))
+    rendered = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    if _FORTITUDE_HTML.search(rendered):
+        raise IngestionError(f"unconverted markup left in fortitude rule index: {page_path}")
+    return rendered + "\n"
+
+
+def _convert_fortitude_rules(source: Source, root: Path) -> tuple[tuple[FileRecord, ...], str]:
+    docs_dir = root / "docs"
+    output_dir = root / "manual"
+    output_dir.mkdir()
+    records: list[FileRecord] = []
+    for name in _FORTITUDE_GUIDE_PAGES:
+        page = docs_dir / name
+        if not page.is_file():
+            raise IngestionError(f"fortitude guide page is unavailable: docs/{name}")
+        output_path = output_dir / name
+        output_path.write_bytes(page.read_bytes())
+        records.append(_record_file(output_path, root))
+    index_path = docs_dir / "rules.md"
+    if not index_path.is_file():
+        raise IngestionError("fortitude rule index is unavailable: docs/rules.md")
+    output_path = output_dir / "rules.md"
+    output_path.write_text(
+        _fortitude_rules_index(index_path.read_text(encoding="utf-8"), "docs/rules.md"),
+        encoding="utf-8",
+    )
+    records.append(_record_file(output_path, root))
+    rule_paths = sorted((docs_dir / "rules").glob("*.md"))
+    if not rule_paths:
+        raise IngestionError("fortitude rule directory contains no Markdown pages: docs/rules")
+    for rule_path in rule_paths:
+        rel = rule_path.relative_to(root).as_posix()
+        output_path = output_dir / "rules" / rule_path.name
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            _fortitude_rule_page(rule_path.read_text(encoding="utf-8"), rel), encoding="utf-8"
+        )
+        records.append(_record_file(output_path, root))
+    return tuple(sorted(records, key=lambda item: item.path)), "builtin fortitude-rules 1"
+
+
 CODEE_FORTRAN_GUIDELINES = ("PWR022", "PWR079", "PWR080", "PWR081", "PWD004")
 CODEE_MODIFICATION_NOTICE = (
     "> **Fortran MCP modification notice:** This page was modified from the pinned Open Catalog "
@@ -1795,6 +1945,10 @@ def ingest_source(
             schema_version = 2
         elif source.converter == "stdlib-specs":
             generated, converter_version = _convert_stdlib_specs(source, temporary_path)
+            stored_files = tuple(sorted((*stored_files, *generated), key=lambda item: item.path))
+            schema_version = 2
+        elif source.converter == "fortitude-rules":
+            generated, converter_version = _convert_fortitude_rules(source, temporary_path)
             stored_files = tuple(sorted((*stored_files, *generated), key=lambda item: item.path))
             schema_version = 2
         document_count = sum(_matches(file.path, source.document_paths) for file in stored_files)

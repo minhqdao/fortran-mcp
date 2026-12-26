@@ -32,8 +32,11 @@ negligible corpus weight. The stdlib-specs converter turns the 38 hand-written s
 files into `manual/specs/` pages that cite the upstream `doc/specs/` sources, expands their example
 includes into real Fortran code, groups procedure field labels with syntax and examples, omits
 Experimental status stubs and timing tables, and retains licensing attributions.
-Fortitude needs no converter: the pinned release already contains one native Markdown document per
-rule. Its source entry deliberately adds only those rule pages and the minimum operational reference.
+The fortitude-rules converter copies Fortitude's five guide pages verbatim, turns each rule page into
+`manual/rules/` passages that cite the upstream `docs/` sources, and keeps a rule's title, status,
+rationale, and examples together by rendering its section headings as inline labels; it also compacts
+the rule index by replacing status-icon spans with status words. Its source entry deliberately adds
+only those rule pages and the minimum operational reference.
 The Codee converter enforces a five-page allowlist, removes C/C++ example sections, rewrites links
 to the pinned revision, and places a prominent modification notice in every generated page. The
 selection is intentionally community-level, non-normative guidance rather than the full catalog.

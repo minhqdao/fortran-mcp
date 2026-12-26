@@ -713,56 +713,144 @@ id = "fortitude-implicit-external"
 category = "paraphrase"
 query = "How can a linter require implicit none external and catch implicit procedure interfaces?"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/rules/implicit-external-procedures.md"
+expected_path = "manual/rules/implicit-external-procedures.md"
+expected_heading = "implicit-external-procedures (C003)"
+expected_terms = ["implicit interfaces", "implicit none (type, external)"]
 
 [[cases]]
 id = "fortitude-common-block"
 category = "paraphrase"
-query = "Which Fortitude warning identifies an obsolete Fortran COMMON block?"
+query = "Which Fortitude rules are obsolescent features like COMMON blocks and ENTRY statements?"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/rules/common-block.md"
+expected_path = "manual/rules.md"
+expected_heading = "Obsolescent (OB)"
+expected_terms = ["OB011", "common-block"]
+
+[[cases]]
+id = "fortitude-common-block-rule"
+category = "paraphrase"
+query = "Why are Fortran COMMON blocks error-prone, and what should replace them?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/common-block.md"
+expected_heading = "common-block (OB011)"
+expected_terms = ["obsolescent", "modules"]
 
 [[cases]]
 id = "fortitude-old-array-literal"
 category = "exact"
 query = "old-style-array-literal MOD011"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/rules/old-style-array-literal.md"
+expected_path = "manual/rules/old-style-array-literal.md"
+expected_heading = "old-style-array-literal (MOD011)"
+expected_terms = ["(/.../)"]
 
 [[cases]]
 id = "fortitude-mpi-module"
 category = "paraphrase"
 query = "Fortitude rule for replacing the old mpi module with mpi_f08"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/rules/old-mpi-module.md"
+expected_path = "manual/rules/old-mpi-module.md"
+expected_heading = "old-mpi-module (MOD201)"
+expected_terms = ["mpif.h", "mpi_f08"]
 
 [[cases]]
 id = "fortitude-invalid-tab"
 category = "exact"
 query = "invalid-tab PORT031"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/rules/invalid-tab.md"
+expected_path = "manual/rules/invalid-tab.md"
+expected_heading = "invalid-tab (PORT031)"
+expected_terms = ["tab characters"]
 
 [[cases]]
 id = "fortitude-target-standard"
 category = "paraphrase"
 query = "How do I configure the target Fortran standard used by Fortitude?"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/settings.md"
+expected_path = "manual/settings.md"
+expected_heading = "target-std"
+expected_terms = ["Minimum Fortran standard", "f2018"]
 
 [[cases]]
 id = "fortitude-config-discovery"
 category = "paraphrase"
 query = "Where does Fortitude look for fortitude.toml fpm.toml and pyproject.toml configuration?"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/configuration.md"
+expected_path = "manual/configuration.md"
+expected_heading = "Configuration file discovery"
+expected_terms = ["hierarchical", "closest"]
 
 [[cases]]
-id = "fortitude-fixed-form"
+id = "fortitude-preprocessor-files"
 category = "paraphrase"
-query = "Can Fortitude lint old fixed-form Fortran source files?"
+query = "Does fortitude handle Fortran source files that use the C preprocessor?"
 expected_source = "fortitude-0.9.2-reference"
-expected_path = "docs/faq.md"
+expected_path = "manual/faq.md"
+expected_heading = "Does fortitude handle preprocessor files?"
+expected_terms = ["tree-sitter", "#include"]
+
+[[cases]]
+id = "fortitude-missing-intent"
+category = "paraphrase"
+query = "Which Fortitude rule flags procedure dummy arguments that lack an intent attribute?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/missing-intent.md"
+expected_heading = "missing-intent (C061)"
+expected_terms = ["dummy arguments", "intent(out)"]
+
+[[cases]]
+id = "fortitude-magic-number-array-size"
+category = "paraphrase"
+query = "How do I flag literal integers used as array sizes in Fortran declarations?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/magic-number-in-array-size.md"
+expected_heading = "magic-number-in-array-size (C031)"
+expected_terms = ["named constants", "array sizes"]
+
+[[cases]]
+id = "fortitude-double-precision"
+category = "paraphrase"
+query = "Why should Fortran code use real(dp) kinds instead of double precision, and how is dp set?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/double-precision.md"
+expected_heading = "double-precision (MOD001)"
+expected_terms = ["real64", "selected_real_kind(15, 307)"]
+
+[[cases]]
+id = "fortitude-star-kind"
+category = "paraphrase"
+query = "Which Fortitude rule flags non-standard real*8 or integer*4 kind declarations?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/star-kind.md"
+expected_heading = "star-kind (PORT021)"
+expected_terms = ["real(real64)", "iso_fortran_env"]
+
+[[cases]]
+id = "fortitude-trailing-backslash"
+category = "paraphrase"
+query = "Why can a backslash at the end of a Fortran line cause problems with the C preprocessor?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/trailing-backslash.md"
+expected_heading = "trailing-backslash (C051)"
+expected_terms = ["line continuation character", "C preprocessor"]
+
+[[cases]]
+id = "fortitude-include-statement"
+category = "paraphrase"
+query = "Why does Fortitude flag Fortran include statements, and what should replace them?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules/include-statement.md"
+expected_heading = "include-statement (MOD031)"
+expected_terms = ["include statements", "modules"]
+
+[[cases]]
+id = "fortitude-rule-index-message"
+category = "paraphrase"
+query = "Which Fortitude rule reports the message '{entity} uses implicit typing'?"
+expected_source = "fortitude-0.9.2-reference"
+expected_path = "manual/rules.md"
+expected_heading = "Correctness (C)"
+expected_terms = ["C001", "implicit-typing"]
 
 [[cases]]
 id = "openmpi-legacy-mpifh"

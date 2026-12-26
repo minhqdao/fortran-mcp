@@ -101,6 +101,7 @@ class Source(StrictModel):
         "beliavsky-packages",
         "fortran-lang-package-index",
         "stdlib-specs",
+        "fortitude-rules",
     ] = "none"
     converter_entrypoint: str | None = None
     license: str = Field(min_length=1)

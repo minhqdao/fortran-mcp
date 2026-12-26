@@ -186,27 +186,158 @@ def test_ingestion_does_not_overwrite_existing_data(tmp_path: Path) -> None:
         ingest_source(source, tmp_path, downloader=downloader)
 
 
-def test_fortitude_ingestion_keeps_only_reviewed_native_markdown(tmp_path: Path) -> None:
-    source = _source_by_id("fortitude-0.9.2-reference").model_copy(
-        update={"expected_document_count": 2}
-    )
-    archive = _archive(
-        {
-            f"{source.archive_root}/LICENSE": b"MIT\n",
-            f"{source.archive_root}/docs/linter.md": b"# Linter\n",
-            f"{source.archive_root}/docs/rules/implicit-typing.md": b"# implicit-typing (C001)\n",
-            f"{source.archive_root}/docs/tutorial.md": b"# Excluded tutorial\n",
-            f"{source.archive_root}/crates/fortitude_linter/src/rules/mod.rs": b"// excluded\n",
-        }
-    )
+_FORTITUDE_GUIDES = ("configuration.md", "faq.md", "installation.md", "linter.md", "settings.md")
+_FORTITUDE_RULE = b"""# implicit-typing (C001)
+This rule is turned on by default.
 
-    record = ingest_source(source, tmp_path, downloader=lambda *_args: archive)
+## What it does
+Checks for implicit typing
 
-    assert {file.path for file in record.files} == {
-        "docs/linter.md",
-        "docs/rules/implicit-typing.md",
+## Example
+
+```f90
+# not a heading
+integer :: x
+```
+"""
+_FORTITUDE_STABLE = "<span title='Rule is stable' style='opacity: 0.6'>✔️</span>"
+_FORTITUDE_FIXABLE = "<span title='Automatic fix available'>🛠️</span>"
+_FORTITUDE_OFF = "<span title='Rule not on by default'>⏸️</span>"
+_FORTITUDE_REMOVED_WRAPPER = "<span style='opacity: 0.5', title='This rule has been removed'>"
+_FORTITUDE_REMOVED = "<span title='Rule has been removed'>❌</span>"
+_FORTITUDE_INDEX = "\n".join(
+    [
+        "# Rules",
+        "",
+        "### Legend",
+        "&nbsp;&nbsp;✔️&nbsp;&nbsp; The rule is stable.<br />&nbsp;&nbsp;🛠️&nbsp;&nbsp; Fixable.",
+        "",
+        "### Correctness (C)",
+        "",
+        "| Code | Name | Message | |",
+        "| ---- | ---- | ------- | ------: |",
+        "| C001 | [implicit-typing](rules/implicit-typing.md) | {entity} uses implicit typing"
+        f" | {_FORTITUDE_STABLE} {_FORTITUDE_FIXABLE} {_FORTITUDE_OFF} |",
+        f"| OB001 | {_FORTITUDE_REMOVED_WRAPPER}[statement-function](rules/statement-function.md)"
+        f"</span> | {_FORTITUDE_REMOVED_WRAPPER}obsolete</span>"
+        f" | {_FORTITUDE_REMOVED_WRAPPER}{_FORTITUDE_REMOVED}</span> |",
+    ]
+).encode()
+
+
+def _fortitude_archive(source: Source, **overrides: bytes) -> bytes:
+    files = {
+        f"{source.archive_root}/LICENSE": b"MIT\n",
+        f"{source.archive_root}/docs/tutorial.md": b"# Excluded tutorial\n",
+        f"{source.archive_root}/crates/fortitude_linter/src/rules/mod.rs": b"// excluded\n",
+        f"{source.archive_root}/docs/rules.md": _FORTITUDE_INDEX,
+        f"{source.archive_root}/docs/rules/implicit-typing.md": _FORTITUDE_RULE,
+        **{
+            f"{source.archive_root}/docs/{name}": f"# {name}\n\nGuide text for {name}.\n".encode()
+            for name in _FORTITUDE_GUIDES
+        },
     }
-    assert record.converter is None
+    files.update(
+        {f"{source.archive_root}/docs/{name}": content for name, content in overrides.items()}
+    )
+    return _archive(files)
+
+
+def test_fortitude_ingestion_emits_one_passage_per_rule_and_pins_citations(tmp_path: Path) -> None:
+    source = _source_by_id("fortitude-0.9.2-reference").model_copy(
+        update={"expected_document_count": 7}
+    )
+
+    record = ingest_source(source, tmp_path, downloader=lambda *_args: _fortitude_archive(source))
+
+    assert record.converter == "fortitude-rules"
+    assert record.converter_version == "builtin fortitude-rules 1"
+    raw = tmp_path / f"raw/{source.id}"
+    # Upstream bytes stay in the record; only converted pages under manual/ become documents.
+    assert (raw / "docs/rules/implicit-typing.md").read_bytes() == _FORTITUDE_RULE
+    assert (raw / "manual/linter.md").read_bytes() == (raw / "docs/linter.md").read_bytes()
+    assert not (raw / "docs/tutorial.md").exists()
+    rule_md = (raw / "manual/rules/implicit-typing.md").read_text(encoding="utf-8")
+    assert rule_md.startswith("# implicit-typing (C001)\n")
+    assert "**What it does**\nChecks for implicit typing" in rule_md
+    assert "# not a heading" in rule_md
+    assert "\n## " not in rule_md
+    index_md = (raw / "manual/rules.md").read_text(encoding="utf-8")
+    assert "| Code | Name | Message | Status |" in index_md
+    assert "| C001 | implicit-typing | {entity} uses implicit typing | stable fixable |" in index_md
+    assert "| OB001 | statement-function | obsolete | removed |" in index_md
+    assert "## Correctness (C)" in index_md
+    assert "<span" not in index_md
+    assert "&nbsp;" not in index_md
+
+    chunks = build_documents(source.id, tmp_path)
+
+    assert {chunk.path for chunk in chunks} == {
+        "manual/rules.md",
+        "manual/rules/implicit-typing.md",
+        *{f"manual/{name}" for name in _FORTITUDE_GUIDES},
+    }
+    rule_chunks = [chunk for chunk in chunks if chunk.path.endswith("implicit-typing.md")]
+    assert len(rule_chunks) == 1
+    assert rule_chunks[0].headings == ("implicit-typing (C001)",)
+    assert str(_citation_url(source, "manual/rules/implicit-typing.md")) == (
+        f"https://github.com/PlasmaFAIR/fortitude/blob/{source.revision}/docs/rules/implicit-typing.md"
+    )
+    assert str(_citation_url(source, "manual/settings.md")) == (
+        f"https://github.com/PlasmaFAIR/fortitude/blob/{source.revision}/docs/settings.md"
+    )
+
+
+@pytest.mark.parametrize(
+    ("rule", "match"),
+    [
+        (b"This rule has no title\n", "lacks a title"),
+        (b"# first (C001)\n# second (C002)\n", "second title"),
+    ],
+)
+def test_fortitude_ingestion_rejects_malformed_rule_pages(
+    tmp_path: Path, rule: bytes, match: str
+) -> None:
+    source = _source_by_id("fortitude-0.9.2-reference")
+
+    with pytest.raises(IngestionError, match=match):
+        ingest_source(
+            source,
+            tmp_path,
+            downloader=lambda *_args: _fortitude_archive(
+                source, **{"rules/implicit-typing.md": rule}
+            ),
+        )
+
+
+@pytest.mark.parametrize(
+    ("row", "match"),
+    [
+        (
+            "| C001 | implicit-typing | message "
+            "| <span title='Rule is brand new'>✔️</span> |".encode(),
+            "unknown fortitude rule span",
+        ),
+        (
+            b"| C001 | implicit-typing | message | <span title='Rule is stable'>text</span> |",
+            "status span wraps text",
+        ),
+        (b"| C001 | implicit-typing | message | <b>bold</b> |", "unconverted markup"),
+    ],
+)
+def test_fortitude_ingestion_rejects_unknown_index_markup(
+    tmp_path: Path, row: bytes, match: str
+) -> None:
+    source = _source_by_id("fortitude-0.9.2-reference")
+
+    with pytest.raises(IngestionError, match=match):
+        ingest_source(
+            source,
+            tmp_path,
+            downloader=lambda *_args: _fortitude_archive(
+                source, **{"rules.md": _FORTITUDE_INDEX.replace(b"| OB001 |", row + b"\n| OB001 |")}
+            ),
+        )
 
 
 def test_codee_ingestion_keeps_only_selected_fortran_material(tmp_path: Path) -> None:

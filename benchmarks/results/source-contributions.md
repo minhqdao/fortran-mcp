@@ -1,12 +1,13 @@
 # Source contribution report
 
-Measured 2026-12-27 against the 178-case lexical suite, including sixteen LLVM Flang and twelve
-LFortran-specific questions plus one `compiler="lfortran"` filter canary, and 23 stdlib cases.
+Measured 2026-12-27 against the 186-case lexical suite, including sixteen LLVM Flang, sixteen
+Fortitude, and twelve LFortran-specific questions plus one `compiler="lfortran"` filter canary,
+and 23 stdlib cases.
 Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, and fence-balanced
-oversized-fence splits. The 25-source corpus contains 5,026 chunks, a
-12,652,544-byte installed index, and a 3,968,224-byte
-compressed core bundle, and passes 163 cases. Baseline hit@10 is 0.970,
-MRR is 0.806, and mean local query latency is 7.65 ms.
+oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
+12,468,224-byte installed index, and a 3,929,399-byte
+compressed core bundle, and passes 171 cases. Baseline hit@10 is 0.972,
+MRR is 0.817, and mean local query latency is 7.59 ms.
 
 The reproducible command is:
 
@@ -28,31 +29,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 117118 | 278528 | 8 | 8 | 0 | 0 | 2 | 7.420 |
-| `cmake-4.4.0-fortran-docs` | 117 | 83636 | 233472 | 6 | 6 | 0 | 0 | 3 | 7.269 |
-| `codee-open-catalog-fortran-subset` | 43 | 35677 | 98304 | 5 | 5 | 0 | 0 | 1 | 7.307 |
-| `fortitude-0.9.2-reference` | 491 | 202703 | 651264 | 8 | 8 | 0 | 2 | 9 | 7.100 |
-| `fortran-lang-best-practices` | 42 | 49107 | 118784 | 1 | 1 | 0 | 0 | 1 | 7.626 |
-| `fortran-lang-build-and-link-guide` | 60 | 83130 | 204800 | 1 | 1 | 0 | 2 | 3 | 7.315 |
-| `fortran-lang-floating-point-guide` | 6 | 4260 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.339 |
-| `fortran-lang-fortran-95-reference` | 86 | 82894 | 208896 | 1 | 1 | 0 | 1 | 3 | 7.219 |
-| `fortran-lang-intrinsics-reference` | 528 | 497386 | 1536000 | 3 | 3 | 0 | 4 | 7 | 6.662 |
-| `fortran-lang-object-oriented-programming` | 63 | 77434 | 204800 | 1 | 1 | 0 | 3 | 3 | 7.388 |
-| `fortran-lang-package-index-additions` | 35 | 47314 | 106496 | 7 | 7 | 0 | 2 | 5 | 7.213 |
-| `fortran-lang-python-rosetta-stone` | 28 | 32120 | 81920 | 1 | 1 | 0 | 0 | 2 | 7.341 |
-| `fortran-lang-quickstart` | 51 | 53758 | 135168 | 2 | 2 | 0 | 0 | 1 | 7.254 |
-| `fpm-0.13.0-docs` | 250 | 158019 | 442368 | 8 | 9 | 0 | 2 | 2 | 7.074 |
-| `fypp-3.2-manual` | 72 | 72743 | 176128 | 5 | 5 | 0 | 0 | 4 | 7.574 |
-| `gfortran-16.2.0-manual` | 817 | 732953 | 2256896 | 8 | 9 | 0 | 2 | 11 | 6.481 |
-| `gnu-make-4.4.1-build-reference` | 64 | 82484 | 217088 | 5 | 5 | 0 | 0 | 3 | 7.629 |
-| `lfortran-0.71.0-docs` | 68 | 80973 | 176128 | 12 | 12 | 0 | 0 | 2 | 7.221 |
-| `llvm-flang-23.1.8-docs` | 188 | 203741 | 487424 | 18 | 18 | 0 | 1 | 4 | 7.541 |
-| `numpy-2.5.2-f2py-docs` | 148 | 154874 | 389120 | 5 | 5 | 0 | 2 | 2 | 7.173 |
-| `old-fortran-programming-idioms` | 89 | 112613 | 282624 | 2 | 2 | 0 | 0 | 5 | 7.281 |
-| `openmp-6.0.1-fortran-examples` | 551 | 560558 | 1671168 | 5 | 5 | 0 | 2 | 8 | 6.670 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 193788 | 704512 | 11 | 11 | 0 | 3 | 2 | 6.969 |
-| `prima-modernization-case-study` | 3 | 6213 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.293 |
-| `stdlib-0.8.1-docs` | 773 | 599508 | 1908736 | 22 | 22 | 0 | 3 | 11 | 6.690 |
+| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.146 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.157 |
+| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.278 |
+| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 16 | 16 | 0 | 2 | 6 | 7.128 |
+| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.339 |
+| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.228 |
+| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.299 |
+| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 1 | 7.457 |
+| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.506 |
+| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 0 | 3 | 1 | 7.105 |
+| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.182 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.556 |
+| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.178 |
+| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.088 |
+| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.259 |
+| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 8 | 9 | 0 | 4 | 10 | 6.321 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.501 |
+| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.191 |
+| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 18 | 19 | 0 | 1 | 4 | 7.259 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.087 |
+| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.482 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.473 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.946 |
+| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.404 |
+| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.589 |
 
 ## Unique cases
 
@@ -76,13 +77,21 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `codee-uninitialized-output`,
   `codee-uninitialized-variable`
 - `fortitude-0.9.2-reference`: `fortitude-common-block`,
+  `fortitude-common-block-rule`,
   `fortitude-config-discovery`,
-  `fortitude-fixed-form`,
+  `fortitude-double-precision`,
   `fortitude-implicit-external`,
+  `fortitude-include-statement`,
   `fortitude-invalid-tab`,
+  `fortitude-magic-number-array-size`,
+  `fortitude-missing-intent`,
   `fortitude-mpi-module`,
   `fortitude-old-array-literal`,
-  `fortitude-target-standard`
+  `fortitude-preprocessor-files`,
+  `fortitude-rule-index-message`,
+  `fortitude-star-kind`,
+  `fortitude-target-standard`,
+  `fortitude-trailing-backslash`
 - `fortran-lang-best-practices`: `fortran-lang-allocatable-practice`
 - `fortran-lang-build-and-link-guide`: `fortran-lang-link-objects`
 - `fortran-lang-floating-point-guide`: `fortran-lang-floating-tolerance`
@@ -340,3 +349,33 @@ with negative accuracy unchanged at 1.00. Flang's 18 unique lexical passes are i
 cases plus the same two source-neutral cases as before; those two match a Fortran 2018 status-table
 row and a passage calling the standard's generic-distinguishability rules inadequate, so they
 reflect loose expectations in the language cases rather than Flang's content value.
+
+`fortitude-0.9.2-reference` was reworked on 2026-12-27 after a review found that every citation
+returned 404 and that 56% of its chunks were fragments. The published Read the Docs site uses MkDocs
+directory URLs while the registry appended `.html` to all 111 citations (verified live:
+`rules/assumed-size.html` returns 404 and `rules/assumed-size/` returns 200), so citations now use
+`citation_format = "source"` against the commit-pinned upstream `docs/` directory. A deterministic
+`fortitude-rules` converter emits `manual/` pages: the five guide pages are copied verbatim, each
+rule page keeps its single `# name (CODE)` title while its section headings become inline labels so
+the rule chunks as one passage (the ten rules over 1,600 characters split in two), and the rule index
+replaces its status-icon spans with status words and promotes the category tables to H2. Upstream
+bytes stay in the ingestion record, and a clean-room re-ingest reproduced the archive checksum and
+all 111 upstream files. Fortitude chunks drop from 491 to 207 (rule pages 387 to 115, index 25 to
+13), chunks under 200 characters from 277 to 12 (all in the untouched guides), and compressed core
+bytes from 202703 to 163878; the corpus falls from 5,026 to 4,742 chunks and the installed index from
+12,652,544 to 12,468,224 bytes. All eight pre-existing Fortitude cases were location-only; the
+seven retained cases now carry body-verified terms, and `fortitude-fixed-form` was a false pass
+because the FAQ never mentions fixed-form source, so it was replaced by
+`fortitude-preprocessor-files`. `fortitude-common-block` now targets the rule-index row, and nine
+cases were added across rule pages and the index. Measured
+against the exact baseline at commit 4c45cd2: on the 170 pre-existing non-Fortitude cases, lexical
+and semantic show zero pass changes (five and three single-rank moves), while hybrid loses
+`legacy-entry-procedure`, whose Fortitude passage ranks first on both lexical and semantic but whose
+top semantic score fell from 0.7958 to 0.7815, below the 0.79 abstention gate; a threshold sweep
+showed 0.78 would recover it and two other cases but drop negative accuracy to 0.90
+(`negative-openacc-deep-copy` sits at 0.7861), so the gate stays. Lexical passes rise 163 to 171
+(hit@1 0.726 to 0.744, MRR 0.8060 to 0.8172), semantic 155 to 164 (hit@1 0.625 to 0.631, MRR 0.7237
+to 0.7270), and hybrid 161 to 169 (hit@1 0.696 to 0.705, MRR 0.7695 to 0.7752) with negative accuracy
+1.00. Fortitude owns 16 unique lexical passes, up from 8. The remaining gap is the hybrid gate
+ignoring lexical evidence that agrees with a just-below-threshold semantic hit, which this loss
+shares with `language-submodules-dependency`.

@@ -104,8 +104,14 @@ The Fortitude source adds practical diagnostics for correctness, modernization,
 obsolete features, portability, and style. It uses Fortitude's pinned native
 Markdown: one page per rule plus the small set of pages needed to install, run, and
 configure the linter. Parser sources, tests, media, editor setup, integrations, and
-release history are excluded. The material complements language and compiler
-references; it is not treated as normative Fortran guidance.
+release history are excluded. The `fortitude-rules` converter copies the guide pages
+verbatim, keeps each rule together as a passage (splitting only when the 1,600-character
+cap requires it) by rendering its section headings as inline labels, and replaces the
+rule index's status-icon spans with status words; the
+upstream bytes stay in the ingestion record and citations point to the commit-pinned
+upstream `docs/` directory because the published Read the Docs pages use directory
+URLs. The material complements language and compiler references; it is not treated
+as normative Fortran guidance.
 
 The Codee Open Catalog source is limited to five independently useful pages that
 fill measured gaps: loop-invariant conditionals, three initialization hazards, and
