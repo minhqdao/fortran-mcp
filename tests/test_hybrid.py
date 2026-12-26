@@ -131,6 +131,43 @@ def test_hybrid_accepts_concentrated_document_evidence() -> None:
     assert provider.search("coherent low scoring answer")
 
 
+def test_hybrid_concentrated_boundary_matches_calibrated_counts() -> None:
+    # Four chunks from one file out of 16 semantic results (25%) pass; three (19%) do not.
+    concentrated = tuple(
+        _result(str(index)).model_copy(
+            update={"score": 0.75, "source_id": "same", "path": "same.md"}
+        )
+        for index in range(4)
+    )
+    spread = tuple(
+        _result(f"other-{index}").model_copy(
+            update={"score": 0.60, "source_id": f"other-{index}", "path": f"other-{index}.md"}
+        )
+        for index in range(12)
+    )
+    passing = HybridSearchProvider(
+        FakeProvider(concentrated + spread), FakeProvider(concentrated + spread)
+    )
+    assert passing.search("coherent topic")
+
+    sparse = tuple(
+        _result(str(index)).model_copy(
+            update={"score": 0.75, "source_id": "same", "path": "same.md"}
+        )
+        for index in range(3)
+    )
+    more_spread = tuple(
+        _result(f"other-{index}").model_copy(
+            update={"score": 0.60, "source_id": f"other-{index}", "path": f"other-{index}.md"}
+        )
+        for index in range(13)
+    )
+    failing = HybridSearchProvider(
+        FakeProvider(sparse + more_spread), FakeProvider(sparse + more_spread)
+    )
+    assert failing.search("sparse topic") == ()
+
+
 def test_hybrid_limits_results_from_one_document() -> None:
     repeated = tuple(
         _result(str(index)).model_copy(update={"source_id": "same", "path": "same.md"})

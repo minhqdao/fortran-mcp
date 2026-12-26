@@ -8,10 +8,12 @@ from fortran_mcp.sources import load_registry
 
 RRF_CONSTANT = 60
 # Calibrated against benchmarks/retrieval.toml; re-sweep when corpus chunk shape changes.
+# Concentrated bounds reswept on 2026-12-26 for procedure-level stdlib chunks
+# while preserving 10/10 negative-query accuracy.
 DEFAULT_SEMANTIC_THRESHOLD = 0.79
 CONCENTRATED_SEMANTIC_THRESHOLD = 0.74
-CONCENTRATED_DOCUMENT_RESULTS = 8
-CONCENTRATED_DOCUMENT_RATIO = 0.70
+CONCENTRATED_DOCUMENT_RESULTS = 4
+CONCENTRATED_DOCUMENT_RATIO = 0.25
 MAX_RESULTS_PER_DOCUMENT = 4
 
 

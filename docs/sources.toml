@@ -35,7 +35,7 @@ notes = "English website sources pinned after the fpm 0.13.0 release; generated 
 
 [[sources]]
 id = "stdlib-0.8.1-docs"
-title = "Fortran Standard Library specifications and guides"
+title = "Fortran Standard Library specifications"
 publisher = "Fortran-lang"
 document_type = "ecosystem-guide"
 authority = "official"
@@ -45,20 +45,114 @@ compilers = []
 dialects = []
 version = "0.8.1"
 revision = "v0.8.1"
-source_url = "https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc"
+source_url = "https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc/specs"
 archive_url = "https://github.com/fortran-lang/stdlib/archive/refs/tags/v0.8.1.tar.gz"
 archive_root = "stdlib-0.8.1"
-include_paths = ["doc/**"]
-document_paths = ["doc/**"]
+include_paths = [
+  "doc/specs/**",
+  "example/ansi/**",
+  "example/array/**",
+  "example/ascii/**",
+  "example/bitsets/**",
+  "example/constants/**",
+  "example/error/**",
+  "example/hash_procedures/**",
+  "example/hashmaps/**",
+  "example/intrinsics/**",
+  "example/io/**",
+  "example/logger/**",
+  "example/math/**",
+  "example/optval/**",
+  "example/quadrature/**",
+  "example/random/**",
+  "example/selection/**",
+  "example/sorting/**",
+  "example/specialfunctions_activations/**",
+  "example/specialfunctions_gamma/**",
+  "example/specialmatrices/**",
+  "example/stats/**",
+  "example/stats_distribution_exponential/**",
+  "example/stats_distribution_normal/**",
+  "example/stats_distribution_uniform/**",
+  "example/string_type/**",
+  "example/stringlist_type/**",
+  "example/strings/**",
+  "example/system/**",
+  "example/version/**",
+  "example/linalg/example_blas_gemv.f90",
+  "example/linalg/example_chol.f90",
+  "example/linalg/example_cholesky.f90",
+  "example/linalg/example_constrained_lstsq1.f90",
+  "example/linalg/example_constrained_lstsq2.f90",
+  "example/linalg/example_cross_product.f90",
+  "example/linalg/example_determinant.f90",
+  "example/linalg/example_determinant2.f90",
+  "example/linalg/example_diag1.f90",
+  "example/linalg/example_diag2.f90",
+  "example/linalg/example_diag3.f90",
+  "example/linalg/example_diag4.f90",
+  "example/linalg/example_diag5.f90",
+  "example/linalg/example_eig.f90",
+  "example/linalg/example_eigh.f90",
+  "example/linalg/example_eigvals.f90",
+  "example/linalg/example_eigvalsh.f90",
+  "example/linalg/example_expm.f90",
+  "example/linalg/example_eye1.f90",
+  "example/linalg/example_eye2.f90",
+  "example/linalg/example_get_norm.f90",
+  "example/linalg/example_hermitian.f90",
+  "example/linalg/example_inverse_function.f90",
+  "example/linalg/example_inverse_inplace.f90",
+  "example/linalg/example_inverse_operator.f90",
+  "example/linalg/example_inverse_subroutine.f90",
+  "example/linalg/example_is_diagonal.f90",
+  "example/linalg/example_is_hermitian.f90",
+  "example/linalg/example_is_hessenberg.f90",
+  "example/linalg/example_is_skew_symmetric.f90",
+  "example/linalg/example_is_square.f90",
+  "example/linalg/example_is_symmetric.f90",
+  "example/linalg/example_is_triangular.f90",
+  "example/linalg/example_kronecker_product.f90",
+  "example/linalg/example_lapack_getrf.f90",
+  "example/linalg/example_lstsq1.f90",
+  "example/linalg/example_lstsq2.f90",
+  "example/linalg/example_matrix_exp.f90",
+  "example/linalg/example_mnorm.f90",
+  "example/linalg/example_norm.f90",
+  "example/linalg/example_outer_product.f90",
+  "example/linalg/example_pivoting_qr.f90",
+  "example/linalg/example_pivoting_qr_space.f90",
+  "example/linalg/example_pseudoinverse.f90",
+  "example/linalg/example_qr.f90",
+  "example/linalg/example_qr_space.f90",
+  "example/linalg/example_schur_eigvals.f90",
+  "example/linalg/example_solve1.f90",
+  "example/linalg/example_solve2.f90",
+  "example/linalg/example_solve3.f90",
+  "example/linalg/example_solve_bicgstab.f90",
+  "example/linalg/example_solve_bicgstab_wilkinson.f90",
+  "example/linalg/example_solve_cg.f90",
+  "example/linalg/example_solve_custom.f90",
+  "example/linalg/example_solve_pcg.f90",
+  "example/linalg/example_sparse_data_accessors.f90",
+  "example/linalg/example_sparse_from_ijv.f90",
+  "example/linalg/example_sparse_spmv.f90",
+  "example/linalg/example_state1.f90",
+  "example/linalg/example_svdvals.f90",
+  "example/linalg/example_trace.f90",
+]
+document_paths = ["manual/**"]
+expected_document_count = 38
 homepage_url = "https://stdlib.fortran-lang.org/"
-published_path_prefix = "doc"
+published_path_prefix = "manual"
 citation_base_url = "https://github.com/fortran-lang/stdlib/blob/v0.8.1/doc/"
 citation_format = "source"
+converter = "stdlib-specs"
 license = "MIT"
 license_url = "https://github.com/fortran-lang/stdlib/blob/v0.8.1/LICENSE"
 redistribution = "redistributable"
 status = "approved"
-notes = "Complete hand-written v0.8.1 documentation; generated FORD API pages are a separate future source."
+notes = "Deterministic stdlib-specs conversion of the 38 hand-written specification files (37 stdlib modules plus specs/index.md) from doc/specs into manual/specs, pinned at tag v0.8.1. Expands 332 UTF-8 {!example/...!} directives from 324 example/ files into real Fortran code; the sole non-UTF-8 example (example/linalg/example_svd.f90, MacRoman square-root characters) is excluded from raw storage because ingestion requires UTF-8 and is marked inline with an explanatory comment. Procedure field labels become bold labels so each procedure's description, syntax, arguments, and example stay in one coherent section; Experimental status stubs, empty container headings, and Performance benchmarks timing tables are omitted; Licensing text is retained under consolidated Licensing and attributions headings. Contributor guides, wrapper License/changelog pages, and non-included examples are excluded. Citations map back to pinned doc/specs/*.md GitHub source URLs. Generated FORD API pages remain a separate future source."
 
 [[sources]]
 id = "gfortran-16.2.0-manual"

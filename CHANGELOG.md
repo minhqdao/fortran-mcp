@@ -18,6 +18,11 @@
 - Fixed broken or unpinned documentation citations for fpm (excluding Sphinx `conf.py` from chunking),
   Fypp (commit-pinned upstream `docs/fypp.rst`), and Open MPI Fortran 2008 examples (commit-pinned
   upstream `.f90` files via `citation_overrides`).
+- Reworked stdlib v0.8.1 ingestion with a deterministic `stdlib-specs` converter that expands its
+  `example/` snippets into real Fortran code and keeps each procedure's syntax, arguments, and
+  example together, cutting stdlib chunks by 58% while adding 14 stdlib benchmark cases and improving
+  unique retrieval coverage. Re-swept the hybrid concentrated-evidence abstention bounds (now 4
+  results and 0.25 ratio) for the new chunk shape while keeping negative-query accuracy at 1.00.
 
 ## 0.3.0
 

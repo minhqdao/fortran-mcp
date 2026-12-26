@@ -157,7 +157,7 @@ under its applicable license.
 | Source | License |
 | --- | --- |
 | [Fortran Package Manager documentation website](https://github.com/fortran-lang/fpm-docs/tree/5097350c24ea7b5ceec233714f5a2604f79d0c02/pages) | MIT |
-| [Fortran Standard Library specifications and guides](https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc) | MIT |
+| [Fortran Standard Library specifications](https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc/specs) | MIT |
 | [GNU Fortran Compiler manual](https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=gcc/fortran;hb=releases/gcc-16.2.0) | GFDL-1.3-or-later |
 | [LLVM Flang documentation](https://github.com/llvm/llvm-project/tree/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/flang/docs) | Apache-2.0 WITH LLVM-exception |
 | [LFortran documentation](https://github.com/lfortran/lfortran/tree/78ac7d0837b283abbc104dc477727ed1f7f98f57/doc) | BSD-3-Clause |

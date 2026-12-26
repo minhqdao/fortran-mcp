@@ -48,7 +48,7 @@ def _index(tmp_path: Path) -> Path:
             "3" * 32,
             headings=("The `stdlib_sorting` module", "`sort`"),
             text="Sort an input array using the stdlib sort procedure.",
-            path="doc/specs/stdlib_sorting.md",
+            path="manual/specs/stdlib_sorting.md",
             source_id="stdlib-0.8.1-docs",
             revision="v0.8.1",
         ),

@@ -100,6 +100,7 @@ class Source(StrictModel):
         "prima-modernization-subset",
         "beliavsky-packages",
         "fortran-lang-package-index",
+        "stdlib-specs",
     ] = "none"
     converter_entrypoint: str | None = None
     license: str = Field(min_length=1)

@@ -711,6 +711,280 @@ def _convert_openmpi_fortran_rst(source: Source, root: Path) -> tuple[tuple[File
     return tuple(records), "builtin openmpi-fortran-rst 3"
 
 
+_STDLIB_HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?$")
+_STDLIB_INCLUDE = re.compile(r"\{!([^!]+)!\}")
+_STDLIB_FORD_LINK = re.compile(r"(?<!\[)\[\[([^\[\]]+?)\]\](?!\])", re.S)
+_STDLIB_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+_STDLIB_FORD_KIND_SUFFIX = re.compile(r"\((?:interface|type|module|function|subroutine|bound)\)$")
+_STDLIB_ANCHOR_ATTR = re.compile(r"\s*\{#[^}]+\}\s*$")
+
+STDLIB_NON_UTF8_EXAMPLE = "example/linalg/example_svd.f90"
+STDLIB_DROP_SECTION_TITLES = frozenset({"performance benchmarks"})
+_STDLIB_CANONICAL_LABELS = {
+    "status": "Status",
+    "description": "Description",
+    "descriptions": "Description",
+    "syntax": "Syntax",
+    "class": "Class",
+    "argument": "Arguments",
+    "arguments": "Arguments",
+    "argument(s)": "Arguments",
+    "result": "Result value",
+    "result value": "Result value",
+    "result character": "Result value",
+    "return value": "Return value",
+    "return values": "Return value",
+    "output": "Output",
+    "output value or result value": "Result value",
+    "example": "Example",
+    "examples": "Example",
+    "note": "Note",
+    "notes": "Note",
+    "behavior": "Behavior",
+    "warning": "Warning",
+}
+
+
+def _stdlib_field_label(title: str, level: int) -> str | None:
+    if "`" in title or level < 3:
+        return None
+    norm = title.strip().rstrip(".").casefold()
+    if norm in _STDLIB_CANONICAL_LABELS:
+        return _STDLIB_CANONICAL_LABELS[norm]
+    if re.fullmatch(r"example \d+", norm):
+        return title.strip().rstrip(":")
+    return None
+
+
+def _stdlib_clean_links(line: str) -> str:
+    if "[[" not in line:
+        return line
+
+    def replace(match: re.Match[str]) -> str:
+        part = " ".join(match.group(1).split(":")[-1].split()).lstrip(",").strip()
+        return f"`{_STDLIB_FORD_KIND_SUFFIX.sub('', part)}`"
+
+    line = _STDLIB_FORD_LINK.sub(replace, line)
+    while "` `" in line:
+        line = line.replace("` `", "")
+    return line
+
+
+def _stdlib_strip_boilerplate(text: str) -> list[str]:
+    lines = text.splitlines()
+    if lines and lines[0].strip() == "---":
+        for idx in range(1, len(lines)):
+            if lines[idx].strip() in {"---", "..."}:
+                lines = lines[idx + 1 :]
+                break
+    cleaned: list[str] = []
+    in_fence = False
+    fence_char = ""
+    skip_html = False
+    for line in lines:
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            marker = stripped[:3]
+            if not in_fence:
+                in_fence = True
+                fence_char = marker
+            elif marker == fence_char:
+                in_fence = False
+            cleaned.append(line)
+            continue
+        if in_fence:
+            cleaned.append(line)
+            continue
+        if skip_html:
+            if "-->" in line:
+                skip_html = False
+            continue
+        if "<!--" in line:
+            if "-->" in line.split("<!--", 1)[1]:
+                line = re.sub(r"<!--.*?-->", "", line)
+                if line.strip():
+                    cleaned.append(line)
+            else:
+                before = line.split("<!--", 1)[0]
+                if before.strip():
+                    cleaned.append(before)
+                skip_html = True
+            continue
+        cleaned.append(line)
+    return cleaned
+
+
+def _stdlib_skip_section(lines: list[str], start: int, level: int) -> int:
+    idx = start + 1
+    in_fence = False
+    while idx < len(lines):
+        s = lines[idx].lstrip()
+        if s.startswith("```") or s.startswith("~~~"):
+            in_fence = not in_fence
+        elif not in_fence:
+            hm = _STDLIB_HEADING.match(lines[idx])
+            if hm and len(hm.group(1)) <= level:
+                return idx
+        idx += 1
+    return len(lines)
+
+
+def _stdlib_is_empty_container(lines: list[str], start: int, level: int) -> bool:
+    idx = start + 1
+    in_fence = False
+    while idx < len(lines):
+        s = lines[idx].lstrip()
+        if s.startswith("```") or s.startswith("~~~"):
+            in_fence = not in_fence
+        elif not in_fence:
+            hm = _STDLIB_HEADING.match(lines[idx])
+            if hm:
+                next_level = len(hm.group(1))
+                next_title = _STDLIB_ANCHOR_ATTR.sub("", hm.group(2)).strip().replace("\\_", "_")
+                return next_level <= level or _stdlib_field_label(next_title, next_level) is None
+        if s and s != "[TOC]":
+            return False
+        idx += 1
+    return True
+
+
+def _convert_stdlib_spec_text(text: str, page_path: str, root: Path) -> str:
+    text = _STDLIB_FORD_LINK.sub(lambda m: f"[[{' '.join(m.group(1).split())}]]", text)
+    lines = _stdlib_strip_boilerplate(text)
+    out: list[str] = []
+    in_fence = False
+    fence_marker = ""
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.lstrip()
+        fence_m = _STDLIB_FENCE.match(line)
+        if fence_m:
+            token = fence_m.group(1)
+            if not in_fence:
+                in_fence = True
+                fence_marker = token
+                info = stripped[len(token) :].strip().lower()
+                lang = "fortran" if info == "fortran" else (info or "text")
+                out.append(f"{token}{lang}")
+                index += 1
+                continue
+            elif token[0] == fence_marker[0] and len(token) >= len(fence_marker):
+                in_fence = False
+                out.append(fence_marker)
+                index += 1
+                continue
+
+        if not in_fence:
+            if stripped == "[TOC]":
+                index += 1
+                continue
+            hm = _STDLIB_HEADING.match(line)
+            if hm:
+                level = len(hm.group(1))
+                title = _STDLIB_ANCHOR_ATTR.sub("", hm.group(2)).strip().replace("\\_", "_")
+                if title.casefold() in STDLIB_DROP_SECTION_TITLES:
+                    index = _stdlib_skip_section(lines, index, level)
+                    continue
+                if title.casefold() == "licensing":
+                    out.extend(["## Licensing and attributions", ""])
+                    index += 1
+                    continue
+                field_label = _stdlib_field_label(title, level)
+                if field_label == "Status":
+                    body: list[str] = []
+                    j = index + 1
+                    while j < len(lines):
+                        nxt = lines[j]
+                        ns = nxt.lstrip()
+                        if (
+                            _STDLIB_HEADING.match(nxt)
+                            or _STDLIB_FENCE.match(nxt)
+                            or ns == "[TOC]"
+                            or ns.startswith("<!--")
+                            or "{!" in nxt
+                        ):
+                            break
+                        if ns.strip():
+                            body.append(ns.strip())
+                        j += 1
+                    joined = " ".join(body).strip()
+                    if joined and joined.rstrip(".") != "Experimental":
+                        out.extend([f"**Status:** {joined}", ""])
+                    index = j
+                    continue
+                if field_label is not None:
+                    out.extend([f"**{field_label}**", ""])
+                    index += 1
+                    continue
+                if level > 1 and _stdlib_is_empty_container(lines, index, level):
+                    index += 1
+                    continue
+                out.append(f"{'#' * level} {title}")
+                index += 1
+                continue
+
+        if in_fence and "{!" in line:
+            m = _STDLIB_INCLUDE.fullmatch(stripped)
+            if m is None:
+                raise IngestionError(f"malformed stdlib include in {page_path}: {line.strip()}")
+            target = m.group(1).strip()
+            if target == STDLIB_NON_UTF8_EXAMPLE:
+                out.append(
+                    f"! Upstream {target} omitted from text index (non-UTF-8 comment encoding)."
+                )
+                index += 1
+                continue
+            if not target.startswith("example/"):
+                raise IngestionError(
+                    f"unexpected non-example stdlib include in {page_path}: {target}"
+                )
+            target_path = (root / target).resolve()
+            try:
+                target_path.relative_to((root / "example").resolve())
+            except ValueError as error:
+                raise IngestionError(
+                    f"stdlib include escapes example directory in {page_path}: {target}"
+                ) from error
+            if not target_path.is_file():
+                raise IngestionError(f"stdlib include target missing in {page_path}: {target}")
+            inc_text = textwrap.dedent(target_path.read_text(encoding="utf-8")).strip("\n")
+            out.append(inc_text.rstrip())
+            index += 1
+            continue
+
+        out.append(_stdlib_clean_links(line) if not in_fence else line)
+        index += 1
+
+    rendered = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    if not rendered.startswith("# "):
+        stem = Path(page_path).stem
+        module_name = stem if stem.startswith("stdlib_") else f"stdlib_{stem}"
+        rendered = f"# The `{module_name}` module\n\n" + rendered
+    if "{!" in rendered:
+        raise IngestionError(f"unexpanded stdlib include left in converted {page_path}")
+    return rendered + "\n"
+
+
+def _convert_stdlib_specs(source: Source, root: Path) -> tuple[tuple[FileRecord, ...], str]:
+    specs_dir = root / "doc" / "specs"
+    if not specs_dir.is_dir():
+        raise IngestionError("stdlib specification directory is unavailable: doc/specs")
+    source_paths = sorted(specs_dir.glob("*.md"))
+    if not source_paths:
+        raise IngestionError("stdlib specification directory contains no Markdown files: doc/specs")
+    output_dir = root / "manual" / "specs"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    records: list[FileRecord] = []
+    for source_path in source_paths:
+        rel = source_path.relative_to(root).as_posix()
+        converted = _convert_stdlib_spec_text(source_path.read_text(encoding="utf-8"), rel, root)
+        output_path = output_dir / source_path.name
+        output_path.write_text(converted, encoding="utf-8")
+        records.append(_record_file(output_path, root))
+    return tuple(sorted(records, key=lambda item: item.path)), "builtin stdlib-specs 1"
+
+
 CODEE_FORTRAN_GUIDELINES = ("PWR022", "PWR079", "PWR080", "PWR081", "PWD004")
 CODEE_MODIFICATION_NOTICE = (
     "> **Fortran MCP modification notice:** This page was modified from the pinned Open Catalog "
@@ -1517,6 +1791,10 @@ def ingest_source(
             generated, converter_version = _convert_fortran_lang_package_index(
                 source, temporary_path
             )
+            stored_files = tuple(sorted((*stored_files, *generated), key=lambda item: item.path))
+            schema_version = 2
+        elif source.converter == "stdlib-specs":
+            generated, converter_version = _convert_stdlib_specs(source, temporary_path)
             stored_files = tuple(sorted((*stored_files, *generated), key=lambda item: item.path))
             schema_version = 2
         document_count = sum(_matches(file.path, source.document_paths) for file in stored_files)

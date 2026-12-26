@@ -58,6 +58,15 @@ def test_project_registry_is_valid() -> None:
     assert lfortran.citation_format == "source"
     assert lfortran.published_path_prefix == "doc"
     assert "doc/man/lfortran.md" in lfortran.document_paths
+    stdlib = registry.get("stdlib-0.8.1-docs")
+    assert stdlib.converter == "stdlib-specs"
+    assert stdlib.published_path_prefix == "manual"
+    assert stdlib.document_paths == ("manual/**",)
+    assert stdlib.expected_document_count == 38
+    assert stdlib.citation_format == "source"
+    assert "doc/**" not in stdlib.include_paths
+    assert "doc/specs/**" in stdlib.include_paths
+    assert "example/linalg/example_svd.f90" not in stdlib.include_paths
 
 
 def test_registry_get_missing_id_raises_keyerror() -> None:

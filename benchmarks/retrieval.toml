@@ -240,21 +240,21 @@ id = "stdlib-string-type"
 category = "exact"
 query = "stdlib_string_type"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_string_type.md"
+expected_path = "manual/specs/stdlib_string_type.md"
 
 [[cases]]
 id = "stdlib-dynamic-text"
 category = "paraphrase"
 query = "What string type can represent dynamically sized text?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_string_type.md"
+expected_path = "manual/specs/stdlib_string_type.md"
 
 [[cases]]
 id = "stdlib-sort-array"
 category = "paraphrase"
 query = "How can I order array values from smallest to largest?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_sorting.md"
+expected_path = "manual/specs/stdlib_sorting.md"
 expected_heading = "sorts an input array"
 
 [[cases]]
@@ -262,35 +262,35 @@ id = "stdlib-quadrature"
 category = "paraphrase"
 query = "How do I integrate a function numerically?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_quadrature.md"
+expected_path = "manual/specs/stdlib_quadrature.md"
 
 [[cases]]
 id = "stdlib-normal-random"
 category = "paraphrase"
 query = "How do I generate normally distributed random numbers?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_stats_distribution_normal.md"
+expected_path = "manual/specs/stdlib_stats_distribution_normal.md"
 
 [[cases]]
 id = "stdlib-string-number"
 category = "paraphrase"
 query = "How do I convert a string to a number?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_str2num.md"
+expected_path = "manual/specs/stdlib_str2num.md"
 
 [[cases]]
 id = "stdlib-linear-system"
 category = "paraphrase"
 query = "How can I solve a linear system?"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_linalg.md"
+expected_path = "manual/specs/stdlib_linalg.md"
 
 [[cases]]
 id = "stdlib-hashmap"
 category = "exact"
 query = "chaining_hashmap_type"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_hashmaps.md"
+expected_path = "manual/specs/stdlib_hashmaps.md"
 
 [[cases]]
 id = "stdlib-source-filter"
@@ -298,7 +298,7 @@ category = "filter"
 query = "sort array"
 source_filter = "stdlib-0.8.1-docs"
 expected_source = "stdlib-0.8.1-docs"
-expected_path = "doc/specs/stdlib_sorting.md"
+expected_path = "manual/specs/stdlib_sorting.md"
 
 [[cases]]
 id = "fpm-source-filter"
@@ -1199,3 +1199,129 @@ compiler_filter = "lfortran"
 expected_source = "fortran-lang-quickstart"
 expected_path = "manual/learn/quickstart/operators_control_flow/index.md"
 expected_terms = ["do concurrent"]
+
+[[cases]]
+id = "stdlib-strings-starts-with"
+category = "paraphrase"
+query = "How can I check whether a string starts with a given substring using stdlib?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_strings.md"
+expected_heading = "`starts_with`"
+expected_terms = ["starts_with(", "substring"]
+
+[[cases]]
+id = "stdlib-strings-replace-all"
+category = "paraphrase"
+query = "How do I replace all occurrences of a pattern in a string with stdlib and what happens to overlapping matches?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_strings.md"
+expected_heading = "`replace_all`"
+expected_terms = ["replace_all(", "overlapping"]
+
+[[cases]]
+id = "stdlib-str2num-stream"
+category = "paraphrase"
+query = "How can I convert a string containing several numbers separated by spaces into an array of values in stdlib?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_str2num.md"
+expected_heading = "`to_num_from_stream`"
+expected_terms = ["to_num_from_stream(", "mold"]
+
+[[cases]]
+id = "stdlib-bitsets-from-string"
+category = "paraphrase"
+query = "How do I initialize a stdlib bitset from a string of binary digits and get an error code instead of stopping on invalid characters?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_bitsets.md"
+expected_heading = "`from_string`"
+expected_terms = ["char_string_invalid_error", "from_string"]
+
+[[cases]]
+id = "stdlib-bitsets-bit-count"
+category = "paraphrase"
+query = "How can I count the number of set bits in a stdlib bitset and what integer kind is returned?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_bitsets.md"
+expected_heading = "`bit_count`"
+expected_terms = ["bits_kind", "set to one"]
+
+[[cases]]
+id = "stdlib-logger-add-unit"
+category = "paraphrase"
+query = "How do I attach an additional open file unit to a logger output units collection in stdlib?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_logger.md"
+expected_heading = "`add_log_unit`"
+expected_terms = ["add_log_unit(", "log_units"]
+
+[[cases]]
+id = "stdlib-io-get-line"
+category = "paraphrase"
+query = "How do I use stdlib get_line to read a whole line from a formatted unit into a string and handle end-of-file via iostat?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_io.md"
+expected_heading = "`get_line`"
+expected_terms = ["get_line(", "iostat"]
+
+[[cases]]
+id = "stdlib-io-loadtxt"
+category = "paraphrase"
+query = "How can I read a CSV text file into a rank-2 array with stdlib and choose the column delimiter or list-directed format?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_io.md"
+expected_heading = "`loadtxt`"
+expected_terms = ["delimiter", "fmt", "skiprows"]
+
+[[cases]]
+id = "stdlib-system-run"
+category = "paraphrase"
+query = "How do I execute a command synchronously with stdlib and capture its standard output or error stream?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_system.md"
+expected_heading = "`run`"
+expected_terms = ["want_stdout", "synchronously"]
+
+[[cases]]
+id = "stdlib-system-runtime-os"
+category = "paraphrase"
+query = "How do I determine the operating system at runtime in stdlib and what constant is returned when detection fails?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_system.md"
+expected_heading = "`get_runtime_os`"
+expected_terms = ["OS_UNKNOWN", "environment variables"]
+
+[[cases]]
+id = "stdlib-hash-fnv1a"
+category = "paraphrase"
+query = "How is stdlib FNV-1a hash different from typical FNV implementations for short keys?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_hash_procedures.md"
+expected_heading = "`fnv_1a_hash`"
+expected_terms = ["fnv_1a_hash(", "instruction cache"]
+
+[[cases]]
+id = "stdlib-ascii-to-lower"
+category = "paraphrase"
+query = "How can I convert a string to lowercase using stdlib_ascii?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_ascii.md"
+expected_heading = "`to_lower`"
+expected_terms = ["to_lower(", "lowercase"]
+
+[[cases]]
+id = "stdlib-stringlist-insert-at"
+category = "paraphrase"
+query = "How does stringlist_type insert_at handle an index beyond the end of the list or a non-positive index?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_stringlist_type.md"
+expected_heading = "insert_at"
+expected_terms = ["insert_at(", "list_tail"]
+
+[[cases]]
+id = "stdlib-optval-default"
+category = "paraphrase"
+query = "How can I use stdlib optval to default an optional root degree argument to 2 in a root function?"
+expected_source = "stdlib-0.8.1-docs"
+expected_path = "manual/specs/stdlib_optval.md"
+expected_heading = "`optval`"
+expected_terms = ["optval(", "root"]

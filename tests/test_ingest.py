@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 
+from fortran_mcp.documents import build_documents
 from fortran_mcp.ingest import (
     BELIAVSKY_PACKAGE_URLS_IN_FORTRAN_LANG,
     CODEE_FORTRAN_GUIDELINES,
@@ -543,6 +544,204 @@ Line folding
     assert str(_citation_url(source, "manual/fypp.rst")) == (
         f"https://github.com/aradi/fypp/blob/{source.revision}/docs/fypp.rst"
     )
+
+
+def test_stdlib_ingestion_expands_examples_and_groups_procedures(tmp_path: Path) -> None:
+
+    base = _source_by_id("stdlib-0.8.1-docs")
+    source = base.model_copy(
+        update={
+            "include_paths": ("doc/specs/**", "example/**"),
+            "expected_document_count": 3,
+        }
+    )
+    strings_md = b"""---
+title: strings
+---
+
+# The `stdlib_strings` module
+
+[TOC]
+
+## Procedures and methods provided
+
+<!-- ---------------- -->
+
+### `starts_with` - check prefix
+
+#### Description
+
+Check if a string starts with a substring.
+
+#### Status
+
+Experimental
+
+#### Syntax
+
+`res = ` [[stdlib_strings(module):starts_with(interface)]] ` (string, substring)`
+
+#### Class.
+
+Elemental function.
+
+#### Example
+
+```fortran
+{!example/strings/example_starts_with.f90!}
+```
+
+#### Performance benchmarks
+
+| Method | Time (s) |
+|---|---|
+| starts_with | 0.001234 |
+
+### `stable_proc`
+
+#### Status
+
+Stable
+
+#### Description
+
+A stable procedure.
+
+#### Licensing
+
+Algorithm adapted under the MIT license with special attribution.
+"""
+    constants_md = b"""---
+title: constants
+---
+
+[TOC]
+
+## Introduction
+
+Constants from `stdlib_constants`.
+
+## `to_real` - convert value
+
+### Description
+
+Convert to real.
+"""
+    linalg_md = b"""# The `stdlib_linalg` module
+
+## `svd` - singular values
+
+### Description
+
+Compute singular values.
+
+### Example
+
+```fortran
+{!example/linalg/example_svd.f90!}
+```
+"""
+    example_f90 = b"""program example_starts_with
+  use stdlib_strings, only: starts_with
+  print *, starts_with("pattern", "pat")
+end program example_starts_with
+"""
+    archive = _archive(
+        {
+            f"{source.archive_root}/doc/specs/stdlib_strings.md": strings_md,
+            f"{source.archive_root}/doc/specs/stdlib_constants.md": constants_md,
+            f"{source.archive_root}/doc/specs/stdlib_linalg.md": linalg_md,
+            f"{source.archive_root}/doc/License.md": b"{!LICENSE!}\n",
+            f"{source.archive_root}/example/strings/example_starts_with.f90": example_f90,
+        }
+    )
+
+    record = ingest_source(source, tmp_path, downloader=lambda *_args: archive)
+
+    assert record.converter == "stdlib-specs"
+    assert record.converter_version == "builtin stdlib-specs 1"
+    assert record.schema_version == 2
+    assert not (tmp_path / f"raw/{source.id}/doc/License.md").exists()
+
+    md = (tmp_path / f"raw/{source.id}/manual/specs/stdlib_strings.md").read_text(encoding="utf-8")
+    assert "{!" not in md
+    assert "[TOC]" not in md
+    assert "[[" not in md
+    assert "0.001234" not in md
+    assert "\nExperimental\n" not in md
+    assert "**Status:** Stable" in md
+    assert "`res = starts_with (string, substring)`" in md
+    assert 'print *, starts_with("pattern", "pat")' in md
+    assert "## Licensing and attributions" in md
+    assert "special attribution" in md
+
+    const_md = (tmp_path / f"raw/{source.id}/manual/specs/stdlib_constants.md").read_text(
+        encoding="utf-8"
+    )
+    assert const_md.startswith("# The `stdlib_constants` module\n")
+    linalg_md_out = (tmp_path / f"raw/{source.id}/manual/specs/stdlib_linalg.md").read_text(
+        encoding="utf-8"
+    )
+    assert "example_svd.f90 omitted" in linalg_md_out
+
+    assert str(_citation_url(source, "manual/specs/stdlib_strings.md")) == (
+        f"https://github.com/fortran-lang/stdlib/blob/{source.revision}/doc/specs/stdlib_strings.md"
+    )
+
+    chunks = build_documents(source.id, tmp_path)
+    proc_chunks = [
+        c
+        for c in chunks
+        if c.path.endswith("stdlib_strings.md") and "`starts_with`" in c.headings[-1]
+    ]
+    assert proc_chunks
+    assert any(
+        'starts_with("pattern", "pat")' in c.text and "`res = starts_with" in c.text
+        for c in proc_chunks
+    )
+    assert all("special attribution" not in c.text for c in proc_chunks)
+    lic_chunks = [c for c in chunks if "special attribution" in c.text]
+    assert lic_chunks
+    assert all("Licensing and attributions" in c.headings for c in lic_chunks)
+
+
+@pytest.mark.parametrize(
+    ("directive", "match"),
+    [
+        ("{!example/strings/missing.f90!}", "stdlib include target missing"),
+        ("{!LICENSE!}", "unexpected non-example stdlib include"),
+        ("{!example/../doc/specs/stdlib_strings.md!}", "escapes example directory"),
+    ],
+)
+def test_stdlib_ingestion_rejects_bad_includes(tmp_path: Path, directive: str, match: str) -> None:
+    base = _source_by_id("stdlib-0.8.1-docs")
+    source = base.model_copy(
+        update={"include_paths": ("doc/specs/**",), "expected_document_count": 1}
+    )
+    spec = f"# The `stdlib_strings` module\n\n## `x`\n\n```fortran\n{directive}\n```\n".encode()
+    archive = _archive({f"{source.archive_root}/doc/specs/stdlib_strings.md": spec})
+
+    with pytest.raises(IngestionError, match=match):
+        ingest_source(source, tmp_path, downloader=lambda *_args: archive)
+
+
+def test_stdlib_ingestion_strips_document_end_front_matter(tmp_path: Path) -> None:
+    base = _source_by_id("stdlib-0.8.1-docs")
+    source = base.model_copy(
+        update={"include_paths": ("doc/specs/**",), "expected_document_count": 1}
+    )
+    spec = (
+        b"---\ntitle: terminal colors\n...\n\n"
+        b"# The `stdlib_ansi` module\n\n## Introduction\n\nTerminal colors.\n"
+    )
+    archive = _archive({f"{source.archive_root}/doc/specs/stdlib_ansi.md": spec})
+
+    ingest_source(source, tmp_path, downloader=lambda *_args: archive)
+
+    md = (tmp_path / f"raw/{source.id}/manual/specs/stdlib_ansi.md").read_text(encoding="utf-8")
+    assert md.startswith("# The `stdlib_ansi` module\n")
+    assert "title:" not in md
+    assert md.count("# The `stdlib_ansi` module") == 1
 
 
 def test_openmpi_ingestion_labels_modern_and_legacy_fortran_syntax(

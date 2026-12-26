@@ -28,7 +28,10 @@ texts, and complete GFDL material.
 The Fypp converter turns the complete compact official 3.2 RST manual into citation-ready Markdown.
 It retains the preprocessor language, command-line usage, Fortran-specific line-folding cautions,
 examples, build integration, and API overview because the complete manual has high utility at
-negligible corpus weight.
+negligible corpus weight. The stdlib-specs converter turns the 38 hand-written stdlib specification
+files into `manual/specs/` pages that cite the upstream `doc/specs/` sources, expands their example
+includes into real Fortran code, groups procedure field labels with syntax and examples, omits
+Experimental status stubs and timing tables, and retains licensing attributions.
 Fortitude needs no converter: the pinned release already contains one native Markdown document per
 rule. Its source entry deliberately adds only those rule pages and the minimum operational reference.
 The Codee converter enforces a five-page allowlist, removes C/C++ example sections, rewrites links
