@@ -163,6 +163,30 @@ def test_incremental_build_embeds_changes_and_removes_old_chunks(tmp_path: Path)
     assert len(model.embedded) == 2
 
 
+def test_incremental_build_reuses_vectors_when_chunk_ids_shift(tmp_path: Path) -> None:
+    lexical_index, semantic_index = _indexes(tmp_path)
+    chunk_dir = tmp_path / "chunks"
+    renamed = _chunk("3" * 32, "Dependencies", "Use an OpenMP metapackage.")
+    unchanged = _chunk("2" * 32, "Installation", "Install fpm with a package manager.")
+    (chunk_dir / "fpm.jsonl").write_text(
+        "".join(json.dumps(chunk.model_dump(mode="json")) + "\n" for chunk in (renamed, unchanged)),
+        encoding="utf-8",
+    )
+    build_index(tmp_path, lexical_index)
+    model = FakeEmbeddingModel()
+
+    result = build_semantic_index(
+        model,
+        lexical_index=lexical_index,
+        destination=semantic_index,
+    )
+
+    assert result.total == result.reused == 2
+    assert result.embedded == 0
+    assert result.removed == 1
+    assert model.embedded == []
+
+
 def test_build_batches_by_length_and_keeps_vectors_keyed(tmp_path: Path) -> None:
     class RecordingModel(FakeEmbeddingModel):
         def __init__(self) -> None:

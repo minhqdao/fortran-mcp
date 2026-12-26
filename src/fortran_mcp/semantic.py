@@ -16,7 +16,7 @@ from array import array
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol, cast
+from typing import Any, NamedTuple, Protocol, cast
 
 from fortran_mcp.config import data_directory
 from fortran_mcp.search import (
@@ -164,19 +164,27 @@ def _text_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+class _ReusableVectors(NamedTuple):
+    """Stored vectors addressable by chunk ID or by embedded-text hash."""
+
+    by_id: dict[str, tuple[str, bytes]]
+    by_hash: dict[str, bytes]
+    dimensions: int | None
+
+
 def _reusable_vectors(
     destination: Path,
     model_name: str,
     lexical_index_sha256: str,
-) -> tuple[dict[str, tuple[str, bytes]], int | None]:
+) -> _ReusableVectors:
     """Load compatible vectors keyed by chunk ID and embedded-text hash."""
     if not destination.is_file():
-        return {}, None
+        return _ReusableVectors({}, {}, None)
     try:
         with sqlite3.connect(f"file:{destination}?mode=ro", uri=True) as database:
             metadata = dict(database.execute("SELECT key, value FROM metadata").fetchall())
             if metadata.get("model") != model_name:
-                return {}, None
+                return _ReusableVectors({}, {}, None)
             if metadata.get("schema_version") == SEMANTIC_SCHEMA_VERSION:
                 rows = database.execute(
                     "SELECT chunk_id, content_sha256, embedding FROM vectors"
@@ -192,16 +200,21 @@ def _reusable_vectors(
                     ).fetchall()
                 ]
             else:
-                return {}, None
-            return (
+                return _ReusableVectors({}, {}, None)
+            return _ReusableVectors(
                 {
                     chunk_id: (content_sha256, embedding)
                     for chunk_id, content_sha256, embedding in rows
                 },
+                {
+                    content_sha256: embedding
+                    for _, content_sha256, embedding in rows
+                    if content_sha256
+                },
                 int(metadata["dimensions"]),
             )
     except (KeyError, ValueError, sqlite3.Error):
-        return {}, None
+        return _ReusableVectors({}, {}, None)
 
 
 def _atomic_replace_temporary(temporary_path: Path, destination: Path) -> None:
@@ -254,11 +267,12 @@ def build_semantic_index(
         raise SearchError("lexical index contains no chunks")
 
     lexical_index_sha256 = _sha256(lexical_index)
-    reusable, dimensions = (
+    reusable = (
         _reusable_vectors(destination, model.name, lexical_index_sha256)
         if incremental
-        else ({}, None)
+        else _ReusableVectors({}, {}, None)
     )
+    dimensions = reusable.dimensions
     prepared = [
         (
             chunk_id,
@@ -268,7 +282,7 @@ def build_semantic_index(
         for chunk_id, source_id, heading, text in rows
     ]
     current_ids = {chunk_id for chunk_id, _, _ in prepared}
-    removed = len(reusable.keys() - current_ids)
+    removed = len(reusable.by_id.keys() - current_ids)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -293,11 +307,16 @@ def build_semantic_index(
             pending: list[tuple[str, str, str, str]] = []
             for chunk_id, source_id, text in prepared:
                 content_sha256 = _text_hash(text)
-                cached = reusable.get(chunk_id)
+                cached = reusable.by_id.get(chunk_id)
+                embedding: bytes | None
                 if cached is not None and cached[0] in {"", content_sha256}:
+                    embedding = cached[1]
+                else:
+                    embedding = reusable.by_hash.get(content_sha256)
+                if embedding is not None:
                     database.execute(
                         "INSERT INTO vectors VALUES (?, ?, ?, ?)",
-                        (chunk_id, source_id, content_sha256, cached[1]),
+                        (chunk_id, source_id, content_sha256, embedding),
                     )
                     reused += 1
                     completed += 1

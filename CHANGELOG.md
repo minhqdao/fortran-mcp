@@ -13,6 +13,8 @@
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence
   with balanced language fences on every piece and exact source line ranges. Literal-include blocks
   stay whole and are always expanded once per directive.
+- Semantic index rebuilds now reuse stored vectors for unchanged embedded passage text even when
+  chunk IDs shift with source line coordinates, so coordinate-only churn does not force re-embedding.
 - Fixed broken or unpinned documentation citations for fpm (excluding Sphinx `conf.py` from chunking),
   Fypp (commit-pinned upstream `docs/fypp.rst`), and Open MPI Fortran 2008 examples (commit-pinned
   upstream `.f90` files via `citation_overrides`).
