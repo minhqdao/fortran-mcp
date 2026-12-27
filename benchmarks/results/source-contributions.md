@@ -395,5 +395,7 @@ agreement anywhere in the top three was measured and rejected: it adds six more 
 (`cmake-fortran-preprocess-source`, `language-submodules-dependency`, `legacy-assigned-goto`,
 `legacy-hollerith-character`, `legacy-dec-structure-derived-type`, and
 `legacy-differential-testing`) but answers `negative-cuda-memory`, `negative-hdf5-hyperslab`, and
-`negative-mkl-scalapack`, dropping negative accuracy to 0.70. `language-submodules-dependency`
-remains a hybrid gap because its lexical and semantic top passages differ.
+`negative-mkl-scalapack`, dropping negative accuracy to 0.70. The narrower variant requiring one
+ranker's top hit inside the other's top three adds four passes and answers the same three negative
+queries, so no top-three relaxation is safe. `language-submodules-dependency` remains a hybrid gap
+because its lexical and semantic top passages differ.
