@@ -116,7 +116,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     else:
         _print_report(report)
     if any(bundle.installed and not bundle.valid for bundle in report.data.bundles):
-        raise SystemExit(2)
+        # 1 (checks failed) stays distinct from argparse's 2 (usage error).
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

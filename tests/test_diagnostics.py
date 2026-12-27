@@ -86,7 +86,7 @@ def test_doctor_reports_invalid_bundle_details_and_exits_nonzero(
     with raises(SystemExit) as excinfo:
         main([])
 
-    assert excinfo.value.code == 2
+    assert excinfo.value.code == 1
     output = capsys.readouterr().out
     assert "  - core invalid\n" in output
     assert "failed verification" in output
@@ -103,7 +103,7 @@ def test_doctor_json_exits_nonzero_for_invalid_bundle(
     with raises(SystemExit) as excinfo:
         main(["--json"])
 
-    assert excinfo.value.code == 2
+    assert excinfo.value.code == 1
     assert '"valid": false' in capsys.readouterr().out
 
 
