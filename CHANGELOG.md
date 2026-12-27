@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Added LLVM Flang 23.1.8 documentation as a source tagged `compiler="flang"`, covering user-facing
   extensions, standards support, driver options, preprocessing, and directives. Raised the ingestion
