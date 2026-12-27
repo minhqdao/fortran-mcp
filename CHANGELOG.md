@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Removed `fortran-mcp data verify`: `doctor` now accepts `--data-dir`, prints verification
+  errors for invalid installed bundles, and exits non-zero in that case.
+
 ## 0.4.0
 
 - Added LLVM Flang 23.1.8 documentation as a source tagged `compiler="flang"`, covering user-facing

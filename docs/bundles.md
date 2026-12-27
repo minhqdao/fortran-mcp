@@ -70,7 +70,7 @@ FORTRAN_MCP_DATA_DIR=/tmp/release-check uv run fortran-mcp data install core \
   --catalog dist/catalog.json
 FORTRAN_MCP_DATA_DIR=/tmp/release-check uv run fortran-mcp data install semantic \
   --catalog dist/catalog.json
-FORTRAN_MCP_DATA_DIR=/tmp/release-check uv run fortran-mcp data verify
+FORTRAN_MCP_DATA_DIR=/tmp/release-check uv run fortran-mcp doctor
 ```
 
 Fix any issues and build a new data release rather than relying on an automated rollback. Existing installations remain valid because their data is checksum-pinned.

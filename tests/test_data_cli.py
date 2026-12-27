@@ -300,42 +300,6 @@ def test_install_bundle_url_fails_before_downloading_without_core(
     assert "compatible core" in capsys.readouterr().err
 
 
-def test_data_verify_cli_reports_ok_for_valid_install(
-    tmp_path: Path, capsys: CaptureFixture[str]
-) -> None:
-    installed = _installed_core(tmp_path)
-
-    main(["verify", "--data-dir", str(installed)])
-
-    output = capsys.readouterr().out
-    assert "Installed data packages verified:\n  - core 2026.08.1 (1 sources)" in output
-
-
-def test_data_verify_cli_rejects_corrupted_install(
-    tmp_path: Path, capsys: CaptureFixture[str]
-) -> None:
-    installed = _installed_core(tmp_path)
-    (installed / "fortran-mcp-core.db").write_bytes(b"corrupted")
-
-    with pytest.raises(SystemExit):
-        main(["verify", "--data-dir", str(installed)])
-    error = capsys.readouterr().err
-    assert "verification failed" in error
-    assert "core: " in error
-    assert "failed verification" in error
-
-
-def test_data_verify_reports_when_nothing_is_installed(
-    tmp_path: Path, capsys: CaptureFixture[str]
-) -> None:
-    installed = tmp_path / "empty"
-    installed.mkdir()
-
-    main(["verify", "--data-dir", str(installed)])
-
-    assert "No data packages are installed" in capsys.readouterr().out
-
-
 def test_remove_ignores_unsafe_manifest_path(tmp_path: Path) -> None:
     installed = _installed_core(tmp_path)
     manifest_path = installed / "manifests/core.json"

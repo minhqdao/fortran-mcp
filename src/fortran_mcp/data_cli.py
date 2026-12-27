@@ -215,8 +215,6 @@ def _parser() -> argparse.ArgumentParser:
         help="local bundle path or explicit HTTPS URL (instead of a catalog)",
     )
     install.add_argument("--data-dir", type=Path, default=data_directory())
-    verify = subparsers.add_parser("verify")
-    verify.add_argument("--data-dir", type=Path, default=data_directory())
     remove = subparsers.add_parser("remove")
     remove.add_argument("package", choices=("core", "semantic"))
     remove.add_argument("--data-dir", type=Path, default=data_directory())
@@ -248,18 +246,6 @@ def main(argv: Sequence[str] | None = None) -> None:
                 parser.error("remove the semantic data package first")
             removed = remove_data(args.package, args.data_dir)
             print(f"Removed the {args.package} data package ({removed} files)")
-            return
-        if not any(bundle.installed for bundle in status.bundles):
-            print("No data packages are installed")
-            return
-        invalid = [bundle for bundle in status.bundles if bundle.installed and not bundle.valid]
-        if invalid:
-            details = "; ".join(f"{bundle.role}: {bundle.error}" for bundle in invalid)
-            parser.error(f"installed data package verification failed: {details}")
-        print("Installed data packages verified:")
-        for bundle in status.bundles:
-            if bundle.installed:
-                print(f"  - {bundle_label(bundle)}")
     except (BundleError, CatalogError) as error:
         parser.error(str(error))
 

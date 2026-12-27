@@ -136,7 +136,7 @@ RUN set -eux; \
         exit 1; \
         ;; \
     esac; \
-    fortran-mcp data verify --data-dir "$data_dir"; \
+    fortran-mcp doctor --data-dir "$data_dir"; \
     chmod -R a+rX,go-w "$data_dir"
 
 FROM base AS runtime

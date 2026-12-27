@@ -3,7 +3,7 @@
 import sqlite3
 from pathlib import Path
 
-from pytest import CaptureFixture, MonkeyPatch
+from pytest import CaptureFixture, MonkeyPatch, raises
 
 from fortran_mcp.bundle import build_bundle, install_bundle
 from fortran_mcp.diagnostics import diagnose, main
@@ -76,19 +76,56 @@ def test_doctor_shows_unreleased_data_version_verbatim(
     assert "core local (1 sources)" in output
 
 
-def test_doctor_summarizes_invalid_bundle_without_error_blob(
+def test_doctor_reports_invalid_bundle_details_and_exits_nonzero(
     tmp_path: Path, monkeypatch: MonkeyPatch, capsys: CaptureFixture[str]
 ) -> None:
     installed = _installed_core(tmp_path)
     (installed / "fortran-mcp-core.db").write_bytes(b"changed")
     monkeypatch.setenv("FORTRAN_MCP_DATA_DIR", str(installed))
 
-    main([])
+    with raises(SystemExit) as excinfo:
+        main([])
 
+    assert excinfo.value.code == 2
     output = capsys.readouterr().out
     assert "  - core invalid\n" in output
-    assert "failed verification" not in output
-    assert "Run 'fortran-mcp data verify' for details" in output
+    assert "failed verification" in output
+    assert "data remove core" in output
+
+
+def test_doctor_json_exits_nonzero_for_invalid_bundle(
+    tmp_path: Path, monkeypatch: MonkeyPatch, capsys: CaptureFixture[str]
+) -> None:
+    installed = _installed_core(tmp_path)
+    (installed / "fortran-mcp-core.db").write_bytes(b"changed")
+    monkeypatch.setenv("FORTRAN_MCP_DATA_DIR", str(installed))
+
+    with raises(SystemExit) as excinfo:
+        main(["--json"])
+
+    assert excinfo.value.code == 2
+    assert '"valid": false' in capsys.readouterr().out
+
+
+def test_doctor_data_dir_reports_ok_for_valid_install(
+    tmp_path: Path, capsys: CaptureFixture[str]
+) -> None:
+    installed = _installed_core(tmp_path)
+
+    main(["--data-dir", str(installed)])
+
+    assert "core 2026.08.1 (1 sources)" in capsys.readouterr().out
+
+
+def test_doctor_data_dir_reports_when_nothing_is_installed(
+    tmp_path: Path, capsys: CaptureFixture[str]
+) -> None:
+    installed = tmp_path / "empty"
+    installed.mkdir()
+
+    main(["--data-dir", str(installed)])
+
+    assert "Data: none" in capsys.readouterr().out
 
 
 def test_doctor_lists_custom_data_without_prescribing_actions(

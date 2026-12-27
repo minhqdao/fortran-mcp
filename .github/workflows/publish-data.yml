@@ -136,7 +136,7 @@ jobs:
             --catalog dist/catalog.json --data-dir "$RUNNER_TEMP/release-check"
           uv run fortran-mcp data install semantic \
             --catalog dist/catalog.json --data-dir "$RUNNER_TEMP/release-check"
-          uv run fortran-mcp data verify --data-dir "$RUNNER_TEMP/release-check"
+          uv run fortran-mcp doctor --data-dir "$RUNNER_TEMP/release-check"
 
       - name: Create draft release
         env:
@@ -196,4 +196,4 @@ jobs:
             --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
           uv run fortran-mcp data install semantic \
             --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
-          uv run fortran-mcp data verify --data-dir "$RUNNER_TEMP/latest-check"
+          uv run fortran-mcp doctor --data-dir "$RUNNER_TEMP/latest-check"

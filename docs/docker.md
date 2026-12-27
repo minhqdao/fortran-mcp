@@ -75,8 +75,7 @@ claude mcp add --scope user fortran-mcp -- \
   `-e FORTRAN_MCP_SEARCH_PROVIDER=hybrid`, `semantic`, or `lexical`.
 - For a read-only root filesystem, add `--read-only --tmpfs /tmp`. The embedding runtime needs a
   writable temporary directory.
-- Run other commands with `docker run --rm fortran-mcp fortran-mcp doctor` or
-  `fortran-mcp data verify`.
+- Run other commands with `docker run --rm fortran-mcp fortran-mcp doctor`.
 
 The data packages' license notices are in `/opt/fortran-mcp/data/licenses/`, and the embedding
 model's notice is in `/usr/share/doc/fortran-mcp/model-licenses/`. Keep them with any

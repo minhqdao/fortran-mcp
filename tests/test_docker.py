@@ -101,7 +101,7 @@ def test_image_runs_unprivileged_with_every_provider_ready() -> None:
     bundles = {bundle["role"]: bundle for bundle in report["data"]["bundles"]}
     assert bundles["core"]["valid"] is True
     assert bundles["semantic"]["valid"] is True
-    verified = _docker("run", "--rm", "--network", "none", IMAGE, "fortran-mcp", "data", "verify")
+    verified = _docker("run", "--rm", "--network", "none", IMAGE, "fortran-mcp", "doctor")
     assert "core" in verified
     assert "semantic" in verified
     licenses = _docker("run", "--rm", IMAGE, "ls", "/opt/fortran-mcp/data/licenses").split()

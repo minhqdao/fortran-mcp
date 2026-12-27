@@ -34,9 +34,9 @@ class DiagnosticReport(StrictModel):
     data: DataStatus
 
 
-def diagnose() -> DiagnosticReport:
+def diagnose(data_dir: Path | None = None) -> DiagnosticReport:
     """Inspect configuration and installed data without prescribing actions."""
-    status = data_status()
+    status = data_status(data_dir)
     try:
         provider = search_provider_name()
     except ValueError:
@@ -85,8 +85,9 @@ def _print_report(report: DiagnosticReport) -> None:
         print("Data:")
         for label in labels:
             print(f"  - {label}")
-        if any(bundle.installed and not bundle.valid for bundle in report.data.bundles):
-            print("Run 'fortran-mcp data verify' for details")
+        for bundle in report.data.bundles:
+            if bundle.installed and not bundle.valid:
+                print(f"  ! {bundle.role}: {bundle.error}")
     else:
         print("Data: none")
     semantic_bundle_installed = any(
@@ -106,13 +107,16 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="fortran-mcp doctor", description="Check the Fortran MCP installation"
     )
+    parser.add_argument("--data-dir", type=Path, default=None)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    report = diagnose()
+    report = diagnose(args.data_dir)
     if args.json:
         print(json.dumps(report.model_dump(mode="json"), indent=2))
     else:
         _print_report(report)
+    if any(bundle.installed and not bundle.valid for bundle in report.data.bundles):
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
