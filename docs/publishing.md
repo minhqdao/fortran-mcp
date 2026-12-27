@@ -21,7 +21,9 @@ Trigger the `Publish Data` workflow (`.github/workflows/publish-data.yml`) with 
 `docs/sources.toml`, publishes the catalog and both bundles as an immutable
 `data-<version>` GitHub Release, and refreshes the moving `data-latest` release
 tag that the server and Dockerfile use as the default catalog URL. Data releases
-are independent of PyPI releases; do not rely on GitHub's latest-release pointer,
-which moves to server releases.
+are independent of PyPI releases. Current clients use the `data-latest` tag above,
+never GitHub's latest-release pointer; server releases pass `--latest=false` so
+that pointer stays on data releases for older clients that still resolve the
+catalog through it.
 
 See [Data bundle format](bundles.md) for the artifact contract.
