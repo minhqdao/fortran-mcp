@@ -3,11 +3,12 @@
 Measured 2026-12-27 against the 190-case lexical suite, including sixteen LLVM Flang, sixteen
 Fortitude, and twelve LFortran-specific questions plus one `compiler="lfortran"` filter canary,
 23 stdlib cases, and 18 source-neutral ecosystem discovery questions.
-Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, and fence-balanced
-oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
-12,468,224-byte installed index, and a 3,929,399-byte
+Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, fence-balanced
+oversized-fence splits, and lead-in-aware cuts that keep a short introducing paragraph with its
+following quotation, list, or table. The 25-source corpus contains 4,743 chunks, a
+12,472,320-byte installed index, and a 3,930,380-byte
 compressed core bundle, and passes 175 cases. Baseline hit@10 is 0.972,
-MRR is 0.824, and mean local query latency is 7.85 ms.
+MRR is 0.824, and mean local query latency is 7.04 ms.
 
 The reproducible command is:
 
@@ -31,31 +32,31 @@ the top ten. Latency is the mean with that source omitted and is machine-specifi
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Open | Pinned | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 4 | 0 | 4 | 0 | 1 | 2 | 7.287 |
-| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 0 | 6 | 6 | 0 | 2 | 2 | 7.946 |
-| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 0 | 5 | 5 | 0 | 1 | 1 | 7.980 |
-| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 1 | 16 | 17 | 0 | 4 | 5 | 8.917 |
-| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 0 | 1 | 1 | 0 | 1 | 0 | 9.371 |
-| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 8.232 |
-| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 0 | 1 | 1 | 0 | 0 | 0 | 7.470 |
-| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 0 | 1 | 1 | 0 | 1 | 0 | 7.458 |
-| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 6.713 |
-| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 2 | 0 | 2 | 0 | 7.237 |
-| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 6 | 0 | 6 | 0 | 2 | 1 | 7.167 |
-| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 0 | 1 | 1 | 0 | 0 | 0 | 7.353 |
-| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 0 | 2 | 2 | 0 | 0 | 0 | 7.274 |
-| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 0 | 8 | 11 | 0 | 3 | 3 | 7.413 |
-| `fypp-3.2-manual` | 72 | 71107 | 167936 | 0 | 5 | 5 | 0 | 0 | 1 | 7.699 |
-| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 4 | 7 | 12 | 0 | 4 | 9 | 7.117 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 0 | 5 | 5 | 0 | 0 | 2 | 7.226 |
-| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 0 | 12 | 12 | 0 | 0 | 1 | 7.194 |
-| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 0 | 16 | 17 | 0 | 1 | 3 | 7.630 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 0 | 5 | 5 | 0 | 2 | 1 | 7.481 |
-| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 0 | 2 | 0 | 0 | 4 | 7.358 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 0 | 5 | 6 | 0 | 3 | 5 | 8.131 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 0 | 11 | 12 | 0 | 4 | 2 | 8.496 |
-| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 0 | 2 | 0 | 0 | 0 | 8.263 |
-| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 8.109 |
+| `beliavsky-fortran-packages-list` | 91 | 118258 | 274432 | 4 | 0 | 4 | 0 | 0 | 2 | 6.525 |
+| `cmake-4.4.0-fortran-docs` | 117 | 88335 | 233472 | 0 | 6 | 6 | 0 | 1 | 2 | 6.627 |
+| `codee-open-catalog-fortran-subset` | 43 | 35887 | 90112 | 0 | 5 | 5 | 0 | 0 | 1 | 6.623 |
+| `fortitude-0.9.2-reference` | 207 | 163766 | 462848 | 1 | 16 | 17 | 0 | 4 | 5 | 6.437 |
+| `fortran-lang-best-practices` | 42 | 52260 | 114688 | 0 | 1 | 1 | 0 | 0 | 0 | 6.622 |
+| `fortran-lang-build-and-link-guide` | 60 | 84148 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 6.543 |
+| `fortran-lang-floating-point-guide` | 6 | 5667 | 8192 | 0 | 1 | 1 | 0 | 0 | 0 | 6.833 |
+| `fortran-lang-fortran-95-reference` | 86 | 83118 | 200704 | 0 | 1 | 1 | 0 | 0 | 0 | 6.491 |
+| `fortran-lang-intrinsics-reference` | 528 | 497032 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 5.935 |
+| `fortran-lang-object-oriented-programming` | 63 | 77849 | 196608 | 1 | 1 | 2 | 0 | 1 | 0 | 6.542 |
+| `fortran-lang-package-index-additions` | 35 | 48340 | 106496 | 6 | 0 | 6 | 0 | 1 | 1 | 6.598 |
+| `fortran-lang-python-rosetta-stone` | 28 | 32306 | 77824 | 0 | 1 | 1 | 0 | 0 | 0 | 6.632 |
+| `fortran-lang-quickstart` | 51 | 55746 | 131072 | 0 | 2 | 2 | 0 | 0 | 1 | 6.521 |
+| `fpm-0.13.0-docs` | 250 | 163125 | 434176 | 0 | 8 | 11 | 0 | 3 | 3 | 6.371 |
+| `fypp-3.2-manual` | 72 | 68926 | 167936 | 0 | 5 | 5 | 0 | 1 | 2 | 6.551 |
+| `gfortran-16.2.0-manual` | 818 | 726937 | 2265088 | 4 | 7 | 12 | 0 | 4 | 10 | 5.671 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80652 | 204800 | 0 | 5 | 5 | 0 | 0 | 3 | 6.495 |
+| `lfortran-0.71.0-docs` | 68 | 76762 | 167936 | 0 | 12 | 12 | 0 | 0 | 2 | 6.487 |
+| `llvm-flang-23.1.8-docs` | 188 | 202064 | 479232 | 0 | 16 | 17 | 0 | 1 | 3 | 6.382 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157819 | 393216 | 0 | 5 | 5 | 0 | 1 | 1 | 6.500 |
+| `old-fortran-programming-idioms` | 89 | 110193 | 274432 | 2 | 0 | 2 | 0 | 0 | 4 | 6.675 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558273 | 1662976 | 0 | 5 | 6 | 0 | 3 | 5 | 5.903 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192822 | 704512 | 0 | 11 | 12 | 0 | 3 | 2 | 6.247 |
+| `prima-modernization-case-study` | 3 | 4661 | 12288 | 2 | 0 | 2 | 0 | 0 | 1 | 6.607 |
+| `stdlib-0.8.1-docs` | 773 | 595294 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 5.750 |
 
 ## Unique cases
 
@@ -432,12 +433,20 @@ activation wording, which excludes Flang's Fortran 2018 status table and lands o
 notes; no single passage explains both operations, so the case accepts either. Lexical
 passes stay 171 with hit@1 0.733 to 0.750 and MRR 0.8101 to 0.8210; semantic passes
 move 164 to 163 (hit@1 0.631 to 0.619, MRR 0.7270 to 0.7195) because the distinguishability answer
-is outside its top ten; hybrid passes stay 172 with hit@1 0.716 to 0.722 and MRR 0.7894 to 0.7924.
+was then outside its top ten; hybrid passes stay 172 with hit@1 0.716 to 0.722 and MRR 0.7894 to 0.7924.
 Unique lexical passes move to the sources that answer the questions: Flang 18 to 16, gfortran 8 to
 10, Fortitude 16 to 17, and Fortran-lang object-oriented programming 1 to 2; the other 21 sources
 are unchanged. A more direct statement of the distinguishability rule exists in the same source
-(`performance_and_ease_of_use/index.md`, lines 321-329), but no provider ranks it in the top ten for
-this question, which is a retrieval gap rather than an expectation problem.
+(`performance_and_ease_of_use/index.md`, quote at lines 321-329). Its "Restrictions on generic
+declarations" lead-in sat at the end of the previous chunk, leaving the quote without the words
+"generic" or "interface". Lead-in-aware cuts now keep that paragraph with the quote: its chunk
+appears at positions 10, 2, and 4 in the lexical, semantic, and hybrid `top_chunk_ids` lists for
+`language-generic-distinguishability` (it was absent from all three before). Case passes are
+unchanged, with the hybrid case's passing rank moving from 5 to 6. The chunker moved 67 lead-in
+paragraphs across 13 sources, moving 82 existing chunk-end boundaries and adding one chunk (4,742
+to 4,743), without losing any nonblank source line. Lexical hit rates are unchanged, with one
+still-passing case moving from rank 7 to 8; semantic hit@1 rises 0.622 to 0.633 and hybrid hit@1
+0.728 to 0.733, both from rank changes on still-passing cases.
 
 The ecosystem questions were made source-neutral on 2026-12-27 after a review showed that both
 package lists' unique passes were circular. All 15 cases had pinned their own list, an exact package

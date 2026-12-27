@@ -350,3 +350,64 @@ def test_tilde_lines_inside_backtick_fence_do_not_open_nested_fence(tmp_path: Pa
     assert any(
         chunk.headings == ("Guide", "After") and "Paragraph after" in chunk.text for chunk in chunks
     )
+
+
+@pytest.mark.parametrize(
+    ("lead", "block"),
+    [
+        (
+            "The distinguishability rules are:",
+            "> Two dummy arguments are distinguishable if\n"
+            "> they differ in type or kind.\n"
+            "> They are not distinguishable otherwise.",
+        ),
+        (
+            "The available options are:",
+            "\n".join(f"- option {index}: " + "z" * 60 for index in range(3)),
+        ),
+        (
+            "The available options are:",
+            "| Name | Meaning |\n|---|---|\n| one | first |\n| two | second |",
+        ),
+    ],
+)
+def test_short_lead_in_stays_with_quote_list_or_table(
+    tmp_path: Path, lead: str, block: str
+) -> None:
+    filler = "Intro paragraph: " + "x" * 1350 + "."
+    trailing = "Trailing paragraph: " + "y" * 200 + "."
+    raw = f"# Guide\n\n{filler}\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert len(chunks) > 1
+    assert any(lead in chunk.text and block.splitlines()[0] in chunk.text for chunk in chunks)
+    assert not any(chunk.text.rstrip().endswith(lead) for chunk in chunks)
+
+
+def test_rebalanced_split_keeps_lead_in_with_table(tmp_path: Path) -> None:
+    description = "Description paragraph: " + "q" * 700 + "."
+    table = (
+        "*Specific names*:\n\n"
+        "| Name | Argument | Return type | Standard |\n"
+        "|---|---|---|---|\n"
+        + "\n".join(
+            f"| `F{index}(X)` | `INTEGER(4) X` | `INTEGER(4)` | Fortran 77 and later |"
+            for index in range(12)
+        )
+    )
+    tail = (
+        "*Standard*:\n\nFortran 77 and later.\n\n"
+        "*See also*:\n\n[`OTHER` — Other function](OTHER.html)"
+    )
+    raw = f"# MAX\n\n{description}\n\n{table}\n\n{tail}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(
+        "*Specific names*:" in chunk.text and "| Name | Argument |" in chunk.text
+        for chunk in chunks
+    )
+    assert not any(chunk.text.rstrip().endswith("*Specific names*:") for chunk in chunks)

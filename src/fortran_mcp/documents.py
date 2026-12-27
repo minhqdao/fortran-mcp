@@ -21,6 +21,9 @@ from fortran_mcp.sources import IngestionRecord, StrictModel, load_registry
 MAX_CHUNK_CHARS = 1_600
 MIN_TRAILING_CHARS = 400
 OUTSIDE_BREAK_MIN_RATIO = 0.6
+# A quote, list, or table separated from the paragraph that introduces it loses its subject.
+LEAD_IN_MAX_CHARS = 300
+DEPENDENT_BLOCK = re.compile(r"^\s*(?:>|[-*+]\s|\d+[.)]\s|\|)")
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?$")
 FENCE_LINE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 ANNOTATION_INFO = re.compile(r"\[\d*\]")
@@ -264,6 +267,36 @@ def _rebalance_ranges(
     return ranges
 
 
+def _lead_in_start(
+    lines: list[str],
+    layout: _FenceLayout,
+    cost: Callable[[int, int], int],
+    range_start: int,
+    range_end: int,
+    block_start: int,
+) -> int | None:
+    """Return the start of a short lead-in paragraph introducing a dependent block."""
+    if layout.before[block_start] is not None or not DEPENDENT_BLOCK.match(lines[block_start]):
+        return None
+    lead_start = range_end
+    while (
+        lead_start > range_start
+        and lines[lead_start - 1].strip()
+        and not HEADING.match(lines[lead_start - 1])
+    ):
+        lead_start -= 1
+    if HEADING.match(lines[lead_start]) or DEPENDENT_BLOCK.match(lines[lead_start]):
+        return None
+    if cost(lead_start, range_end) > LEAD_IN_MAX_CHARS:
+        return None
+    if not any(
+        lines[position].strip() and not HEADING.match(lines[position])
+        for position in range(range_start, lead_start)
+    ):
+        return None
+    return lead_start
+
+
 def _bounded_ranges(
     lines: list[str],
     start: int,
@@ -287,6 +320,22 @@ def _bounded_ranges(
     last_outside_cut: int | None = None
     last_inside_cut: int | None = None
 
+    def keep_lead_in(chunk_end: int) -> int:
+        """Cut before a short paragraph that introduces the quote, list, or table coming next."""
+        block_start, _ = trim_pair(chunk_end + 1, end)
+        if block_start > end:
+            return chunk_end
+        lead_start = _lead_in_start(lines, layout, cost, chunk_start, chunk_end, block_start)
+        if lead_start is None:
+            return chunk_end
+        block_end = block_start
+        while block_end <= end and lines[block_end].strip():
+            block_end += 1
+        block_end = min(block_end - 1, end)
+        if cost(lead_start, block_end) > MAX_CHUNK_CHARS:
+            return chunk_end
+        return trim_pair(chunk_start, lead_start - 1)[1]
+
     while index <= end:
         unit_start = index
         unit_end = min(layout.span_end[index], end)
@@ -309,6 +358,7 @@ def _bounded_ranges(
             fallback = trim_pair(chunk_start, cur_end)
             chunk_end = cut_candidates[0] if cut_candidates else fallback[1]
             chunk_end = min(max(chunk_end, chunk_start), fallback[1])
+            chunk_end = keep_lead_in(chunk_end)
             first_start, first_end = trim_pair(chunk_start, chunk_end)
             if first_start <= first_end:
                 ranges.append((first_start, first_end))
@@ -342,7 +392,16 @@ def _bounded_ranges(
         last_start, last_end = trim_pair(chunk_start, cur_end)
         if last_start <= last_end:
             ranges.append((last_start, last_end))
-    return _rebalance_ranges(ranges, lines, cost, layout)
+    ranges = _rebalance_ranges(ranges, lines, cost, layout)
+    for position in range(len(ranges) - 1):
+        left_start, left_end = ranges[position]
+        right_start, right_end = ranges[position + 1]
+        lead_start = _lead_in_start(lines, layout, cost, left_start, left_end, right_start)
+        if lead_start is None or cost(lead_start, right_end) > MAX_CHUNK_CHARS:
+            continue
+        ranges[position] = (left_start, trim_pair(left_start, lead_start - 1)[1])
+        ranges[position + 1] = (lead_start, right_end)
+    return ranges
 
 
 def _matches(path: str, patterns: tuple[str, ...]) -> bool:

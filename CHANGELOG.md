@@ -50,6 +50,10 @@
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence
   with balanced language fences on every piece and exact source line ranges. Literal-include blocks
   stay whole and are always expanded once per directive.
+- Chunk cuts keep a short paragraph that introduces a quotation, list, or table with that block
+  instead of leaving the introduction at the end of the previous chunk, so quoted rules and tables
+  retain their subject. The rule moved 67 lead-in paragraphs across 13 sources, moving 82 existing
+  chunk-end boundaries and adding one chunk, with no benchmark pass changes.
 - Semantic index rebuilds now reuse stored vectors for unchanged embedded passage text even when
   chunk IDs shift with source line coordinates, so coordinate-only churn does not force re-embedding.
 - Fixed broken or unpinned documentation citations for fpm (excluding Sphinx `conf.py` from chunking),

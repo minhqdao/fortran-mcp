@@ -58,7 +58,9 @@ Fortran 95, building and linking, Python-to-Fortran translation, and floating-po
 comparisons. They are pinned to one reviewed upstream revision and remain
 independently filterable in search results.
 
-Build citation-preserving document chunks after ingestion. These lower-level
+Build citation-preserving document chunks after ingestion. Chunk cuts keep a
+short paragraph (up to 300 characters) that introduces a quotation, list, or
+table with that block when the result fits the chunk cap. These lower-level
 commands are useful when working on a converter individually; `source sync`
 already builds chunks and the lexical index:
 

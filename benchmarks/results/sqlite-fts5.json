@@ -5,9 +5,9 @@
   "hit_at_3": 0.8666666666666667,
   "hit_at_5": 0.9111111111111111,
   "hit_at_10": 0.9722222222222222,
-  "mean_reciprocal_rank": 0.8240388007054673,
+  "mean_reciprocal_rank": 0.823939594356261,
   "negative_accuracy": 0.0,
-  "mean_latency_ms": 7.878215789473685,
+  "mean_latency_ms": 6.984878947368421,
   "categories": {
     "exact": {
       "cases": 15,
@@ -37,7 +37,7 @@
       "cases": 143,
       "passed": 141,
       "pass_rate": 0.986013986013986,
-      "mrr": 0.8212176712176713
+      "mrr": 0.8210927960927961
     }
   },
   "results": [
@@ -48,7 +48,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 26.528,
+      "latency_ms": 9.417,
       "returned": 10,
       "top_chunk_ids": [
         "ff2f31d45aad521e913d3f0bb99c9bd9",
@@ -70,7 +70,7 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.119,
+      "latency_ms": 8.031,
       "returned": 10,
       "top_chunk_ids": [
         "6d6b4668eb060a41d915bfc2f9fa8b04",
@@ -79,10 +79,10 @@
         "31bb80b9e6030817f13afa2a0073c84b",
         "d69f2879c2cde118f4571d0866711963",
         "320511d571611138366cf5c3adcb30f1",
-        "27f0b37c59ffe451158d5f537eac6a15",
         "a9daf8599fb1608aeaef3ef253f26850",
+        "0d510719373f39e7f28546aa827ab2d6",
         "5995e81af639285b76c0885cfed9659e",
-        "a2f72127e7c76b7acca5b8c00e32859d"
+        "1a15907f0b39c57f5c1fd37a34e0b9d2"
       ]
     },
     {
@@ -92,7 +92,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.701,
+      "latency_ms": 8.421,
       "returned": 10,
       "top_chunk_ids": [
         "029cd19b75ddf10bcfee9ca31d0d1403",
@@ -104,7 +104,7 @@
         "a6906b4fbdc54af44b92aaff902d3f26",
         "de2d34d53d1e87a2f0a39f57356df52a",
         "dc30cf095198d660accbb497bdd5397e",
-        "531a334a2a9cdacbbad4c18d71941879"
+        "7ef7421e41dbf1ff263887f15b5d8392"
       ]
     },
     {
@@ -114,7 +114,7 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.761,
+      "latency_ms": 8.51,
       "returned": 10,
       "top_chunk_ids": [
         "de8e807f2a8587e0a4aaa69a8c00842f",
@@ -125,7 +125,7 @@
         "815ef4e2ee84fceedd68c79221231083",
         "a49755f7e2e4eafe25e21536c6ae1bd7",
         "8fcb7433e752531c0b77393f0147b481",
-        "bc2709e7ec0c45079b0f2fb9f98086ac",
+        "5331cb643c536b0f7920eb47f586a0b5",
         "ecf0cbe68ce877471b284d796bfe5374"
       ]
     },
@@ -136,7 +136,7 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.467,
+      "latency_ms": 6.537,
       "returned": 10,
       "top_chunk_ids": [
         "99d3b73c53d59deb9dd9783e3820fc91",
@@ -158,19 +158,19 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.009,
+      "latency_ms": 3.342,
       "returned": 10,
       "top_chunk_ids": [
-        "cd8f3105616f4793b6f8dad57a87cac2",
-        "56b5a62a7a8cae3c921089c965532cbc",
-        "12384d2f797cb2dceb4a15c2a9e28775",
-        "1c55b88e1c58ad690284ca939b889619",
-        "0896ec9b74c61b51339ab7e2970936fb",
+        "e1e2394ff284167da889f35d00e7dbad",
+        "d5a37ea0f32fd06d8df5b3d532a11368",
+        "a93e6119447ab8db9c3c06bead1d1e2e",
+        "05870567ec9400f681bd7a77b723d1bb",
+        "49867a82010be45981471b75aa06fd4d",
         "cf47321073573064fbd0b06766a0f963",
-        "d4e3a519eec807bc900b7e42395de591",
-        "d797e0df3aa2d9846c0f183df5bd3b2b",
+        "6f6052994e544db21b375b6cdef98a5c",
+        "376e07ef72ce7c48596fd613caf02fbf",
         "9a23d23a88511b2af812ccba1798c10a",
-        "ee51e1ff25ef075de1ff4e9e86b46952"
+        "00394959b938a3bbc05fa608085ca8ef"
       ]
     },
     {
@@ -180,10 +180,10 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.596,
+      "latency_ms": 6.149,
       "returned": 10,
       "top_chunk_ids": [
-        "1c55b88e1c58ad690284ca939b889619",
+        "05870567ec9400f681bd7a77b723d1bb",
         "cf47321073573064fbd0b06766a0f963",
         "99d3b73c53d59deb9dd9783e3820fc91",
         "38b317a9d5d5e5338591b2a1d1f8c62b",
@@ -202,19 +202,19 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.682,
+      "latency_ms": 8.0,
       "returned": 10,
       "top_chunk_ids": [
-        "a4f178752f9c1f0b9bdc097222671a50",
-        "f482f5c2c1c5b4b6238e423ff5a0a2ae",
-        "75887126a2ce0dc5bd65f0bbc9b73d1e",
+        "a55e8796beb533b6d25a04be6c5b53f7",
+        "79ef90ca05ec28777ba10a6714264ca5",
+        "b6c59d4d583d560681a838314c1ab918",
         "77cb2b8928d3d62c27e8abc307567afd",
         "49b8924326ad4914b4e5602ae32174c0",
-        "539bb1e895130c76f827811245b19a8a",
+        "4f5a9d7d2dc10caa408ea3b0d390cb16",
         "2eb21f87805e55d97352f82be4bda38e",
-        "1fb43043f31714fcc9d956723d3587c1",
-        "979129c28564293a67910f43e7fd61bc",
-        "8d65d7dce0a36758f9c26a84f8019f5c"
+        "d91de198a54c6f0cc53c34c4c8f2e257",
+        "fdbc419b45fd470e6bbb7e6824a0968e",
+        "e2614978c4598572a3bbb99cd4ef82b1"
       ]
     },
     {
@@ -224,7 +224,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 14.553,
+      "latency_ms": 8.382,
       "returned": 10,
       "top_chunk_ids": [
         "a6d03182098f6c4383d7e0431603d195",
@@ -246,19 +246,19 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.617,
+      "latency_ms": 7.832,
       "returned": 10,
       "top_chunk_ids": [
         "0a5b89f229194d3f980aad2351c7da3d",
-        "2dcc28d5683aa6508f885af7b4cb407d",
+        "6c960333f8a5f1be7e26de2e54f7f26a",
         "d014b7dbc63dc2addd0021d835a27924",
         "5271b6314c7b73ac49e2886dc6bf2287",
-        "21b94e73409d21536a4ce01d71a2b8ae",
         "be3fec5f87c047e32516de81f5704d86",
         "4a1ea51f91eb3f9d04e1a40b95494117",
         "ecdb331bd8fc755afeab053a66a78fb0",
         "d6da74673687f438dd417a50bb60c446",
-        "dec4771eacb7e9dc90372cb3c3d80d8d"
+        "dec4771eacb7e9dc90372cb3c3d80d8d",
+        "b396f9268b7e25d02a9ef60ce698527d"
       ]
     },
     {
@@ -268,13 +268,13 @@
       "answer_authority": "normative",
       "passed": true,
       "rank": 3,
-      "latency_ms": 8.387,
+      "latency_ms": 7.337,
       "returned": 10,
       "top_chunk_ids": [
         "1b2c0a7e70a5a0a73973e7aafc998efd",
         "2625caf6811243f55871905a07cca5f2",
         "5271b6314c7b73ac49e2886dc6bf2287",
-        "979129c28564293a67910f43e7fd61bc",
+        "fdbc419b45fd470e6bbb7e6824a0968e",
         "0cf65175078f3ede8fff4607033d6dc0",
         "2e61ad834f49d4a209d926cd46d8c99b",
         "2b70e555b2a3ddc3fca821b3eec2b753",
@@ -290,7 +290,7 @@
       "answer_authority": "normative",
       "passed": false,
       "rank": null,
-      "latency_ms": 8.433,
+      "latency_ms": 8.86,
       "returned": 10,
       "top_chunk_ids": [
         "95eb20566d093a7fe1227d26d56c7c6d",
@@ -298,11 +298,11 @@
         "42064315aa24c83bb5ca19b7ae1ec2f0",
         "fd5447390034296e40555f9e75efc587",
         "6aac9528f2b2caa5741444745335c531",
-        "4c59f1096335bd7ed22c527f878eb49a",
         "01ca0b684a548d500d6f186f7ec22948",
         "b073848759855eaa01e2e482a883caae",
         "e6bc1b948ff9dd4655768e2a7b960c3e",
-        "75db7c7d2ee259840ddc8b28f8ca6f2c"
+        "75db7c7d2ee259840ddc8b28f8ca6f2c",
+        "6a3f93eca1db701d794f8cb34c2474d6"
       ]
     },
     {
@@ -312,7 +312,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 10.264,
+      "latency_ms": 6.649,
       "returned": 10,
       "top_chunk_ids": [
         "aa40883af38f8e3cbc4b708a6a351c59",
@@ -320,11 +320,11 @@
         "a0dfe310526608e7f8c4850f6a5f1d90",
         "3ceb2c363711e4aad67e41c07f451cca",
         "3ad73c38f127ff1982a7ccd0efcf2ba2",
+        "9c16f9bdf1f241f1778cee3e685a4bc6",
         "1908d99b58870cb5bec66139c0ac71b0",
         "62c7ea10e02b81471a429da5adb44061",
         "84c0546ae41ae76e75a057f8b3ee527c",
-        "6694a232a11b35e66f741fde08322b02",
-        "0449a19fee46e4da71a93ff79c6d8dd4"
+        "6694a232a11b35e66f741fde08322b02"
       ]
     },
     {
@@ -334,7 +334,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.867,
+      "latency_ms": 7.959,
       "returned": 10,
       "top_chunk_ids": [
         "1496c3e022fac8533191b0c2b6695603",
@@ -356,7 +356,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.846,
+      "latency_ms": 7.284,
       "returned": 10,
       "top_chunk_ids": [
         "8c69c39a34f52bf5caa25912869b9f5d",
@@ -378,7 +378,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.291,
+      "latency_ms": 5.668,
       "returned": 10,
       "top_chunk_ids": [
         "221874e3e6a789835658a1562bb13581",
@@ -400,7 +400,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 8.493,
+      "latency_ms": 7.296,
       "returned": 10,
       "top_chunk_ids": [
         "b5e541055406df50f903db81ba912444",
@@ -408,8 +408,8 @@
         "69c01d9fc1d8df9bb8838a4daded67aa",
         "7d944e5e74d06b17e1611558dce0c7e5",
         "94d0ff5ef2f91415169a638fbb936a70",
-        "384f21329d83b88fb30ba25a27d5c820",
-        "a40e69c7bf1e18b8faa786ec71fc2650",
+        "9f961ea67437262a49cec2af6f5429d4",
+        "570fd8897f93768936983b0995d43d20",
         "73dd77ff1822b4e118bfe5c24e74adc3",
         "6050990ed1cf4bcb2c24980f65e28a03",
         "8fcb7433e752531c0b77393f0147b481"
@@ -422,7 +422,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 7.865,
+      "latency_ms": 7.372,
       "returned": 10,
       "top_chunk_ids": [
         "0df4da9cdc71eb98c46fda063218ad2b",
@@ -433,8 +433,8 @@
         "b886ec244ec7819309bd27bbde80c42b",
         "a72da0f98a1120ed1c1f6c27d0f95076",
         "7109c3ccbb576f62295b88d866fe0808",
-        "914918b43dee15afe6c34a035679493e",
-        "c8da6d7995c559fff313b3e7b778d94b"
+        "b4dfc2a2896f11d22e81d347720ed79b",
+        "0de36c379ff61963700d0938b7296fac"
       ]
     },
     {
@@ -444,7 +444,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.992,
+      "latency_ms": 8.716,
       "returned": 10,
       "top_chunk_ids": [
         "4d9858b1ed5ebad212a05c570808f73e",
@@ -466,17 +466,17 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 3.656,
+      "latency_ms": 3.254,
       "returned": 10,
       "top_chunk_ids": [
-        "eb454458f193daeb7c2db710104f4398",
-        "704de3f5e2f30845b00bb6c0dffd7c06",
-        "3ebb24057ced3c1fb1cc51f112bee7a6",
+        "cb7df940d117057448b1e4c4a17142a8",
+        "c0116398d55aedf69cb7a85e864bebe6",
         "410d5f97a6a056898060522f0c1bf7be",
-        "264bb2c0a11de803053e35679c56e78b",
-        "4f579c5046e170fbf664084cbd6a7f92",
+        "7ea868031ed11054202805c4179ff2fb",
+        "f67bd7b1c176d7c30fa2b545bc12c30e",
+        "d335be1fac6728c0ce83f8017bf2f8de",
         "fe61adaa4895cbfeb50ac5e06bbdec85",
-        "384f21329d83b88fb30ba25a27d5c820",
+        "9f961ea67437262a49cec2af6f5429d4",
         "a5d4c855b24a33196d6bbb1c61370a51",
         "207e69bc8662190bb0d5246942f5c4f8"
       ]
@@ -488,19 +488,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.697,
+      "latency_ms": 7.366,
       "returned": 10,
       "top_chunk_ids": [
         "c61d3597993a324074dd725c6ce7e1d0",
-        "00a06a589176b1f94b4e563d192c8bc6",
-        "8464731b1391cfd811ea6ba54d91ba1b",
-        "924fe4b2dc3992d296e1a4209be5e2ad",
-        "14995486d40f21b79e08ee283e796073",
-        "3b7ca47fc7c9fb626069a9ef38fe357c",
+        "8c13e62cfbedf55e3d54fc0f899cadff",
+        "4252b6a936e8165265bf52093cc60026",
+        "fce7dc347c36fcd5811c58d2f965aca5",
+        "5daf3931b95a6b6335f626aac75dd595",
+        "e23b402f7afedb3c750bb88b34833f0d",
         "ef88168967396f43449697be9bf9c243",
         "9a619735fb89bd426ebdbcb9930add7f",
-        "d2c92e0dff1b9d63984a4a9c9330fa00",
-        "764375f47e38faaf6888105469c3552a"
+        "764375f47e38faaf6888105469c3552a",
+        "d2c92e0dff1b9d63984a4a9c9330fa00"
       ]
     },
     {
@@ -510,7 +510,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.121,
+      "latency_ms": 6.948,
       "returned": 10,
       "top_chunk_ids": [
         "a5d48f86d5fc11f44dc0443ba20cdd3a",
@@ -532,13 +532,13 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.021,
+      "latency_ms": 6.768,
       "returned": 10,
       "top_chunk_ids": [
-        "be23060b1a32860d56d10bcca0457622",
+        "f12279476dbbaaf4569385af8aa29004",
         "b5e541055406df50f903db81ba912444",
-        "df31c3220c9c682985577c57df9d3005",
-        "ae0c8a7832a4e9fc3bc8f123c80d1bd1",
+        "7ed72c68fca6d96610637c59e566cd99",
+        "3402901b90dd01eb7f8903ffd1af63d0",
         "0301dce1ba21c076f7587568f8e10bab",
         "ff1ae67bc696839996bcf45174788854",
         "93655d830de7544cbc6e5e867c2dfdf2",
@@ -554,7 +554,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 9.444,
+      "latency_ms": 5.645,
       "returned": 10,
       "top_chunk_ids": [
         "fa93da406fbba7cd0757a58855d63034",
@@ -576,7 +576,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.653,
+      "latency_ms": 6.364,
       "returned": 10,
       "top_chunk_ids": [
         "4bb6b061f989f5f998f13140ba5f80e5",
@@ -598,7 +598,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.671,
+      "latency_ms": 8.429,
       "returned": 10,
       "top_chunk_ids": [
         "cb41ded90c2503b0df451a58518753cc",
@@ -620,7 +620,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 7,
-      "latency_ms": 5.336,
+      "latency_ms": 4.75,
       "returned": 10,
       "top_chunk_ids": [
         "29701d38d1de46c96490ee78a6d056eb",
@@ -631,8 +631,8 @@
         "0d82558bced01b15fb1f27172d06251d",
         "3111bc1d616eac1d03fcbb2d242a389d",
         "709785a07146d43fbc8d957748a5a9ee",
-        "529af8859a375e12a207c15fec04e915",
-        "421647fa9f9c43abfd9eb00bcfa3d3c3"
+        "421647fa9f9c43abfd9eb00bcfa3d3c3",
+        "529af8859a375e12a207c15fec04e915"
       ]
     },
     {
@@ -642,7 +642,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 1.078,
+      "latency_ms": 0.396,
       "returned": 8,
       "top_chunk_ids": [
         "5369388194b5b83bebd35fc6d88c74c0",
@@ -662,12 +662,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 0.582,
+      "latency_ms": 0.369,
       "returned": 10,
       "top_chunk_ids": [
         "9e753c137bcbdb925107a01c7125894f",
         "9d95118fa5d9afdd860376a893e82b09",
-        "13b08f24a9450170df16608d359f4543",
+        "107b876f9ceda707833c9b7b631d3949",
         "aa14acf8d0ef71aead800fdc583f4459",
         "c4af187e136df947ab4bfb7e50d3e462",
         "00354cc54df586b325be600ce08d90ac",
@@ -684,7 +684,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.522,
+      "latency_ms": 0.389,
       "returned": 10,
       "top_chunk_ids": [
         "259a0bd40e82b09aa9f7ec0905e964dc",
@@ -706,7 +706,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.339,
+      "latency_ms": 1.85,
       "returned": 10,
       "top_chunk_ids": [
         "5b930077b1fc7b02fc2548411f8ef18e",
@@ -728,7 +728,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.663,
+      "latency_ms": 0.391,
       "returned": 10,
       "top_chunk_ids": [
         "28d30d8c46d1976b3a3d556a2bbe6994",
@@ -750,7 +750,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.811,
+      "latency_ms": 0.376,
       "returned": 10,
       "top_chunk_ids": [
         "2454e704f9f4bc2daf64e315b3cd1f91",
@@ -772,7 +772,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.824,
+      "latency_ms": 0.513,
       "returned": 10,
       "top_chunk_ids": [
         "7821c207b3e1cb696d886066c195c244",
@@ -793,18 +793,18 @@
       "query": "What string type can represent dynamically sized text?",
       "answer_authority": "guidance",
       "passed": true,
-      "rank": 7,
-      "latency_ms": 11.971,
+      "rank": 8,
+      "latency_ms": 6.687,
       "returned": 10,
       "top_chunk_ids": [
         "df5c6acea2aaa977b9301d58c45d391d",
         "a366ae60e6cdf1ce242cc46d417931c6",
         "3a7633e38f77bd1046cf53991ac5db49",
         "55880a0203c88c6ee10cc76638e6e22c",
-        "3b7ca47fc7c9fb626069a9ef38fe357c",
+        "e23b402f7afedb3c750bb88b34833f0d",
         "a4ddfa95fdeef582424e729603cd0140",
-        "ed00f65039131f9909f502adbe6b8f89",
         "4cdb7bc91082868cfa1412c43b2e3848",
+        "ed00f65039131f9909f502adbe6b8f89",
         "0cfad6032674a0a50028fc0a95eba1f1",
         "cce8215373dedcdeee37dcc048962f5e"
       ]
@@ -816,7 +816,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 6.787,
+      "latency_ms": 6.311,
       "returned": 10,
       "top_chunk_ids": [
         "7a3b8659a3a6d0c77785a446f0d39f97",
@@ -827,8 +827,8 @@
         "4680c6970f08c71b71125aecdce3fba2",
         "ad705009358628b4f6e8de340d58bcb9",
         "68e651f7ec6ec3f3a6db3a85162f73f2",
-        "5d02b2374fe30796cd6a459597ed66a2",
-        "a41e03c291ba1fb2c2a8963be8234c02"
+        "a41e03c291ba1fb2c2a8963be8234c02",
+        "d70f3109273c8ba82e051aa84db1d058"
       ]
     },
     {
@@ -838,7 +838,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.558,
+      "latency_ms": 0.475,
       "returned": 10,
       "top_chunk_ids": [
         "26ac08499608d94ee17ef85a4bc5920c",
@@ -860,7 +860,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 3,
-      "latency_ms": 3.557,
+      "latency_ms": 3.201,
       "returned": 10,
       "top_chunk_ids": [
         "549b2cfec8f6fc7908d961cbfdd580b1",
@@ -882,18 +882,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 1.28,
+      "latency_ms": 0.454,
       "returned": 10,
       "top_chunk_ids": [
         "4b2138f3bb50414cf58dc88eed47e8fc",
-        "8b3225583a2822a44307b79db35b78d1",
-        "484be536d1a06db235cf06f4a8183ae3",
+        "312802ad1f9019ff1c8d78fe9a471e11",
+        "51641f39780656d6823ddb64e45210bd",
         "2071e8a1b19d4119ed2f32f924532a7e",
         "0cfad6032674a0a50028fc0a95eba1f1",
         "ba2218e22a64d9bb9b05d3aa98fcb9b1",
         "df5c6acea2aaa977b9301d58c45d391d",
-        "3b7c2f45efad73ab08fe3b833bfe0a91",
-        "16decbda185c8d6af85bca01e68f8f2d",
+        "c353c363de365d59620f3f8dadf0a019",
+        "f7b2daa3440149bb15f335aef4806b1f",
         "d66d9a2313c8d5842d5a2d3a90444023"
       ]
     },
@@ -904,7 +904,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.069,
+      "latency_ms": 3.849,
       "returned": 10,
       "top_chunk_ids": [
         "f454b0ac7e46d2cd3c6f1210e4ebafca",
@@ -926,7 +926,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.783,
+      "latency_ms": 0.461,
       "returned": 10,
       "top_chunk_ids": [
         "b17db460f9c14632270cd025bd1fb9da",
@@ -948,7 +948,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.367,
+      "latency_ms": 4.711,
       "returned": 10,
       "top_chunk_ids": [
         "3f844d4e829895bffddabaff98552bd6",
@@ -970,7 +970,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 5.825,
+      "latency_ms": 4.443,
       "returned": 10,
       "top_chunk_ids": [
         "7b5b05b3143e0fd45544f2591b8f56ac",
@@ -992,7 +992,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 5.967,
+      "latency_ms": 5.125,
       "returned": 10,
       "top_chunk_ids": [
         "f090820f4a47e953e6b345eb5b24291a",
@@ -1014,7 +1014,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 5.723,
+      "latency_ms": 5.59,
       "returned": 10,
       "top_chunk_ids": [
         "c026a4ccdce352106d3102521d190b2d",
@@ -1036,18 +1036,18 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 8.738,
+      "latency_ms": 5.684,
       "returned": 10,
       "top_chunk_ids": [
         "18451edf9ff27354d8a31c5ed88804a5",
         "f016723f4bf6d0ffe5df3870d152f7f7",
         "c12d7537548c48efd48206549e3d743d",
         "e38d0762b79e40a71de79895a66b2ffd",
-        "1a6a8ba1fdcca49231fcdac6007ea8f9",
+        "ba4be88bd559c47c21a8fddc309a66d8",
         "6f929737b4bc46e2c9ea35c52c46caf5",
         "49ba98207071625b7b6b014346c2676c",
         "de441adbaff9e79700e7daff23110d09",
-        "52ee732951a854d61c74ceba4212745d",
+        "d94b99119cd241e5b80b81a207a67a5b",
         "d588647280bdb08ec08e7ca0db1730d9"
       ]
     },
@@ -1058,7 +1058,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 5.555,
+      "latency_ms": 5.214,
       "returned": 10,
       "top_chunk_ids": [
         "831a629cda7cf6fde9d7d7908f3b4e98",
@@ -1080,7 +1080,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 6.163,
+      "latency_ms": 6.419,
       "returned": 10,
       "top_chunk_ids": [
         "f4e4dd321890f67e84f72178f84d38ea",
@@ -1091,8 +1091,8 @@
         "87acf58d0eee082615edfa7c47d8d247",
         "e11b4ee7cd85c170e95a96c74d449cc8",
         "a382cc8c34b9997c8eb8a7d6bcd858a7",
-        "12c1563e035577f612dab999dc0d8340",
-        "2920570b0c96b81682bc8802869ec810"
+        "2920570b0c96b81682bc8802869ec810",
+        "3f94eb7e39278a368a89713077d6766e"
       ]
     },
     {
@@ -1102,7 +1102,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 5.68,
+      "latency_ms": 1.247,
       "returned": 10,
       "top_chunk_ids": [
         "f090820f4a47e953e6b345eb5b24291a",
@@ -1124,18 +1124,18 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 6.72,
+      "latency_ms": 5.842,
       "returned": 10,
       "top_chunk_ids": [
-        "8464731b1391cfd811ea6ba54d91ba1b",
+        "4252b6a936e8165265bf52093cc60026",
         "3884db1ce36ab0f06f6a318eaff6e85a",
         "97c9703d862a61c845b72bb141485ba9",
         "df64ddd6694f0267eba135bf959dcb4d",
         "ef88168967396f43449697be9bf9c243",
         "c61d3597993a324074dd725c6ce7e1d0",
         "e1bed29f829fb213227d2db90c29b9e5",
+        "5daf3931b95a6b6335f626aac75dd595",
         "53c6f77b0ad3a4ea347c9ba7857e9df7",
-        "14995486d40f21b79e08ee283e796073",
         "cf2c109a9d2322c8968d2df6fb816aad"
       ]
     },
@@ -1146,7 +1146,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 1.781,
+      "latency_ms": 1.411,
       "returned": 10,
       "top_chunk_ids": [
         "7f6ffa61c0bd9dbbe24a6a16a3ec4f64",
@@ -1168,18 +1168,18 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 6.394,
+      "latency_ms": 5.434,
       "returned": 10,
       "top_chunk_ids": [
-        "36ec0b5eecd5b9065ed7b5eec4635aeb",
+        "d3e59b88310f33f62d8ceea17e73251b",
         "5a177f301c2e45a8f8806d7772101838",
         "97d7996628dc29764c27d86461f0933d",
         "58a409340424d00c0e43255c698fd860",
         "a42f097d479056e9dba4138adef040f2",
         "f44651b88d575faf5a7106a996270ffa",
-        "531b77c74292d693b15402f9fae83c9b",
+        "1836c679a390503edf9ca559ed7052ac",
         "e135c723600d42947d32cafa6b5f725d",
-        "c203d9d311faae4f94adce8b11425d3f",
+        "d8dd8f1b75221b64fc0d80f80460c805",
         "98c8f847c06b94bd36162a0b3ba8ba5e"
       ]
     },
@@ -1190,7 +1190,7 @@
       "answer_authority": "guidance",
       "passed": false,
       "rank": null,
-      "latency_ms": 7.09,
+      "latency_ms": 6.696,
       "returned": 10,
       "top_chunk_ids": [
         "35e090081b9b19524aa3250a2496c6bf",
@@ -1212,18 +1212,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 5.798,
+      "latency_ms": 4.484,
       "returned": 10,
       "top_chunk_ids": [
-        "539bb1e895130c76f827811245b19a8a",
+        "4f5a9d7d2dc10caa408ea3b0d390cb16",
         "77cb2b8928d3d62c27e8abc307567afd",
-        "f482f5c2c1c5b4b6238e423ff5a0a2ae",
-        "a4f178752f9c1f0b9bdc097222671a50",
-        "75887126a2ce0dc5bd65f0bbc9b73d1e",
-        "8d65d7dce0a36758f9c26a84f8019f5c",
-        "1fb43043f31714fcc9d956723d3587c1",
+        "79ef90ca05ec28777ba10a6714264ca5",
+        "a55e8796beb533b6d25a04be6c5b53f7",
+        "b6c59d4d583d560681a838314c1ab918",
+        "e2614978c4598572a3bbb99cd4ef82b1",
+        "d91de198a54c6f0cc53c34c4c8f2e257",
         "49b8924326ad4914b4e5602ae32174c0",
-        "979129c28564293a67910f43e7fd61bc",
+        "fdbc419b45fd470e6bbb7e6824a0968e",
         "d44bc941b91d34003f760b7525cbbd28"
       ]
     },
@@ -1234,12 +1234,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.671,
+      "latency_ms": 3.703,
       "returned": 3,
       "top_chunk_ids": [
-        "1a66ca09b1d7143e1b5e5ebf49323d84",
-        "208c02965394509dd3c666e47d43a2ec",
-        "cb101cecae90cd02b8f610467d1d4d22"
+        "baf207b81e072203583719e9d6960e61",
+        "ba327ceff04983ed8c9b95f1e2c832c8",
+        "1f5597354b92eb5d8d2390c8beb1ef00"
       ]
     },
     {
@@ -1249,19 +1249,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 7.082,
+      "latency_ms": 6.965,
       "returned": 10,
       "top_chunk_ids": [
         "0301dce1ba21c076f7587568f8e10bab",
         "b5e541055406df50f903db81ba912444",
-        "df31c3220c9c682985577c57df9d3005",
-        "be23060b1a32860d56d10bcca0457622",
+        "7ed72c68fca6d96610637c59e566cd99",
+        "f12279476dbbaaf4569385af8aa29004",
         "ff1ae67bc696839996bcf45174788854",
-        "6edf65a2e9805a30174b735164ff2af0",
-        "ae0c8a7832a4e9fc3bc8f123c80d1bd1",
-        "26f4f98b4d279cc3bd60a27437280900",
+        "a418eece1b96558ae6127d7e8785b0af",
+        "3402901b90dd01eb7f8903ffd1af63d0",
         "421647fa9f9c43abfd9eb00bcfa3d3c3",
-        "395efba83494bbb7402d41d97a863f8c"
+        "395efba83494bbb7402d41d97a863f8c",
+        "996dcd3d256c01aaa082e7919cfea6fc"
       ]
     },
     {
@@ -1271,17 +1271,17 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.024,
+      "latency_ms": 7.797,
       "returned": 10,
       "top_chunk_ids": [
         "d22c2429bbc11198b6cf815461bc53ae",
         "95eb20566d093a7fe1227d26d56c7c6d",
-        "94cbad99292a3a1ca25546e690b19a80",
-        "8d0c6055a232a016c37377f2aee3bc1b",
-        "d45d21d33a94cfef2692b87b15486cf6",
-        "cbcff96c6f9d2381ac524faa466083ca",
-        "8959c1cdc10a01e392d698a34e174e96",
-        "2afacf14fdee8ff79c2ba599ee28230c",
+        "7d1a4dd3ad5d315dea76f62d06d948b5",
+        "9ecb5cb7a13b006206fec9f0d778e9c4",
+        "0e1910d123e71b495f1547a259b47611",
+        "909d7762ebc290cda28feb811874c4e3",
+        "7d8d7798b889a31c69459eb70bacc633",
+        "3289a3832305b2849c2d505a59807ae9",
         "35e893e01f9d56d3c2cf052250032204",
         "a98b4a784188ecb00716919ad490c290"
       ]
@@ -1293,16 +1293,17 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.53,
-      "returned": 8,
+      "latency_ms": 0.446,
+      "returned": 9,
       "top_chunk_ids": [
-        "f2d7e5dd1cf934a88729b355bd198eb5",
-        "266459c894d6811251a112422864335e",
-        "9bda911157e88449d8da3ff3cb8606ae",
+        "ed3b1c287a338294dba89d29f432b812",
+        "272ed9e4f382f78fa98acaf5bf2f1fde",
+        "6da5ea15ea56d403ed84379db87533e1",
+        "0ef135151ee70ee9b6ca79aea35203a2",
         "7b189748735303961b24db9119aeac16",
-        "6f6f1d292bb32873a198e82758fc3ef0",
+        "b7f26a9dd8578813ca5fdf40ee99aaea",
         "cb8ede26709d03bed0bdce0fe0261e89",
-        "662d33c5e03e227342a3678d72a9c76c",
+        "e7d7331cc1c26be7ad0e2e9ee088fe73",
         "3111bc1d616eac1d03fcbb2d242a389d"
       ]
     },
@@ -1313,19 +1314,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.037,
+      "latency_ms": 10.935,
       "returned": 10,
       "top_chunk_ids": [
         "3111bc1d616eac1d03fcbb2d242a389d",
-        "6edf65a2e9805a30174b735164ff2af0",
+        "a418eece1b96558ae6127d7e8785b0af",
         "4eae5e65e6781ea022359db217388a01",
-        "662d33c5e03e227342a3678d72a9c76c",
+        "e7d7331cc1c26be7ad0e2e9ee088fe73",
         "96c98ecf1c8fe9b5016942fe5779b17d",
-        "20d4f1c4f06684bda600b601cdd189d7",
+        "598265fed2324651444bd89300df8204",
         "47bbb2352dc5e8b421bcdda89cb01ae9",
         "fe61adaa4895cbfeb50ac5e06bbdec85",
         "b67493ae4c782017b617af152202a37b",
-        "6f6f1d292bb32873a198e82758fc3ef0"
+        "b7f26a9dd8578813ca5fdf40ee99aaea"
       ]
     },
     {
@@ -1335,7 +1336,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 9,
-      "latency_ms": 8.941,
+      "latency_ms": 6.926,
       "returned": 10,
       "top_chunk_ids": [
         "abd404adad10c285eaa6c3c33f6f8501",
@@ -1357,7 +1358,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.459,
+      "latency_ms": 0.316,
       "returned": 1,
       "top_chunk_ids": [
         "dee70b27f1442ecc712de453ef2429a5"
@@ -1370,7 +1371,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.98,
+      "latency_ms": 6.536,
       "returned": 10,
       "top_chunk_ids": [
         "0d075fe7852bea46dfdfc0b2db1c77d2",
@@ -1392,12 +1393,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 1.172,
+      "latency_ms": 0.981,
       "returned": 10,
       "top_chunk_ids": [
         "180e03cbfc9228336a3e4ac29988db5a",
         "6694a232a11b35e66f741fde08322b02",
-        "e12e2bbce851a08cf579ff13ee64c4f4",
+        "ce95ea689c5b32894e4d3f2626d12993",
         "66567474ecb4da1dd3186dbfd60ccdeb",
         "aa14acf8d0ef71aead800fdc583f4459",
         "5eca2f8affbed6fab77a7e73b3f02259",
@@ -1414,7 +1415,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 18.504,
+      "latency_ms": 8.049,
       "returned": 10,
       "top_chunk_ids": [
         "a27c692236d3d3a21779b19845c6aaf6",
@@ -1436,7 +1437,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.611,
+      "latency_ms": 0.476,
       "returned": 10,
       "top_chunk_ids": [
         "c6116580933762be63b9ec4eb5e0a074",
@@ -1458,18 +1459,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 8.573,
+      "latency_ms": 7.856,
       "returned": 10,
       "top_chunk_ids": [
-        "8d0c6055a232a016c37377f2aee3bc1b",
+        "9ecb5cb7a13b006206fec9f0d778e9c4",
         "35e893e01f9d56d3c2cf052250032204",
-        "94cbad99292a3a1ca25546e690b19a80",
-        "d45d21d33a94cfef2692b87b15486cf6",
-        "cbcff96c6f9d2381ac524faa466083ca",
+        "7d1a4dd3ad5d315dea76f62d06d948b5",
+        "0e1910d123e71b495f1547a259b47611",
+        "909d7762ebc290cda28feb811874c4e3",
         "a98b4a784188ecb00716919ad490c290",
         "7c681d9550bc79909bc4599754ad3b70",
-        "8959c1cdc10a01e392d698a34e174e96",
-        "2afacf14fdee8ff79c2ba599ee28230c",
+        "7d8d7798b889a31c69459eb70bacc633",
+        "3289a3832305b2849c2d505a59807ae9",
         "0a5b89f229194d3f980aad2351c7da3d"
       ]
     },
@@ -1480,7 +1481,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 2.236,
+      "latency_ms": 2.015,
       "returned": 10,
       "top_chunk_ids": [
         "99d3b73c53d59deb9dd9783e3820fc91",
@@ -1502,7 +1503,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 10,
-      "latency_ms": 7.334,
+      "latency_ms": 5.982,
       "returned": 10,
       "top_chunk_ids": [
         "221874e3e6a789835658a1562bb13581",
@@ -1524,7 +1525,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.755,
+      "latency_ms": 6.5,
       "returned": 10,
       "top_chunk_ids": [
         "bf620e73652dc9497715b54f2825ab2f",
@@ -1535,7 +1536,7 @@
         "4fb48d1a5b560eb50176f66822e850e1",
         "e5ecdb31c8e0e1fa009c60ebaf282d9d",
         "b0f01e175c73e395cf5a9f6f483f289d",
-        "b085d8500de03611f682c70907034948",
+        "e2386b2a18d4eb8d39e8b30b94ad2d06",
         "4c8dc47e41e8d60627639d060885bb71"
       ]
     },
@@ -1546,19 +1547,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 3,
-      "latency_ms": 4.906,
+      "latency_ms": 4.29,
       "returned": 10,
       "top_chunk_ids": [
         "5a9b22d14ae844cc5ede5826138fa39f",
         "88a383bd1ab61042fdc2fc0df5101519",
         "24c027f34325761c70194f344769cfa3",
-        "2dcc28d5683aa6508f885af7b4cb407d",
+        "6c960333f8a5f1be7e26de2e54f7f26a",
         "d014b7dbc63dc2addd0021d835a27924",
         "4c2cb36a94225399f2be3e62ecf6d23b",
         "e8ff30d057cbb2b6f5290d00ccd79167",
         "d786b667dd2bbe0a36e4cdc08040fa35",
         "94c1bc49a754f6118a472cec9581faef",
-        "4c0b196f379004a46843e724612c1c61"
+        "ced1d1209b28b2fa591fda7735a7da56"
       ]
     },
     {
@@ -1568,7 +1569,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 7.084,
+      "latency_ms": 5.637,
       "returned": 10,
       "top_chunk_ids": [
         "1c62d081642df8161dd23620e77443ef",
@@ -1577,7 +1578,7 @@
         "565f13cd847964301802d208b3b42d2d",
         "fb09d9753c6782cbba68ee234fc4ae09",
         "6b8502772d082ce3aeef11f3c78b0310",
-        "e78fc82ae8cc5c6a5cfca5c12f1a9851",
+        "7df858bc366c794a4ba786c615399f46",
         "db87a1a73ea6497ff31b4f8b84b21473",
         "8b74324305f7ad7246b856acc098e0c4",
         "41b278e9fed03e061b1bac44372be96d"
@@ -1590,12 +1591,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.755,
+      "latency_ms": 7.787,
       "returned": 10,
       "top_chunk_ids": [
-        "99e22b90095dda071d1b0b7229c90690",
+        "96e9623014a81167e69f7b87a2ad1892",
         "4afcf73c882d02c93e8d910e22e937a2",
-        "f957fc8909aaac0e1ff500f2b847cd40",
+        "c5a1252d4cd4351ae412457aebd90f1e",
         "c1d936a5aed94e71431fc4b29fa319e2",
         "0c40bf4500e9b561a7798ea6972793d3",
         "7b1f2bdc2a210a5346fe338788ba3d1b",
@@ -1612,7 +1613,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.369,
+      "latency_ms": 6.998,
       "returned": 10,
       "top_chunk_ids": [
         "a2360ba4b23c2943743ff7902df89d20",
@@ -1634,7 +1635,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.925,
+      "latency_ms": 4.114,
       "returned": 10,
       "top_chunk_ids": [
         "6bf980c55ef40d0c45a5a6611a6045ab",
@@ -1656,7 +1657,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.258,
+      "latency_ms": 6.851,
       "returned": 10,
       "top_chunk_ids": [
         "551b06b64f8c5f16cf6264d9881317e2",
@@ -1678,7 +1679,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 6,
-      "latency_ms": 8.122,
+      "latency_ms": 7.866,
       "returned": 10,
       "top_chunk_ids": [
         "d31561d039429df1c5ef01c34b40cf3a",
@@ -1688,9 +1689,9 @@
         "7a3c647406c4dc84c3c949621c71c44d",
         "c1450fb91fa152544f0f3acdb50dadd3",
         "e804c01dc6127bd830c633742187e43f",
+        "868b10187b16c59da0e9d2f2682dcd0e",
         "e31099dc8baba9af51bf462d9e2460e4",
-        "00a5d900131df5e7a362cb3b1aacacdc",
-        "002d9cd0c37da5f9bbbfd1474e1a5d22"
+        "00a5d900131df5e7a362cb3b1aacacdc"
       ]
     },
     {
@@ -1700,16 +1701,16 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.136,
+      "latency_ms": 7.515,
       "returned": 10,
       "top_chunk_ids": [
         "eb9c45c24ad4fb2602467fce30f505cd",
         "dd154f095b5ceecfa0a9112e7b692e51",
         "97b8f86fa99373299453b67497eabbbc",
-        "826d62ffa8536156a2e43688bb3251d8",
-        "caf602038dd8eff05f585d853ac90706",
-        "d771ca9ac99752cd5f94ececa65adcaf",
-        "dd7b6bb2fd7e3c54a45f8faeeef41459",
+        "4182df22f2690d095db7867faf58bf00",
+        "184ad4b4df772fe2edae173a2294cdb0",
+        "9c66ba86c290bf24feee15f808a621cb",
+        "dce09a0389d8d3fab11ef5f6c65ef61f",
         "1a262781219afaaec521291d4a2a0564",
         "0d9cb3ae52f437c67ed0a8d77d051677",
         "18a10190caa8e827f226fc5312e6de43"
@@ -1722,7 +1723,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.146,
+      "latency_ms": 8.138,
       "returned": 10,
       "top_chunk_ids": [
         "eaed060e7e76ab84540d0e02fb89dbc5",
@@ -1744,17 +1745,17 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.623,
+      "latency_ms": 6.897,
       "returned": 10,
       "top_chunk_ids": [
         "7d937298a1c8ddd990d2985dd7c913c6",
-        "e94c3da06812de5a83725c7cfb5626b4",
         "6694a232a11b35e66f741fde08322b02",
         "42be5dc17559fca6e78bd709c7c55044",
         "62c7ea10e02b81471a429da5adb44061",
         "f7f30043292ae256a3886012f6a311a7",
         "274e269576eab40b2984f8af613da66f",
-        "badd65742f5c67389274533c290495e9",
+        "13d664b96b7b3525285a0f20074ae668",
+        "63e775765e47dae4bfa8d1ebe006024e",
         "be2e30e14d45f75d960d5c3f0fb9016f",
         "0586f77534b619ceb38b070c7e608473"
       ]
@@ -1766,19 +1767,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.374,
+      "latency_ms": 9.129,
       "returned": 10,
       "top_chunk_ids": [
-        "c8d502048d7ae21dd0e9587df62d47e8",
-        "7a3bed38ea0dceb32dd6e17331420e64",
+        "2c26fbeca248fe41af7ea2f5ac469b7e",
+        "6f47d4380b78f14d1d0813224a518594",
         "e11bc29aeb26fd49afce9c299f0b5d22",
-        "9a8913cd791ec85c1a8e205a00ff0935",
-        "6fd65a374c6ccb8e42101c1a85864cdd",
-        "b000bdc38e46922f3644914ae7d4e3da",
+        "cb9eca25f8491d9ef8f96614026ec431",
+        "72b3d6c4c0b09c74a04c8a5599e80055",
+        "abd9c359e5275b081db2a64c50aefaae",
         "79b790783958f153600b3977a51970fc",
-        "ee1c8c5b5be6910038c0df9005970d9e",
+        "d7c5d4540e009232044325845eac8209",
         "7d8ec1888c4cd203e027aae6c8ac3b30",
-        "c5a8ffb8623048fb57c5831224a01bca"
+        "1a5153a903a61d419f934f52daea7d68"
       ]
     },
     {
@@ -1788,13 +1789,13 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 3.75,
+      "latency_ms": 3.593,
       "returned": 10,
       "top_chunk_ids": [
-        "8258db6cb0f49d66a042f335dd8fe6eb",
-        "df8c2b72cab9ab2e5809bd37b151eb90",
-        "ca52c6ba96f3dc7630099c83c2739576",
-        "9404c62ab7e69ec0f65b016ff9f9414c",
+        "45b409cf53fe03d0cc492cba6916ae7b",
+        "aae03d894b66892e8f8434d9ce50cc66",
+        "2103bb19adca10c67ab8a1784d63fb60",
+        "fd8bd03747953987844d06f74388bbae",
         "078d5d4758f097ba776a4caeb7af9be8",
         "4235549005086209f4533dbdaa6fae4b",
         "d14c4b1dcf46c2fb1c666a521cf55d5e",
@@ -1810,19 +1811,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.218,
+      "latency_ms": 6.799,
       "returned": 10,
       "top_chunk_ids": [
         "fe9417e467b9dba48e3fcb779acd55bb",
         "083d35f77949db56de50ae3a3ac99ae7",
         "842c3eb7c9db2b9e6e9970f81c9b320c",
         "85bcf1591408b3d6117602bb301b9f38",
-        "52ee732951a854d61c74ceba4212745d",
+        "d94b99119cd241e5b80b81a207a67a5b",
         "5a177f301c2e45a8f8806d7772101838",
         "4c7b940c020298ed8a424ebef804f0e3",
-        "00b2d340cf7906b6a6f5555f4f510bb2",
+        "77423cba85f1679e33948ad116e6e2c3",
         "a35e3a139ebe90c93bb490144b6d79d7",
-        "9404c62ab7e69ec0f65b016ff9f9414c"
+        "fd8bd03747953987844d06f74388bbae"
       ]
     },
     {
@@ -1832,18 +1833,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.686,
+      "latency_ms": 7.679,
       "returned": 10,
       "top_chunk_ids": [
-        "4dafa5a77b4a7100beae6ffb82a22ebe",
-        "c4d83fdc21ff0ce0739e4dabbaba7075",
+        "b40e4dd6ac0be431cc43eeb1a2a9fee1",
+        "f5703b06367d755fa276e4983fda0495",
         "dd98626f2f81434c52f6da52dd6e15f3",
-        "c5a8ffb8623048fb57c5831224a01bca",
-        "df8c2b72cab9ab2e5809bd37b151eb90",
-        "9404c62ab7e69ec0f65b016ff9f9414c",
+        "1a5153a903a61d419f934f52daea7d68",
+        "aae03d894b66892e8f8434d9ce50cc66",
+        "fd8bd03747953987844d06f74388bbae",
         "6b7425a9c9b683555d9102406069743a",
-        "4642e120b0ccd34f828dacda216a256a",
-        "de939f97f004cb5107fa016a783f697b",
+        "cc4e39c49f29aaf8122b87ec7f09d9f5",
+        "bd4c382645ad52966084c77c9d7eb9a1",
         "08307cf1f2a6349bcf91ff512bae1ac0"
       ]
     },
@@ -1854,18 +1855,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 7.429,
+      "latency_ms": 6.613,
       "returned": 10,
       "top_chunk_ids": [
         "9d8cf7c6cc0d17daa09e10f4ca55662b",
         "e9523b4e286d6343ed25b5da4df4ccb1",
         "9d5ce298731ff9983e7c74d55b0f6b08",
         "191302de71e8f73a9bd9c3570e40472a",
-        "de939f97f004cb5107fa016a783f697b",
+        "bd4c382645ad52966084c77c9d7eb9a1",
         "a50b0900d77d047f9cca637d1e38a4f3",
         "dd98626f2f81434c52f6da52dd6e15f3",
         "80aa4aa828a3885888e2d50049c93f51",
-        "e28c21d428116f1ae837b8f1cec5eb03",
+        "830843c6c8e5c76fb608d30d30471711",
         "2663c17eaffeab80952cc74fed149acb"
       ]
     },
@@ -1876,14 +1877,14 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 10,
-      "latency_ms": 7.885,
+      "latency_ms": 7.676,
       "returned": 10,
       "top_chunk_ids": [
         "7a83d2de5cfded42408c551c24b02c5e",
         "05e280029cdc479b0b0221bde2f2e3ea",
         "c40c276406a38dab0f8e91a8b09944e1",
         "c795040c6556250ccb20dc9ec10da1bc",
-        "e1d59364704eef000dcd4ddfa9094aad",
+        "78a87ec3ab16b68d4249bb6ca6bc255c",
         "d095d2ed2086cb31127f2108025b1d7a",
         "bc9d128cb76b2298b817d4e6637aff85",
         "276d5fc601d0809e1e82008b2d1cd2c7",
@@ -1898,15 +1899,15 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.962,
+      "latency_ms": 8.187,
       "returned": 10,
       "top_chunk_ids": [
-        "af5eb7453cb41b98209cfcf208c030f2",
-        "b1c0a305ddc292a778ec9424b1538272",
+        "8e270f5e3e3969dfc575e718cf18d599",
+        "c9a31feed1ba3ee18cb4a99a0f940304",
         "db5a030e2c38763371da0b47d2f9cede",
-        "68598f214cdd7bfce2f0487b638ba802",
-        "55842b07bebc90e3855bf0dcb801e260",
+        "29e62a7407fd9f69009cc8490e5566e4",
         "589ecbf92f748c3c3479b6cd2c5b47c2",
+        "88e567ec35492f6bb1b432a941815656",
         "1085086dec0351bd1c938104886f7724",
         "aede47645468bd203cc487272deb82e3",
         "d80a06e4280e3daf231c2099ad296f6c",
@@ -1920,12 +1921,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 5,
-      "latency_ms": 3.961,
+      "latency_ms": 3.903,
       "returned": 10,
       "top_chunk_ids": [
         "1b3b33febf7101c67b92d7910b7b4201",
         "29a010753f2955439daa03d3ca04af04",
-        "da5199cccb7b86d36de1cfe90c8a8d5d",
+        "c78da04077d451aa382f3cb297a0cd49",
         "f8daf82fdd5a4c2074b63f63e3e5d3a3",
         "c1d936a5aed94e71431fc4b29fa319e2",
         "276d5fc601d0809e1e82008b2d1cd2c7",
@@ -1942,7 +1943,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.339,
+      "latency_ms": 7.044,
       "returned": 10,
       "top_chunk_ids": [
         "067e7208dae728210fc0c6730f004cfe",
@@ -1951,8 +1952,8 @@
         "512985ca9b80377627b2f18674a89466",
         "d48f1c97b5588c050a67a3f4fd28624e",
         "0249c6925984e54c8b3b4f9b301738f0",
-        "68598f214cdd7bfce2f0487b638ba802",
         "d095d2ed2086cb31127f2108025b1d7a",
+        "29e62a7407fd9f69009cc8490e5566e4",
         "aede47645468bd203cc487272deb82e3",
         "59d0c3c003233efe5bb3542d9ebfc2b4"
       ]
@@ -1964,7 +1965,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 9,
-      "latency_ms": 7.731,
+      "latency_ms": 7.154,
       "returned": 10,
       "top_chunk_ids": [
         "05e280029cdc479b0b0221bde2f2e3ea",
@@ -1973,8 +1974,8 @@
         "29da5f95aa4963b8b353440a8c4822b1",
         "47586389f08df804efb68951491e5e14",
         "dcb2cb05bb5487cdf4072da990eca64c",
-        "e1d59364704eef000dcd4ddfa9094aad",
-        "1af7799fff9157cfa030bdcfcfa0c6a5",
+        "78a87ec3ab16b68d4249bb6ca6bc255c",
+        "4c08b6cb5ee87bb07897fb4a300d0d98",
         "40da69fea08666d19bf8d7d90d83b038",
         "26b9a1d27b945e9564c4955503fc9e73"
       ]
@@ -1986,7 +1987,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.535,
+      "latency_ms": 6.417,
       "returned": 10,
       "top_chunk_ids": [
         "2dccafeefc536934ca90d3ed1f678e7b",
@@ -1994,7 +1995,7 @@
         "34ea4fb88352af0639a8e7658ab9c294",
         "8b5c0449238e248e711ad487525a7ccc",
         "5907f34bea0962669b76c9baae4a26ee",
-        "5606193a64655d6db6d5a2b7aa82b024",
+        "08bb8012a803960373eaf8bf43ea17b0",
         "a49755f7e2e4eafe25e21536c6ae1bd7",
         "407767831f49e0e8f3cf81973ee7a1bd",
         "2c615da681e0939ca719228bacf3af0d",
@@ -2008,7 +2009,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.268,
+      "latency_ms": 6.744,
       "returned": 10,
       "top_chunk_ids": [
         "8b5c0449238e248e711ad487525a7ccc",
@@ -2030,7 +2031,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.592,
+      "latency_ms": 7.572,
       "returned": 10,
       "top_chunk_ids": [
         "b093fea4484877a0e99b157a2072418b",
@@ -2052,7 +2053,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 9.243,
+      "latency_ms": 8.672,
       "returned": 10,
       "top_chunk_ids": [
         "fbac67f2c5881a729c260725cd473a50",
@@ -2074,7 +2075,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.031,
+      "latency_ms": 7.472,
       "returned": 10,
       "top_chunk_ids": [
         "668cfe55ca46eb689e3f09f3864c73d5",
@@ -2096,7 +2097,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 7.778,
+      "latency_ms": 6.766,
       "returned": 10,
       "top_chunk_ids": [
         "442d144d3b2715ba39e9a2978e3fbc0d",
@@ -2118,17 +2119,17 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.604,
+      "latency_ms": 7.935,
       "returned": 10,
       "top_chunk_ids": [
         "e9d79f0183049e4ce3c05975d269cb4f",
         "c1138681557bcaadfc332b019feeeb3e",
         "aee3407902bf38a3e313d28ddc5c9895",
         "d234763325566ae792b12f189b009c11",
-        "1a6a8ba1fdcca49231fcdac6007ea8f9",
         "f70c81896e13407aefe0b4b89ddd028f",
         "b8b7fd039bef577cb4f91f7aa9b69cc7",
-        "7aae49e44bc583ada3835e637b747b39",
+        "ba4be88bd559c47c21a8fddc309a66d8",
+        "9309e22cb533c6253fd91b268cbc206d",
         "0707ccebc507130f815d8bbe29a9f7cd",
         "7b4a86d641d2e416bf053be2993761e1"
       ]
@@ -2140,7 +2141,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.416,
+      "latency_ms": 7.24,
       "returned": 10,
       "top_chunk_ids": [
         "9cb22801a3464334b9e3256bbfd4d8ac",
@@ -2162,7 +2163,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.623,
+      "latency_ms": 6.469,
       "returned": 10,
       "top_chunk_ids": [
         "31012a40211f470c0059cc714203329e",
@@ -2184,7 +2185,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.171,
+      "latency_ms": 7.236,
       "returned": 10,
       "top_chunk_ids": [
         "0d7186b3181ddceef3837e4d823e7910",
@@ -2206,7 +2207,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 7.339,
+      "latency_ms": 7.451,
       "returned": 10,
       "top_chunk_ids": [
         "7b1f4748ec9d85b816c0095134a7ffff",
@@ -2214,7 +2215,7 @@
         "6b9d7da4f05b68db6ca11d9c2be5bea6",
         "ae55ec57caa5977bc87aa77329136f97",
         "551de6ddd900c3b093308bb1e4d08959",
-        "9268b7f1b0c7dcaa5fd6a7d491a45ee9",
+        "f3b9a33ae3c5c3fba3a93105c559551d",
         "8a49c409ab1e55948fc592b354af8a2a",
         "608a37f88fef9561c8f1c9c6603860c0",
         "64c056dc56d625ac07c8899f913f56ba",
@@ -2228,7 +2229,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.853,
+      "latency_ms": 7.293,
       "returned": 10,
       "top_chunk_ids": [
         "8c69c39a34f52bf5caa25912869b9f5d",
@@ -2250,7 +2251,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.595,
+      "latency_ms": 8.399,
       "returned": 10,
       "top_chunk_ids": [
         "1496c3e022fac8533191b0c2b6695603",
@@ -2260,9 +2261,9 @@
         "2d28cbe1b694ac59d380c783ac94acb9",
         "39d6bb71128718366ff7beeb66fb921c",
         "84ee2e36c166c73df2b55446340daab1",
-        "0377ed47d8905b1e1245e3368ab49f07",
         "221874e3e6a789835658a1562bb13581",
-        "5d02b2374fe30796cd6a459597ed66a2"
+        "0377ed47d8905b1e1245e3368ab49f07",
+        "d70f3109273c8ba82e051aa84db1d058"
       ]
     },
     {
@@ -2272,7 +2273,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.637,
+      "latency_ms": 0.511,
       "returned": 2,
       "top_chunk_ids": [
         "9148daaeca11fa7b2d2e27419b00c9a4",
@@ -2286,7 +2287,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 3,
-      "latency_ms": 6.351,
+      "latency_ms": 5.945,
       "returned": 10,
       "top_chunk_ids": [
         "2dcefefaed99cfa9b1fd5cf557e70275",
@@ -2308,7 +2309,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.912,
+      "latency_ms": 0.452,
       "returned": 5,
       "top_chunk_ids": [
         "9d5ce298731ff9983e7c74d55b0f6b08",
@@ -2325,7 +2326,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 7,
-      "latency_ms": 7.646,
+      "latency_ms": 8.34,
       "returned": 10,
       "top_chunk_ids": [
         "7de1a53acad1e84385c5e659f626435e",
@@ -2336,8 +2337,8 @@
         "ad3dfe4437f2ad778a3dfb744fb4e54c",
         "2dbb913fb7d01777d07fbbef6a570352",
         "27d2a9e7dafc4c397d8a1d49497d1ed6",
-        "a35e3a139ebe90c93bb490144b6d79d7",
-        "ab1cfc7fdf639e0ca8fd30999765caf3"
+        "ab1cfc7fdf639e0ca8fd30999765caf3",
+        "a35e3a139ebe90c93bb490144b6d79d7"
       ]
     },
     {
@@ -2347,7 +2348,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 6.389,
+      "latency_ms": 6.2,
       "returned": 10,
       "top_chunk_ids": [
         "bd5257aa7feb383a514b05357ee27cd3",
@@ -2369,19 +2370,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.861,
+      "latency_ms": 8.673,
       "returned": 10,
       "top_chunk_ids": [
         "5ef64984a549dbdce4c12db23b2cd0f1",
-        "8929f4bcf1515a4d41b44dca531dadc1",
+        "70e0d9e3f1dca5b41d072643fc6c641f",
         "608a37f88fef9561c8f1c9c6603860c0",
         "dd5e0992b2a60f08b833571a9e457448",
-        "9404c62ab7e69ec0f65b016ff9f9414c",
+        "fd8bd03747953987844d06f74388bbae",
         "aa40883af38f8e3cbc4b708a6a351c59",
+        "2c26fbeca248fe41af7ea2f5ac469b7e",
         "47fe5d932d35514625209249373af8f5",
         "be2e30e14d45f75d960d5c3f0fb9016f",
-        "ad3dfe4437f2ad778a3dfb744fb4e54c",
-        "cbc25f358b650c1a83946268918bc752"
+        "ad3dfe4437f2ad778a3dfb744fb4e54c"
       ]
     },
     {
@@ -2391,7 +2392,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.992,
+      "latency_ms": 7.051,
       "returned": 10,
       "top_chunk_ids": [
         "4eadd718b0c40b1a4ecd72c6762ded96",
@@ -2413,7 +2414,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.637,
+      "latency_ms": 11.246,
       "returned": 10,
       "top_chunk_ids": [
         "68b933ea20e0d8f71d35c10e0cddd4d0",
@@ -2422,7 +2423,7 @@
         "7d90534b7b327ff4d35f69bd5c4af500",
         "851d84773e78491a1859dfd05145f11e",
         "4cdb7bc91082868cfa1412c43b2e3848",
-        "7b14f6a102e15711eccb61fb7c401efd",
+        "6a5a1d72145ec4aa08ebcc6940e58f47",
         "7793e7b14573c91275cd16011d3f1749",
         "867ce5009762fe610edbc87942dc0264",
         "9148daaeca11fa7b2d2e27419b00c9a4"
@@ -2435,7 +2436,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.59,
+      "latency_ms": 10.089,
       "returned": 10,
       "top_chunk_ids": [
         "ff40cf8d632ec66ad913830806fc9e94",
@@ -2457,7 +2458,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.517,
+      "latency_ms": 8.958,
       "returned": 10,
       "top_chunk_ids": [
         "aacd422ae4eba60b3519ee0a8b0ddb9c",
@@ -2466,10 +2467,10 @@
         "6b9d7da4f05b68db6ca11d9c2be5bea6",
         "8a49c409ab1e55948fc592b354af8a2a",
         "2daa5a9fdb5ce02a46a8514d5e4b7c33",
-        "7b14f6a102e15711eccb61fb7c401efd",
         "3ceff22613b80c77cb5b3631204cb3df",
         "1eb6310bfe173a2a22aa7fb45b23a73e",
-        "7b1f4748ec9d85b816c0095134a7ffff"
+        "7b1f4748ec9d85b816c0095134a7ffff",
+        "72b8eaa13646ae391d4b95c50f71a1a9"
       ]
     },
     {
@@ -2479,11 +2480,11 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.849,
+      "latency_ms": 8.691,
       "returned": 10,
       "top_chunk_ids": [
         "b1def71e28b3b163a7c18adc1a77bc05",
-        "8929f4bcf1515a4d41b44dca531dadc1",
+        "70e0d9e3f1dca5b41d072643fc6c641f",
         "ed50ab50122503b5ee88c051e03e4ddb",
         "0c88be7c48714bd6fd1ab0161953ce90",
         "98bb50ffaa161d0741d6a63e3d766f7d",
@@ -2501,7 +2502,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 6,
-      "latency_ms": 7.921,
+      "latency_ms": 8.508,
       "returned": 10,
       "top_chunk_ids": [
         "5ef64984a549dbdce4c12db23b2cd0f1",
@@ -2523,7 +2524,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 7,
-      "latency_ms": 7.745,
+      "latency_ms": 7.508,
       "returned": 10,
       "top_chunk_ids": [
         "6b290ecdd09d406b6404fcc5f6e1103d",
@@ -2545,7 +2546,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.072,
+      "latency_ms": 7.378,
       "returned": 10,
       "top_chunk_ids": [
         "e2f676865201969ff0f2daaddf2348c4",
@@ -2567,7 +2568,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.358,
+      "latency_ms": 6.097,
       "returned": 10,
       "top_chunk_ids": [
         "47263da89fee7334cfe4ad321e030f7d",
@@ -2589,7 +2590,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.572,
+      "latency_ms": 5.883,
       "returned": 10,
       "top_chunk_ids": [
         "8b2dc002a283d1c8e637a7c60e55307c",
@@ -2611,7 +2612,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 3.166,
+      "latency_ms": 3.825,
       "returned": 10,
       "top_chunk_ids": [
         "5be7d5ea67e8d2c7363e6721d5c63733",
@@ -2633,7 +2634,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.978,
+      "latency_ms": 6.606,
       "returned": 10,
       "top_chunk_ids": [
         "1f1a9d4473ebcac4a9ba2a8246198598",
@@ -2655,7 +2656,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 6.672,
+      "latency_ms": 6.694,
       "returned": 10,
       "top_chunk_ids": [
         "5126b6fa6fe4f0cb200ce7f7a33bd2f8",
@@ -2663,11 +2664,11 @@
         "308fa9b950c9f2ff2aae95aececd03f3",
         "de89d4c92f4067e1068fddf9ba5bc6bf",
         "99656f52203638a560513f910efec7b3",
-        "8a4fe4ef3f85690ecde118c85f7c2ab4",
+        "f0072d5ae4159d39c730dd93788a827c",
         "789e017b66db7bc66b7147d9e910d1e6",
         "c7410fb9e0b1afffbd9a84b5645c2f11",
-        "3c6085d61d4e78c219ec6c0c1fb4a02c",
-        "c99c82e4dcc1fe013a67e32f69ab0c48"
+        "342d72f67a071d876486aeee3ffd83d6",
+        "3c6085d61d4e78c219ec6c0c1fb4a02c"
       ]
     },
     {
@@ -2677,19 +2678,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.48,
+      "latency_ms": 9.473,
       "returned": 10,
       "top_chunk_ids": [
         "dd5e0992b2a60f08b833571a9e457448",
         "1908d99b58870cb5bec66139c0ac71b0",
-        "8929f4bcf1515a4d41b44dca531dadc1",
-        "cbba696e66bcf62375b15995aee992f9",
+        "70e0d9e3f1dca5b41d072643fc6c641f",
+        "dc3e29b7fe8a4de6a074e048f7a77cbb",
         "3ef37f1fd7edb699cee5b7e4df0aecf8",
-        "85394d3780e398359e0c9fa6eacb2037",
-        "889020abe511ffaaafe589bc56802c7b",
+        "651205e9352969650e1f93a5117aca32",
+        "e8501cddb589b32dc46395d5043b1052",
         "bd95b099eb9f2aaf8317c961c5fe9538",
         "8aeb1625cac34659d289b5305cd2edc2",
-        "9afdaf97beb1e25177a4241d690e5832"
+        "f222dd2b8bfaefb53c632ba6bc58a300"
       ]
     },
     {
@@ -2699,7 +2700,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 3.421,
+      "latency_ms": 3.111,
       "returned": 10,
       "top_chunk_ids": [
         "bd95b099eb9f2aaf8317c961c5fe9538",
@@ -2721,7 +2722,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.043,
+      "latency_ms": 7.011,
       "returned": 10,
       "top_chunk_ids": [
         "12c0da6b1b480b4ffc79bfb2de70ab8a",
@@ -2730,10 +2731,10 @@
         "0ecae23a66bcfcb8d18abd52b5eb0300",
         "38054c5c3ee5ef6b60a2e327f9681250",
         "5533ab708c76adc67e97d9ffa51627ff",
-        "5af5ba8a0f07ccbafc5f390a7eb51ca1",
+        "f222dd2b8bfaefb53c632ba6bc58a300",
+        "81747b517d122197ba6e9c982583c1b5",
         "df64ddd6694f0267eba135bf959dcb4d",
-        "cbc25f358b650c1a83946268918bc752",
-        "1816d3799b5c829a0093fb630d0d0b98"
+        "cbc25f358b650c1a83946268918bc752"
       ]
     },
     {
@@ -2743,7 +2744,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 0.774,
+      "latency_ms": 0.823,
       "returned": 10,
       "top_chunk_ids": [
         "1993281333704b51dd2fdb45a4ffc3e3",
@@ -2765,7 +2766,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.425,
+      "latency_ms": 3.34,
       "returned": 10,
       "top_chunk_ids": [
         "93659998bc84cba48af0a30090d97301",
@@ -2787,7 +2788,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 5.465,
+      "latency_ms": 5.427,
       "returned": 10,
       "top_chunk_ids": [
         "47fe5d932d35514625209249373af8f5",
@@ -2809,7 +2810,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.486,
+      "latency_ms": 7.963,
       "returned": 10,
       "top_chunk_ids": [
         "c49926502f95a841230d87132af5647e",
@@ -2820,7 +2821,7 @@
         "ea90f79f1f90f20a7810c54044f19b21",
         "99fa9300ee1562999533d8d26d5e17e9",
         "4bbc03d0fafa4985a79cf7e9fb456d5d",
-        "8929f4bcf1515a4d41b44dca531dadc1",
+        "70e0d9e3f1dca5b41d072643fc6c641f",
         "0c88be7c48714bd6fd1ab0161953ce90"
       ]
     },
@@ -2831,7 +2832,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.012,
+      "latency_ms": 6.052,
       "returned": 10,
       "top_chunk_ids": [
         "73a3f32d7a151e355f2536ced6deb180",
@@ -2843,7 +2844,7 @@
         "2b68935c197abb340ba203458af431eb",
         "60b89a4c5dc51f731ae4aeb9fb494c11",
         "35281f5d37efa9a6afe6d4458b8ad17b",
-        "f683203c5eb7cb9e09122e1e8aad02f6"
+        "0b5951f4b2f637f32e7a569a06eb0801"
       ]
     },
     {
@@ -2853,7 +2854,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 3,
-      "latency_ms": 6.395,
+      "latency_ms": 6.463,
       "returned": 10,
       "top_chunk_ids": [
         "0d01945585070a7787932b3cfa0e9531",
@@ -2875,7 +2876,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.648,
+      "latency_ms": 7.356,
       "returned": 10,
       "top_chunk_ids": [
         "d588647280bdb08ec08e7ca0db1730d9",
@@ -2883,7 +2884,7 @@
         "29da5f95aa4963b8b353440a8c4822b1",
         "c29ed8dd53c579b017d482b30d9860aa",
         "a53d5cf18d88f87834266dbeeeb04fa7",
-        "4ab9c8fa9c322ba0d1740b6d36c1f751",
+        "84cd9b315536deecaac444e1d9f215fb",
         "4a5669b758b5260eeb6fe28cfdcbc2de",
         "a5ba5b65a4e2e55eb497feed9d0b521b",
         "7d39a52a82dae0b9ca1cc35f4d3a1a0a",
@@ -2897,7 +2898,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.729,
+      "latency_ms": 7.845,
       "returned": 10,
       "top_chunk_ids": [
         "e68276e1e2736288a7917177cd542fc1",
@@ -2919,19 +2920,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.098,
+      "latency_ms": 9.023,
       "returned": 10,
       "top_chunk_ids": [
         "3c46fcbd55863fac564b8ee868fe74d4",
         "b1c92db04c3c59a0ef67ea8c86ae7253",
         "7db3357421b2dd823bf9d688be791a6f",
-        "8bd6855cadbb31a58d440d42626f6869",
+        "b990411adfe87e2470b5ba51b29a3cd0",
         "dfe3b6d7b1a7c8c1beb14d6a9f8588a2",
         "2af0d3030a2b646504dfbeb7831109fa",
-        "2dcbcf412bcb0784fd6373effab74273",
-        "ee52f7665128f1da4400309de296d2f1",
-        "243851a80dd30c99ae636f65bbb296ee",
-        "272707c5665d4a071a51bd9f94a36507"
+        "522d6cddb07984dec1d5c5532ba30673",
+        "4ee4a7115a6e005eb959c2be819dafbf",
+        "09dff06bc2a0189466f2a1dbfebe0657",
+        "8831c065e001477b1ee9f5eea1598d1e"
       ]
     },
     {
@@ -2941,7 +2942,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.419,
+      "latency_ms": 6.461,
       "returned": 10,
       "top_chunk_ids": [
         "b950eeb2a0406c36e5f60f34df7220a8",
@@ -2963,7 +2964,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.305,
+      "latency_ms": 7.541,
       "returned": 10,
       "top_chunk_ids": [
         "90b0dd8523f466fbf5d537eeff864f63",
@@ -2985,7 +2986,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.743,
+      "latency_ms": 7.971,
       "returned": 10,
       "top_chunk_ids": [
         "4246d0fcff7e2647db89723ed1dd9620",
@@ -3007,7 +3008,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.705,
+      "latency_ms": 8.077,
       "returned": 10,
       "top_chunk_ids": [
         "522cfc51ec1c14064fee58303c320f89",
@@ -3029,14 +3030,14 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.343,
+      "latency_ms": 6.413,
       "returned": 10,
       "top_chunk_ids": [
         "f016723f4bf6d0ffe5df3870d152f7f7",
         "0d01945585070a7787932b3cfa0e9531",
         "3a321634dbb2c6e8befe0129254e828e",
         "0523bcdae4dcd2d43528fc34ab978645",
-        "de939f97f004cb5107fa016a783f697b",
+        "bd4c382645ad52966084c77c9d7eb9a1",
         "f3b2a5d24f4e9fcb6b7922da09318168",
         "cbc25f358b650c1a83946268918bc752",
         "d588647280bdb08ec08e7ca0db1730d9",
@@ -3051,7 +3052,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.354,
+      "latency_ms": 8.417,
       "returned": 10,
       "top_chunk_ids": [
         "edb0514a8b1a094a6c6ede64da0189fd",
@@ -3061,7 +3062,7 @@
         "a9667dfd8e368c132ff54413c00c953a",
         "02bb86dfdf25d26ad4d7f79561732f1b",
         "2174a240e9ae30ca937d4ac8caa99df0",
-        "58284fc0f0dae728cebd7df775e53477",
+        "3c55184b63aa3de672678f89fba42d18",
         "d59d20ac8df4b296c3504cae8b101aa5",
         "bd2191147e5770c2be3035c730f01b01"
       ]
@@ -3073,7 +3074,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.499,
+      "latency_ms": 9.679,
       "returned": 10,
       "top_chunk_ids": [
         "83ccaddb33c230484bd09c9026cc0572",
@@ -3095,18 +3096,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.339,
+      "latency_ms": 10.162,
       "returned": 10,
       "top_chunk_ids": [
         "e68276e1e2736288a7917177cd542fc1",
         "39265d9ca030f7ff5e786dcbf9145da5",
-        "e5a0563267bb1916b765bb6943fad0a5",
-        "1f69a5aad67fa5710d269d2ca8fcf3db",
+        "02f2ece20223c4c34880738693b2de64",
+        "5aadc34bf27849437e699d3bbbefcc76",
         "e85b6a178ae9ceaf7fc433161be0decb",
         "259caef48e6e12cdfd60c3f8c5d5ddd7",
         "8ffa34317fcdbb1db72ed1ad1766e043",
         "9d7a7df1a70939761404ca4d2158999a",
-        "58284fc0f0dae728cebd7df775e53477",
+        "3c55184b63aa3de672678f89fba42d18",
         "1ed55e6ec60c93d9c451274efc75ca5e"
       ]
     },
@@ -3117,7 +3118,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.757,
+      "latency_ms": 7.964,
       "returned": 10,
       "top_chunk_ids": [
         "e5ee756f0cc71b7d293d8321d9b44c71",
@@ -3139,7 +3140,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.329,
+      "latency_ms": 9.54,
       "returned": 10,
       "top_chunk_ids": [
         "e68276e1e2736288a7917177cd542fc1",
@@ -3150,8 +3151,8 @@
         "29da5f95aa4963b8b353440a8c4822b1",
         "3d78d825f05b02595e61d33c90f6f5ae",
         "fb09d9753c6782cbba68ee234fc4ae09",
-        "7a3bed38ea0dceb32dd6e17331420e64",
-        "3f1f9fbe4b2611f75aa43ef6a4b2635d"
+        "3f1f9fbe4b2611f75aa43ef6a4b2635d",
+        "b950eeb2a0406c36e5f60f34df7220a8"
       ]
     },
     {
@@ -3161,7 +3162,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.341,
+      "latency_ms": 7.112,
       "returned": 10,
       "top_chunk_ids": [
         "60881d928400f01449dfa63da9f11fc5",
@@ -3169,7 +3170,7 @@
         "691a48f67929f566b4cb2621373b0f24",
         "145c1414bc1ca36aa094b0fb0953736b",
         "fff1c10a3fc4214ea4f898251144868c",
-        "c5a8ffb8623048fb57c5831224a01bca",
+        "1a5153a903a61d419f934f52daea7d68",
         "9a619735fb89bd426ebdbcb9930add7f",
         "d1f4fd6736602e9e9d7738493e47a54b",
         "e23c57dc00ab971d7294a33740b6a4a9",
@@ -3183,7 +3184,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.127,
+      "latency_ms": 6.737,
       "returned": 10,
       "top_chunk_ids": [
         "2174a240e9ae30ca937d4ac8caa99df0",
@@ -3195,7 +3196,7 @@
         "792a2d56b7bcd5209d4761030028df99",
         "c8da6d7995c559fff313b3e7b778d94b",
         "0449a19fee46e4da71a93ff79c6d8dd4",
-        "cac0e17ca7af2e72a9294c971d5ae854"
+        "e06fcd885d3a63fa1515becfd5d32a9a"
       ]
     },
     {
@@ -3205,7 +3206,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.652,
+      "latency_ms": 6.535,
       "returned": 10,
       "top_chunk_ids": [
         "0d01945585070a7787932b3cfa0e9531",
@@ -3227,12 +3228,12 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 4,
-      "latency_ms": 8.632,
+      "latency_ms": 9.221,
       "returned": 10,
       "top_chunk_ids": [
         "85c530f393e7fd20ad0f97230fe23633",
-        "17ec5f5d8b4708baab0b2af56c9e979b",
-        "880cfba3bf3c9e12544293f86d9e66c2",
+        "56281c67d7915f49c1b17eec0d22a47b",
+        "d223a662d9cbf7288481e6474b8e3b1d",
         "2174a240e9ae30ca937d4ac8caa99df0",
         "18451edf9ff27354d8a31c5ed88804a5",
         "3ee85750e246c14e9c6b6f4d333d09e8",
@@ -3249,7 +3250,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 16.82,
+      "latency_ms": 13.371,
       "returned": 10,
       "top_chunk_ids": [
         "0301dce1ba21c076f7587568f8e10bab",
@@ -3271,7 +3272,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.276,
+      "latency_ms": 24.131,
       "returned": 10,
       "top_chunk_ids": [
         "db9466001751cf5cd2643cd8452ec2e7",
@@ -3293,7 +3294,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 14.159,
+      "latency_ms": 12.554,
       "returned": 10,
       "top_chunk_ids": [
         "8a7396a8b352112954e5161f86e96945",
@@ -3315,7 +3316,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.674,
+      "latency_ms": 11.564,
       "returned": 10,
       "top_chunk_ids": [
         "bb197aeba2d3f58d4fddf7a9e6d97536",
@@ -3337,7 +3338,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.69,
+      "latency_ms": 9.866,
       "returned": 10,
       "top_chunk_ids": [
         "768810c618495278016d83ce35e0b296",
@@ -3359,7 +3360,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.324,
+      "latency_ms": 10.767,
       "returned": 10,
       "top_chunk_ids": [
         "e25ebecc050211c2c33df317a5549783",
@@ -3381,7 +3382,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 5,
-      "latency_ms": 27.587,
+      "latency_ms": 10.911,
       "returned": 10,
       "top_chunk_ids": [
         "2625caf6811243f55871905a07cca5f2",
@@ -3403,7 +3404,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.494,
+      "latency_ms": 12.694,
       "returned": 10,
       "top_chunk_ids": [
         "95eb20566d093a7fe1227d26d56c7c6d",
@@ -3425,7 +3426,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.862,
+      "latency_ms": 12.631,
       "returned": 10,
       "top_chunk_ids": [
         "d014b7dbc63dc2addd0021d835a27924",
@@ -3447,7 +3448,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.789,
+      "latency_ms": 8.953,
       "returned": 10,
       "top_chunk_ids": [
         "8df584ecc8d2770c5cc4afecef3686aa",
@@ -3469,7 +3470,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.002,
+      "latency_ms": 12.518,
       "returned": 10,
       "top_chunk_ids": [
         "ed50ab50122503b5ee88c051e03e4ddb",
@@ -3491,7 +3492,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.363,
+      "latency_ms": 13.228,
       "returned": 10,
       "top_chunk_ids": [
         "62cd3954fb17ea6ff6f0c6aa7d911e1c",
@@ -3513,7 +3514,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.589,
+      "latency_ms": 10.684,
       "returned": 10,
       "top_chunk_ids": [
         "4cc514a5068ef2e1833e30ee0a5e7ba5",
@@ -3535,7 +3536,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.275,
+      "latency_ms": 10.798,
       "returned": 10,
       "top_chunk_ids": [
         "ac2c22f550815c2d6b2c0604e3a47611",
@@ -3557,7 +3558,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.082,
+      "latency_ms": 7.971,
       "returned": 10,
       "top_chunk_ids": [
         "97b8f86fa99373299453b67497eabbbc",
@@ -3579,7 +3580,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 12.832,
+      "latency_ms": 11.204,
       "returned": 10,
       "top_chunk_ids": [
         "77f3243f0bab0937aa8d4cc69db6cdd6",
@@ -3601,7 +3602,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.808,
+      "latency_ms": 11.962,
       "returned": 10,
       "top_chunk_ids": [
         "02cfe4aaf9af7e90acdc55443e237d06",
@@ -3623,7 +3624,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.506,
+      "latency_ms": 8.721,
       "returned": 10,
       "top_chunk_ids": [
         "1bff92e4fd6a1ce974e8bf6d80600385",
@@ -3632,7 +3633,7 @@
         "07b41f5f922505ef126dfc3c1dceed83",
         "9d5ce298731ff9983e7c74d55b0f6b08",
         "f8dbf3f68e8a41f6c76c6ef9e0ca717a",
-        "d4bc5389e4588ac3b04ac5d21b5191ca",
+        "2b8d65c6c84453c6306e8a461405353f",
         "bd2191147e5770c2be3035c730f01b01",
         "2dbb913fb7d01777d07fbbef6a570352",
         "7fd1ae1c9949cada2700390fd6e674f1"
@@ -3645,7 +3646,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.92,
+      "latency_ms": 12.235,
       "returned": 10,
       "top_chunk_ids": [
         "b8484191538a0a8494c28f7fe725fc81",
@@ -3667,7 +3668,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 13.308,
+      "latency_ms": 12.545,
       "returned": 10,
       "top_chunk_ids": [
         "fc6b3c494fd4af36df4135e51cbef59a",
@@ -3689,7 +3690,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.157,
+      "latency_ms": 8.07,
       "returned": 10,
       "top_chunk_ids": [
         "c097ebd0f0854f13f070e89c1f612142",
@@ -3711,7 +3712,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 12.279,
+      "latency_ms": 11.417,
       "returned": 10,
       "top_chunk_ids": [
         "a471fcc422de40b34f29f31231389ff4",
@@ -3733,7 +3734,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 4.688,
+      "latency_ms": 4.212,
       "returned": 1,
       "top_chunk_ids": [
         "1908d99b58870cb5bec66139c0ac71b0"
@@ -3746,7 +3747,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.458,
+      "latency_ms": 10.328,
       "returned": 10,
       "top_chunk_ids": [
         "296f574744244686df702147c8514a37",
@@ -3768,7 +3769,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.686,
+      "latency_ms": 9.969,
       "returned": 10,
       "top_chunk_ids": [
         "e8e690d5da42c0aae560f7de3d210201",
@@ -3790,7 +3791,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 11.044,
+      "latency_ms": 10.193,
       "returned": 10,
       "top_chunk_ids": [
         "b95c2722fdd1c34b5398b7061d5d78c0",
@@ -3812,7 +3813,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 10.342,
+      "latency_ms": 9.25,
       "returned": 10,
       "top_chunk_ids": [
         "296f574744244686df702147c8514a37",
@@ -3834,7 +3835,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 2,
-      "latency_ms": 12.003,
+      "latency_ms": 10.732,
       "returned": 10,
       "top_chunk_ids": [
         "f23a9e7bda906a55d1539dd12174dc1e",
@@ -3856,7 +3857,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.478,
+      "latency_ms": 5.914,
       "returned": 10,
       "top_chunk_ids": [
         "99d3b73c53d59deb9dd9783e3820fc91",
@@ -3878,19 +3879,19 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.561,
+      "latency_ms": 7.495,
       "returned": 10,
       "top_chunk_ids": [
         "9ec86fd7bd2ae6d0a46275b813928676",
         "0f3573544cff50a83d6b67c7941ae434",
         "8dc09b8e4da9c181d7d1d8c247f37b50",
-        "3f50af3bf1f9a1031587de32cd49d2c0",
+        "f12e936d5c9016fe549fee94e29b7386",
         "588b5f88090b4126e1d85b974ee9576a",
         "279258b06f4830d61b6046fc7cd07127",
-        "a6a197ade32f5a155766590d9a18a8f2",
+        "3c2376d76f62baf14de38526c8b5b616",
         "de5e33f6a7eddf2cf54b2230a9af6b29",
         "7e955607cbbc27fbb745df9e7aba6b8d",
-        "b7eaaf4705cfc591064c6d350c256ff5"
+        "dfe362b973c52edab6cfde4f980a7c1d"
       ]
     },
     {
@@ -3900,7 +3901,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.953,
+      "latency_ms": 8.074,
       "returned": 10,
       "top_chunk_ids": [
         "7109c3ccbb576f62295b88d866fe0808",
@@ -3908,7 +3909,7 @@
         "3496e5b8711b7df83bd8fe3ed4851534",
         "d5fe239f33b9f557ff17d9ff0c38a6be",
         "e23c57dc00ab971d7294a33740b6a4a9",
-        "4dafa5a77b4a7100beae6ffb82a22ebe",
+        "b40e4dd6ac0be431cc43eeb1a2a9fee1",
         "dd98626f2f81434c52f6da52dd6e15f3",
         "281f9f994f668d046d6d568f5f0b0230",
         "c29ed8dd53c579b017d482b30d9860aa",
@@ -3922,18 +3923,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 10,
-      "latency_ms": 8.999,
+      "latency_ms": 8.469,
       "returned": 10,
       "top_chunk_ids": [
         "8afa72684626e0fe5a7f8fe9800bedca",
-        "4c3deeb756510d091c6ebf3a6a18c9e1",
+        "7c64c83edea1c4f7dff72693ed6e8857",
         "ad24b56286c1b392bc53bb0959743dbb",
         "14c624d763e634449652ef0aec501dbb",
         "a23c8ce20cc5b5a062dd108979f7e4df",
         "4b2138f3bb50414cf58dc88eed47e8fc",
         "9f954726aed17472186350f3a4b0b076",
         "cc1a1afe038cd0799706369920b595bc",
-        "92e7d1858552358443d6f11d45248e4f",
+        "39a7b5481922be6fdef7a4517af84efd",
         "2071e8a1b19d4119ed2f32f924532a7e"
       ]
     },
@@ -3944,7 +3945,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.282,
+      "latency_ms": 8.641,
       "returned": 10,
       "top_chunk_ids": [
         "7c6112576cbc308aa2a075b0ea218c76",
@@ -3966,7 +3967,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.025,
+      "latency_ms": 9.051,
       "returned": 10,
       "top_chunk_ids": [
         "a257236a4650fa30c6ac07f027087ba9",
@@ -3988,7 +3989,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 3,
-      "latency_ms": 4.268,
+      "latency_ms": 4.63,
       "returned": 10,
       "top_chunk_ids": [
         "437569cbfa8a0f96ff908409df92460a",
@@ -4010,7 +4011,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.694,
+      "latency_ms": 9.303,
       "returned": 10,
       "top_chunk_ids": [
         "ce02dc3f0505d95e08993a67ab8c8991",
@@ -4032,7 +4033,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 10.094,
+      "latency_ms": 9.783,
       "returned": 10,
       "top_chunk_ids": [
         "be7b8bd2968f117148c0a1c79ff09110",
@@ -4054,18 +4055,18 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 9.946,
+      "latency_ms": 9.373,
       "returned": 10,
       "top_chunk_ids": [
         "5f432b23fa2dca3f724ce02632fe967a",
         "78ca862a95e177baf069ac05d2b12cac",
         "3b5432eaf889ff9648becf26eb7d14a4",
         "e1522d0215ad7fd9d7ea33c96fbd5d88",
-        "c90a5b427ff50735981a3c46894efef6",
-        "68d35c91b5f85673cd20b573e737a10c",
+        "819aeba69b0a018ce50b8c780e97d9e8",
+        "6587932a1022a932838baa42557e5aba",
         "36594bf5139d04c1542b853ba7934d2f",
         "93fddc9660314975a9bd555e7691019f",
-        "7f16f5f6a62c3b6b954514a7a303ec54",
+        "faac83e8abf21bd16706b8043fae6009",
         "5282d902c69d4e793cd3e52afc8ac3e3"
       ]
     },
@@ -4076,7 +4077,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.843,
+      "latency_ms": 8.052,
       "returned": 10,
       "top_chunk_ids": [
         "1b2c0a7e70a5a0a73973e7aafc998efd",
@@ -4098,7 +4099,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 5.082,
+      "latency_ms": 4.644,
       "returned": 10,
       "top_chunk_ids": [
         "d7e929eae958fcc3efbeaf08e1fbf301",
@@ -4120,7 +4121,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 6.083,
+      "latency_ms": 6.071,
       "returned": 10,
       "top_chunk_ids": [
         "b63a369671217c35511828785bc3c5ed",
@@ -4142,7 +4143,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 7.914,
+      "latency_ms": 6.882,
       "returned": 10,
       "top_chunk_ids": [
         "5cdaa1daaf519ab0c832487f4fe24d3d",
@@ -4164,7 +4165,7 @@
       "answer_authority": "guidance",
       "passed": true,
       "rank": 1,
-      "latency_ms": 8.925,
+      "latency_ms": 8.567,
       "returned": 10,
       "top_chunk_ids": [
         "e48edfade06441b1f8eec1c6110f284c",
@@ -4176,7 +4177,7 @@
         "1f1ab987d56f90ceaaca4ab073bfaf03",
         "0cb7fae2b5c95c8a3be97a09dd3b375f",
         "868e5a6de93efe58cbdd70f24394eeb1",
-        "494989bbfe5e0d11c935218e29ba4928"
+        "417dea0480ff83daf24996c95750e4da"
       ]
     }
   ]
