@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import time
 import tomllib
 from collections import defaultdict
@@ -121,18 +122,24 @@ def load_suite(path: Path = DEFAULT_BENCHMARK_PATH) -> BenchmarkSuite:
 def _rank(case: BenchmarkCase, results: tuple[SearchResult, ...]) -> int | None:
     if case.expect_no_results:
         return None
+    # An expected heading must be a whole heading word: "Io" must not match "Additional".
+    heading_pattern = (
+        re.compile(rf"(?<!\w){re.escape(case.expected_heading.casefold())}(?!\w)")
+        if case.expected_heading is not None
+        else None
+    )
     for rank, result in enumerate(results, start=1):
-        heading_matches = case.expected_heading is None or any(
-            case.expected_heading.casefold() in heading.casefold() for heading in result.headings
+        heading_matches = heading_pattern is None or any(
+            heading_pattern.search(heading.casefold()) for heading in result.headings
         )
         location_matches = case.expected_source is None or (
             result.source_id == case.expected_source and result.path == case.expected_path
         )
-        searchable_text = "\n".join((*result.headings, result.text)).casefold()
-        terms_match = all(term.casefold() in searchable_text for term in case.expected_terms)
+        # Inherited headings are navigation context, so terms must appear in the passage body.
+        body = result.text.casefold()
+        terms_match = all(term.casefold() in body for term in case.expected_terms)
         groups_match = all(
-            any(term.casefold() in searchable_text for term in group)
-            for group in case.expected_term_groups
+            any(term.casefold() in body for term in group) for group in case.expected_term_groups
         )
         if location_matches and heading_matches and terms_match and groups_match:
             return rank

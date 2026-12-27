@@ -7,7 +7,7 @@ Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizin
 oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
 12,468,224-byte installed index, and a 3,929,399-byte
 compressed core bundle, and passes 171 cases. Baseline hit@10 is 0.972,
-MRR is 0.817, and mean local query latency is 7.59 ms.
+MRR is 0.810, and mean local query latency is 7.44 ms.
 
 The reproducible command is:
 
@@ -16,9 +16,9 @@ uv run fortran-mcp-contributions --data-dir data \
   --output benchmarks/results/source-contributions.json
 ```
 
-The JSON report is intentionally generated on demand: it includes all case IDs and exact floating
-point timings. This reviewed summary records the decisions and stable measurements without checking
-in machine-specific timing noise.
+The JSON report is checked in and regenerated with the command above: it includes all case IDs and
+exact floating-point timings. This reviewed summary records the decisions and measurements, and its
+table rows and unique-case lists are checked against the JSON by `tests/test_contribution.py`.
 
 `Core bytes` is the deterministic compressed core-bundle reduction when the source and its license
 notice are omitted. `Index bytes` is the installed SQLite reduction. One semantic vector is stored
@@ -29,31 +29,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.146 |
-| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.157 |
-| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.278 |
-| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 16 | 16 | 0 | 2 | 6 | 7.128 |
-| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.339 |
-| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.228 |
-| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.299 |
-| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 1 | 7.457 |
-| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.506 |
-| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 0 | 3 | 1 | 7.105 |
-| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.182 |
-| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.556 |
-| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.178 |
-| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.088 |
-| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.259 |
-| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 8 | 9 | 0 | 4 | 10 | 6.321 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.501 |
-| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.191 |
-| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 18 | 19 | 0 | 1 | 4 | 7.259 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.087 |
-| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.482 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.473 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.946 |
-| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.404 |
-| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.589 |
+| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.225 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.277 |
+| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.350 |
+| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 16 | 16 | 0 | 3 | 6 | 7.156 |
+| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.355 |
+| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.343 |
+| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.462 |
+| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 1 | 7.407 |
+| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.739 |
+| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 0 | 2 | 1 | 7.359 |
+| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.466 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.252 |
+| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.338 |
+| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.095 |
+| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.196 |
+| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 8 | 9 | 0 | 4 | 11 | 6.340 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.231 |
+| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.255 |
+| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 18 | 19 | 0 | 1 | 4 | 7.096 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.146 |
+| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.194 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.569 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.944 |
+| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.454 |
+| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.502 |
 
 ## Unique cases
 
@@ -399,3 +399,18 @@ agreement anywhere in the top three was measured and rejected: it adds six more 
 ranker's top hit inside the other's top three adds four passes and answers the same three negative
 queries, so no top-three relaxation is safe. `language-submodules-dependency` remains a hybrid gap
 because its lexical and semantic top passages differ.
+
+The benchmark scorer was tightened on 2026-12-27 after a review found passes resting on navigation
+text. Expected terms and term groups must now appear in the passage body, because text inherited
+from ancestor headings is context rather than an answer, and an expected heading must match whole
+words; `heading = "Io"` had matched every package-index chunk through its `Additional ...` title.
+Re-scoring the checked-in results first showed that no pass depends on either relaxation: passes
+stay at 171 lexical, 164 semantic, and 172 hybrid, and only three rank entries move, each off a
+passage that carried a term in a heading alone. Lexically `language-submodules-dependency` moves
+from a constructor listing under the inherited heading "Completing the dependency inversion" to the
+submodule explanation (rank 1 to 2) and `language-coarray-events` from rank 1 to 4; on hybrid
+`language-coarray-events` moves from 1 to 2. Lexical hit@1 moves 0.744 to 0.733 and MRR 0.8172 to
+0.8101, hybrid hit@1 0.722 to 0.716 and MRR 0.7923 to 0.7894. Unique passes are unchanged for every
+source, and three rank cells move by one (Fortitude worse 2 to 3, object-oriented programming worse
+3 to 2, gfortran better 10 to 11). `language-coarray-events` still passes on passages that only
+list function names, a weakness in its expectation rather than in the scorer.

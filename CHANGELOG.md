@@ -22,6 +22,10 @@
   threshold. On the reviewed benchmark this recovers three cases at rank one with no losses and
   negative-query accuracy unchanged; accepting agreement anywhere in the top three was measured and
   rejected because it answers three out-of-scope questions.
+- Benchmark cases now pass only when every expected term appears in the passage body; text inherited
+  from ancestor headings no longer counts, and an expected heading must match whole words rather than
+  a fragment of a longer heading. No reviewed pass changes; three rank entries move off passages
+  that satisfied an expectation only through a heading.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

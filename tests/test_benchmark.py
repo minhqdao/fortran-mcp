@@ -108,6 +108,56 @@ def test_benchmark_can_match_source_neutral_content_terms() -> None:
     assert report.categories["migration"].pass_rate == 1
 
 
+def test_benchmark_matches_terms_in_passage_bodies_not_inherited_headings() -> None:
+    suite = BenchmarkSuite(
+        schema_version=1,
+        cases=(
+            BenchmarkCase(
+                id="submodules",
+                category="paraphrase",
+                query="submodules",
+                expected_terms=("submodule",),
+                expected_term_groups=(("dependency", "recompilation"),),
+            ),
+        ),
+    )
+    listing = _result("listing.md", text="end submodule").model_copy(
+        update={"headings": ("Completing the dependency inversion",)}
+    )
+    explanation = _result("cycles.md", text="Submodules break dependency cycles.")
+    provider = FakeProvider({"submodules": (listing, explanation)})
+
+    report = run_benchmark(suite, provider)
+
+    assert report.results[0].rank == 2
+
+
+def test_benchmark_matches_expected_heading_as_whole_words() -> None:
+    suite = BenchmarkSuite(
+        schema_version=1,
+        cases=(
+            BenchmarkCase(
+                id="parquet",
+                category="paraphrase",
+                query="parquet",
+                expected_terms=("parquet-fortran",),
+                expected_heading="Io",
+            ),
+        ),
+    )
+    other_category = _result("more.md", text="parquet-fortran").model_copy(
+        update={"headings": ("Additional entries",)}
+    )
+    io_category = _result("io.md", text="parquet-fortran").model_copy(
+        update={"headings": ("Additional entries", "Io")}
+    )
+    provider = FakeProvider({"parquet": (other_category, io_category)})
+
+    report = run_benchmark(suite, provider)
+
+    assert report.results[0].rank == 2
+
+
 def test_reviewed_benchmark_suite_is_valid() -> None:
     suite = load_suite(Path(__file__).parents[1] / "benchmarks" / "retrieval.toml")
 

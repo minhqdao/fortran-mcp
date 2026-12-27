@@ -60,6 +60,12 @@ ranking-dependent losses, `unique_passes` narrows those to cases whose matching 
 came from that source, and `recovered_passes_without_source` reveals retrieval interference. Reject
 or narrow a source when its weight or interference outweighs its benefit.
 
+A case passes on the first returned passage that satisfies every expectation. Every `expected_terms`
+entry and at least one alternative from each `expected_term_groups` entry must appear in the passage
+body, because text inherited from ancestor headings is navigation context rather than an answer.
+`expected_heading` must match whole words in the passage's heading hierarchy. Choose terms that only
+a passage answering the question contains.
+
 ## 5. Finish the change
 
 Update source counts and scope descriptions where relevant, then run:
