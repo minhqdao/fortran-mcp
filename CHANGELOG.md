@@ -52,8 +52,10 @@
   stay whole and are always expanded once per directive.
 - Chunk cuts keep a short paragraph that introduces a quotation, list, or table with that block
   instead of leaving the introduction at the end of the previous chunk, so quoted rules and tables
-  retain their subject. The rule moved 67 lead-in paragraphs across 13 sources, moving 82 existing
-  chunk-end boundaries and adding one chunk, with no benchmark pass changes.
+  retain their subject. The rule moves 55 lead-in paragraphs across 12 sources, changing 64
+  existing chunk-end boundaries and adding one chunk, with no benchmark pass changes. Paragraphs
+  that continue the preceding list item, contain list or fence lines, or precede a numbered
+  section title are left in place.
 - Semantic index rebuilds now reuse stored vectors for unchanged embedded passage text even when
   chunk IDs shift with source line coordinates, so coordinate-only churn does not force re-embedding.
 - Fixed broken or unpinned documentation citations for fpm (excluding Sphinx `conf.py` from chunking),

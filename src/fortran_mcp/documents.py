@@ -24,6 +24,9 @@ OUTSIDE_BREAK_MIN_RATIO = 0.6
 # A quote, list, or table separated from the paragraph that introduces it loses its subject.
 LEAD_IN_MAX_CHARS = 300
 DEPENDENT_BLOCK = re.compile(r"^\s*(?:>|[-*+]\s|\d+[.)]\s|\|)")
+NUMBERED_BLOCK = re.compile(r"^\s*\d+[.)]\s")
+# A short numbered line followed by a blank is a section title, not a list item.
+NUMBERED_HEADING_MAX_CHARS = 60
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)(?:\s+#+)?$")
 FENCE_LINE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 ANNOTATION_INFO = re.compile(r"\[\d*\]")
@@ -278,6 +281,13 @@ def _lead_in_start(
     """Return the start of a short lead-in paragraph introducing a dependent block."""
     if layout.before[block_start] is not None or not DEPENDENT_BLOCK.match(lines[block_start]):
         return None
+    block_line = lines[block_start]
+    if (
+        NUMBERED_BLOCK.match(block_line)
+        and len(block_line.strip()) <= NUMBERED_HEADING_MAX_CHARS
+        and (block_start + 1 >= len(lines) or not lines[block_start + 1].strip())
+    ):
+        return None
     lead_start = range_end
     while (
         lead_start > range_start
@@ -294,6 +304,36 @@ def _lead_in_start(
         for position in range(range_start, lead_start)
     ):
         return None
+    # A paragraph containing list, quote, table, or fence lines is part of the preceding
+    # block, not a pure introduction to the block that follows it.
+    if any(
+        DEPENDENT_BLOCK.match(lines[position])
+        or layout.before[position] is not None
+        or layout.after[position] is not None
+        or layout.in_atomic[position]
+        for position in range(lead_start, range_end + 1)
+    ):
+        return None
+    # An indented paragraph that continues the preceding list item (for example the last
+    # paragraph of a `- **dim**` definition) belongs with that item, not with the next one.
+    # Indented leads whose block is at the same depth, such as a quote inside a footnote,
+    # still move: the scan stops at the first top-level non-list line above the lead.
+    lead_indent = len(lines[lead_start]) - len(lines[lead_start].lstrip())
+    block_indent = len(block_line) - len(block_line.lstrip())
+    if lead_indent > 0 and block_indent < lead_indent:
+        position = lead_start - 1
+        while position >= range_start:
+            if not lines[position].strip():
+                position -= 1
+                continue
+            if layout.before[position] is not None:
+                break
+            indent = len(lines[position]) - len(lines[position].lstrip())
+            if indent == 0 and not DEPENDENT_BLOCK.match(lines[position]):
+                break
+            if indent < lead_indent and DEPENDENT_BLOCK.match(lines[position]):
+                return None
+            position -= 1
     return lead_start
 
 

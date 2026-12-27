@@ -411,3 +411,151 @@ def test_rebalanced_split_keeps_lead_in_with_table(tmp_path: Path) -> None:
         for chunk in chunks
     )
     assert not any(chunk.text.rstrip().endswith("*Specific names*:") for chunk in chunks)
+
+
+def test_long_lead_in_stays_with_previous_chunk(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1000 + "."
+    lead = "Lead-in sentence: " + "y" * 340 + "."
+    block = "\n".join(f"- option {index}: " + "z" * 60 for index in range(3))
+    trailing = "Trailing paragraph: " + "t" * 200 + "."
+    raw = f"# Guide\n\n{filler}\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(chunk.text.rstrip().endswith(lead) for chunk in chunks)
+    assert not any(lead in chunk.text and "- option 0" in chunk.text for chunk in chunks)
+
+
+def test_lead_in_occupying_whole_chunk_is_not_moved(tmp_path: Path) -> None:
+    lead = "Short lead-in:"
+    block = "- option: " + "z" * 1580
+    trailing = "Trailing paragraph: " + "t" * 200 + "."
+    raw = f"# Guide\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert len(chunks) > 1
+    assert chunks[0].text.rstrip().endswith(lead)
+    assert "- option" not in chunks[0].text
+    assert chunks[1].text.startswith("- option")
+
+
+def test_lead_in_not_moved_when_block_exceeds_chunk_cap(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1200 + "."
+    lead = "The available options are:"
+    block = "- option: " + "z" * 1570
+    trailing = "Trailing paragraph: " + "t" * 500 + "."
+    raw = f"# Guide\n\n{filler}\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(chunk.text.rstrip().endswith(lead) for chunk in chunks)
+    assert not any(lead in chunk.text and "- option" in chunk.text for chunk in chunks)
+
+
+def test_heading_lead_in_is_not_moved(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1350 + "."
+    block = "- option: " + "z" * 200
+    trailing = "Trailing paragraph: " + "t" * 200 + "."
+    raw = f"# Guide\n\n{filler}\n\n# Result\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(chunk.text.rstrip().endswith("# Result") for chunk in chunks)
+    assert not any("# Result" in chunk.text and "- option" in chunk.text for chunk in chunks)
+
+
+def test_non_colon_lead_in_stays_with_quote(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1350 + "."
+    lead = (
+        "More generally, referring to section 15.4.3.4.5 _Restrictions on generic "
+        "declarations_ of the current standard (see draft, page 316)"
+    )
+    block = "    > Two dummy arguments are distinguishable if they differ in type or kind."
+    trailing = "Trailing paragraph: " + "t" * 200 + "."
+    raw = f"# Guide\n\n{filler}\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(lead in chunk.text and "> Two dummy arguments" in chunk.text for chunk in chunks)
+    assert not any(chunk.text.rstrip().endswith(lead) for chunk in chunks)
+
+
+def test_list_item_tail_stays_with_its_item(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1400 + "."
+    dim = "- **dim**\n  : a value shall be in the range from 1 to n, where n is the rank."
+    tail = "  If not present the total number of elements of the entire array are returned."
+    kind = (
+        "- **kind**\n"
+        "  : An _integer_ initialization expression indicating the kind parameter of the result."
+    )
+    trailing = "Trailing paragraph: " + "t" * 500 + "."
+    raw = f"# Guide\n\n{filler}\n\n{dim}\n\n{tail}\n\n{kind}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any("- **dim**" in chunk.text and "are returned." in chunk.text for chunk in chunks)
+    assert not any("- **kind**" in chunk.text and "are returned." in chunk.text for chunk in chunks)
+
+
+def test_numbered_section_title_is_not_a_list_block(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1440 + "."
+    concluding = (
+        "   The author(s) and publisher(s) do not by this License\n"
+        "   give permission to use their names for publicity purposes."
+    )
+    section = "5. COMBINING DOCUMENTS\n\nYou may combine the Document with other documents."
+    trailing = "Trailing paragraph: " + "t" * 400 + "."
+    raw = f"# Guide\n\n{filler}\n\n{concluding}\n\n{section}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(
+        chunk.text.rstrip().endswith("give permission to use their names for publicity purposes.")
+        for chunk in chunks
+    )
+    assert not any(
+        "5. COMBINING DOCUMENTS" in chunk.text and "The author(s)" in chunk.text for chunk in chunks
+    )
+
+
+def test_fence_example_stays_with_previous_bullet(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1400 + "."
+    first = "- `PRINT` namelist is permitted. This causes an error if `-std=f95` is used."
+    fence = "  ```\n  PROGRAM test_print\n    PRINT mynml\n  END PROGRAM test_print\n  ```"
+    second = "- Expanded namelist reads are permitted. " + "e" * 110
+    trailing = "Trailing paragraph: " + "t" * 500 + "."
+    raw = f"# Guide\n\n{filler}\n\n{first}\n\n{fence}\n\n{second}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any(
+        "`PRINT` namelist is permitted" in chunk.text and "PROGRAM test_print" in chunk.text
+        for chunk in chunks
+    )
+    assert not any(
+        "- Expanded namelist" in chunk.text and "PROGRAM test_print" in chunk.text
+        for chunk in chunks
+    )
+
+
+def test_lead_in_containing_list_lines_is_not_moved(tmp_path: Path) -> None:
+    filler = "Intro paragraph: " + "x" * 1500 + "."
+    lead = "**Options**\n- **first**\n  : one\n- **second**\n  : two"
+    block = "- **third**\n  : three"
+    trailing = "Trailing paragraph: " + "t" * 500 + "."
+    raw = f"# Guide\n\n{filler}\n\n{lead}\n\n{block}\n\n{trailing}\n".encode()
+
+    chunks = _build_chunks(raw, tmp_path)
+
+    _assert_well_formed_chunks(chunks, raw)
+    assert any("**Options**" in chunk.text for chunk in chunks)
+    assert not any("**Options**" in chunk.text and "- **third**" in chunk.text for chunk in chunks)

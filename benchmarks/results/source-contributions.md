@@ -6,9 +6,9 @@ Fortitude, and twelve LFortran-specific questions plus one `compiler="lfortran"`
 Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, fence-balanced
 oversized-fence splits, and lead-in-aware cuts that keep a short introducing paragraph with its
 following quotation, list, or table. The 25-source corpus contains 4,743 chunks, a
-12,472,320-byte installed index, and a 3,930,380-byte
+12,472,320-byte installed index, and a 3,932,584-byte
 compressed core bundle, and passes 175 cases. Baseline hit@10 is 0.972,
-MRR is 0.824, and mean local query latency is 7.04 ms.
+MRR is 0.824, and mean local query latency is 7.44 ms.
 
 The reproducible command is:
 
@@ -32,31 +32,31 @@ the top ten. Latency is the mean with that source omitted and is machine-specifi
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Open | Pinned | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118258 | 274432 | 4 | 0 | 4 | 0 | 0 | 2 | 6.525 |
-| `cmake-4.4.0-fortran-docs` | 117 | 88335 | 233472 | 0 | 6 | 6 | 0 | 1 | 2 | 6.627 |
-| `codee-open-catalog-fortran-subset` | 43 | 35887 | 90112 | 0 | 5 | 5 | 0 | 0 | 1 | 6.623 |
-| `fortitude-0.9.2-reference` | 207 | 163766 | 462848 | 1 | 16 | 17 | 0 | 4 | 5 | 6.437 |
-| `fortran-lang-best-practices` | 42 | 52260 | 114688 | 0 | 1 | 1 | 0 | 0 | 0 | 6.622 |
-| `fortran-lang-build-and-link-guide` | 60 | 84148 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 6.543 |
-| `fortran-lang-floating-point-guide` | 6 | 5667 | 8192 | 0 | 1 | 1 | 0 | 0 | 0 | 6.833 |
-| `fortran-lang-fortran-95-reference` | 86 | 83118 | 200704 | 0 | 1 | 1 | 0 | 0 | 0 | 6.491 |
-| `fortran-lang-intrinsics-reference` | 528 | 497032 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 5.935 |
-| `fortran-lang-object-oriented-programming` | 63 | 77849 | 196608 | 1 | 1 | 2 | 0 | 1 | 0 | 6.542 |
-| `fortran-lang-package-index-additions` | 35 | 48340 | 106496 | 6 | 0 | 6 | 0 | 1 | 1 | 6.598 |
-| `fortran-lang-python-rosetta-stone` | 28 | 32306 | 77824 | 0 | 1 | 1 | 0 | 0 | 0 | 6.632 |
-| `fortran-lang-quickstart` | 51 | 55746 | 131072 | 0 | 2 | 2 | 0 | 0 | 1 | 6.521 |
-| `fpm-0.13.0-docs` | 250 | 163125 | 434176 | 0 | 8 | 11 | 0 | 3 | 3 | 6.371 |
-| `fypp-3.2-manual` | 72 | 68926 | 167936 | 0 | 5 | 5 | 0 | 1 | 2 | 6.551 |
-| `gfortran-16.2.0-manual` | 818 | 726937 | 2265088 | 4 | 7 | 12 | 0 | 4 | 10 | 5.671 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80652 | 204800 | 0 | 5 | 5 | 0 | 0 | 3 | 6.495 |
-| `lfortran-0.71.0-docs` | 68 | 76762 | 167936 | 0 | 12 | 12 | 0 | 0 | 2 | 6.487 |
-| `llvm-flang-23.1.8-docs` | 188 | 202064 | 479232 | 0 | 16 | 17 | 0 | 1 | 3 | 6.382 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157819 | 393216 | 0 | 5 | 5 | 0 | 1 | 1 | 6.500 |
-| `old-fortran-programming-idioms` | 89 | 110193 | 274432 | 2 | 0 | 2 | 0 | 0 | 4 | 6.675 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558273 | 1662976 | 0 | 5 | 6 | 0 | 3 | 5 | 5.903 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192822 | 704512 | 0 | 11 | 12 | 0 | 3 | 2 | 6.247 |
-| `prima-modernization-case-study` | 3 | 4661 | 12288 | 2 | 0 | 2 | 0 | 0 | 1 | 6.607 |
-| `stdlib-0.8.1-docs` | 773 | 595294 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 5.750 |
+| `beliavsky-fortran-packages-list` | 91 | 117596 | 274432 | 4 | 0 | 4 | 0 | 0 | 2 | 6.649 |
+| `cmake-4.4.0-fortran-docs` | 117 | 87239 | 233472 | 0 | 6 | 6 | 0 | 1 | 2 | 6.646 |
+| `codee-open-catalog-fortran-subset` | 43 | 38273 | 90112 | 0 | 5 | 5 | 0 | 0 | 1 | 6.402 |
+| `fortitude-0.9.2-reference` | 207 | 165791 | 462848 | 1 | 16 | 17 | 0 | 4 | 5 | 6.246 |
+| `fortran-lang-best-practices` | 42 | 52286 | 114688 | 0 | 1 | 1 | 0 | 0 | 0 | 6.859 |
+| `fortran-lang-build-and-link-guide` | 60 | 83761 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 6.623 |
+| `fortran-lang-floating-point-guide` | 6 | 8676 | 8192 | 0 | 1 | 1 | 0 | 0 | 0 | 6.658 |
+| `fortran-lang-fortran-95-reference` | 86 | 85326 | 200704 | 0 | 1 | 1 | 0 | 0 | 0 | 6.394 |
+| `fortran-lang-intrinsics-reference` | 528 | 501716 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 5.821 |
+| `fortran-lang-object-oriented-programming` | 63 | 82541 | 196608 | 1 | 1 | 2 | 0 | 1 | 0 | 6.421 |
+| `fortran-lang-package-index-additions` | 35 | 50602 | 106496 | 6 | 0 | 6 | 0 | 1 | 1 | 6.494 |
+| `fortran-lang-python-rosetta-stone` | 28 | 32096 | 77824 | 0 | 1 | 1 | 0 | 0 | 0 | 6.534 |
+| `fortran-lang-quickstart` | 51 | 57904 | 131072 | 0 | 2 | 2 | 0 | 0 | 1 | 6.381 |
+| `fpm-0.13.0-docs` | 250 | 168585 | 434176 | 0 | 8 | 11 | 0 | 3 | 3 | 6.266 |
+| `fypp-3.2-manual` | 72 | 73127 | 167936 | 0 | 5 | 5 | 0 | 1 | 2 | 6.505 |
+| `gfortran-16.2.0-manual` | 818 | 731173 | 2265088 | 4 | 7 | 12 | 0 | 4 | 9 | 5.588 |
+| `gnu-make-4.4.1-build-reference` | 64 | 85341 | 204800 | 0 | 5 | 5 | 0 | 0 | 3 | 6.369 |
+| `lfortran-0.71.0-docs` | 68 | 78716 | 167936 | 0 | 12 | 12 | 0 | 0 | 2 | 6.629 |
+| `llvm-flang-23.1.8-docs` | 188 | 204329 | 479232 | 0 | 16 | 17 | 0 | 0 | 3 | 6.377 |
+| `numpy-2.5.2-f2py-docs` | 148 | 160180 | 393216 | 0 | 5 | 5 | 0 | 1 | 1 | 6.523 |
+| `old-fortran-programming-idioms` | 89 | 114748 | 274432 | 2 | 0 | 2 | 0 | 0 | 5 | 6.337 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558209 | 1662976 | 0 | 5 | 6 | 0 | 3 | 5 | 5.777 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 193431 | 704512 | 0 | 11 | 12 | 0 | 3 | 2 | 6.136 |
+| `prima-modernization-case-study` | 3 | 4634 | 12288 | 2 | 0 | 2 | 0 | 0 | 0 | 6.464 |
+| `stdlib-0.8.1-docs` | 773 | 597372 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 5.708 |
 
 ## Unique cases
 
@@ -442,9 +442,11 @@ declarations" lead-in sat at the end of the previous chunk, leaving the quote wi
 "generic" or "interface". Lead-in-aware cuts now keep that paragraph with the quote: its chunk
 appears at positions 10, 2, and 4 in the lexical, semantic, and hybrid `top_chunk_ids` lists for
 `language-generic-distinguishability` (it was absent from all three before). Case passes are
-unchanged, with the hybrid case's passing rank moving from 5 to 6. The chunker moved 67 lead-in
-paragraphs across 13 sources, moving 82 existing chunk-end boundaries and adding one chunk (4,742
-to 4,743), without losing any nonblank source line. Lexical hit rates are unchanged, with one
+unchanged, with the hybrid case's passing rank moving from 5 to 6. The chunker moves 55 lead-in
+paragraphs across 12 sources, changing 64 existing chunk-end boundaries and adding one chunk
+(4,742 to 4,743), without losing any nonblank source line. Paragraphs that continue the preceding
+list item, contain list or fence lines, or precede a numbered section title stay in place. Lexical
+hit rates are unchanged, with one
 still-passing case moving from rank 7 to 8; semantic hit@1 rises 0.622 to 0.633 and hybrid hit@1
 0.728 to 0.733, both from rank changes on still-passing cases.
 
