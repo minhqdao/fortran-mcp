@@ -136,10 +136,12 @@ def _rank(case: BenchmarkCase, results: tuple[SearchResult, ...]) -> int | None:
             result.source_id == case.expected_source and result.path == case.expected_path
         )
         # Inherited headings are navigation context, so terms must appear in the passage body.
-        body = result.text.casefold()
-        terms_match = all(term.casefold() in body for term in case.expected_terms)
+        # Collapse whitespace so terms match prose wrapped across source lines.
+        body = " ".join(result.text.casefold().split())
+        terms_match = all(" ".join(term.casefold().split()) in body for term in case.expected_terms)
         groups_match = all(
-            any(term.casefold() in body for term in group) for group in case.expected_term_groups
+            any(" ".join(term.casefold().split()) in body for term in group)
+            for group in case.expected_term_groups
         )
         if location_matches and heading_matches and terms_match and groups_match:
             return rank

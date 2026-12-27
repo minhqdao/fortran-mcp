@@ -7,7 +7,7 @@ Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizin
 oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
 12,468,224-byte installed index, and a 3,929,399-byte
 compressed core bundle, and passes 171 cases. Baseline hit@10 is 0.972,
-MRR is 0.810, and mean local query latency is 7.44 ms.
+MRR is 0.821, and mean local query latency is 7.51 ms.
 
 The reproducible command is:
 
@@ -29,31 +29,31 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.225 |
-| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.277 |
-| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.350 |
-| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 16 | 16 | 0 | 3 | 6 | 7.156 |
-| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.355 |
-| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.343 |
-| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.462 |
-| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 1 | 7.407 |
-| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.739 |
-| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 0 | 2 | 1 | 7.359 |
-| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.466 |
-| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.252 |
-| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.338 |
-| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.095 |
-| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.196 |
-| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 8 | 9 | 0 | 4 | 11 | 6.340 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.231 |
-| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.255 |
-| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 18 | 19 | 0 | 1 | 4 | 7.096 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.146 |
-| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.194 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.569 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.944 |
-| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.454 |
-| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.502 |
+| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.295 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.435 |
+| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.388 |
+| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 17 | 17 | 0 | 3 | 6 | 7.191 |
+| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.378 |
+| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.402 |
+| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.402 |
+| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 0 | 7.348 |
+| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.805 |
+| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 2 | 2 | 0 | 2 | 0 | 7.361 |
+| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.392 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.360 |
+| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.378 |
+| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.271 |
+| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.357 |
+| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 10 | 11 | 0 | 4 | 9 | 6.526 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.369 |
+| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.391 |
+| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 16 | 17 | 0 | 1 | 4 | 7.182 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.245 |
+| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.574 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.725 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 7.115 |
+| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.515 |
+| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.636 |
 
 ## Unique cases
 
@@ -91,7 +91,8 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `fortitude-rule-index-message`,
   `fortitude-star-kind`,
   `fortitude-target-standard`,
-  `fortitude-trailing-backslash`
+  `fortitude-trailing-backslash`,
+  `legacy-common-block-module`
 - `fortran-lang-best-practices`: `fortran-lang-allocatable-practice`
 - `fortran-lang-build-and-link-guide`: `fortran-lang-link-objects`
 - `fortran-lang-floating-point-guide`: `fortran-lang-floating-tolerance`
@@ -99,7 +100,8 @@ ten. Latency is the mean with that source omitted and is machine-specific.
 - `fortran-lang-intrinsics-reference`: `fortran-lang-intrinsic-c-pointer`,
   `fortran-lang-intrinsics-source-filter`,
   `fortran-lang-move-alloc`
-- `fortran-lang-object-oriented-programming`: `fortran-lang-type-extension`
+- `fortran-lang-object-oriented-programming`: `fortran-lang-type-extension`,
+  `language-generic-distinguishability`
 - `fortran-lang-package-index-additions`: `ecosystem-automatic-differentiation-tool`,
   `ecosystem-design-patterns`,
   `ecosystem-netcdf-interface`,
@@ -130,6 +132,8 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `gfortran-dec-structures`,
   `gfortran-preprocessor-include`,
   `gfortran-source-filter`,
+  `language-coarray-events`,
+  `language-coarray-teams`,
   `legacy-dec-structure-derived-type`
 - `gnu-make-4.4.1-build-reference`: `gnu-make-automatic-variables`,
   `gnu-make-disable-parallel`,
@@ -163,9 +167,7 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `flang-standard-violations`,
   `flang-standards-support`,
   `flang-unsigned-type`,
-  `flang-unsupported-extensions`,
-  `language-coarray-teams`,
-  `language-generic-distinguishability`
+  `flang-unsupported-extensions`
 - `numpy-2.5.2-f2py-docs`: `f2py-array-copy`,
   `f2py-callback`,
   `f2py-meson-build`,
@@ -414,3 +416,25 @@ submodule explanation (rank 1 to 2) and `language-coarray-events` from rank 1 to
 source, and three rank cells move by one (Fortitude worse 2 to 3, object-oriented programming worse
 3 to 2, gfortran better 10 to 11). `language-coarray-events` still passes on passages that only
 list function names, a weakness in its expectation rather than in the scorer.
+
+Five expectations were tightened on 2026-12-27 after a review showed loose terms letting weaker
+passages pass. `legacy-common-block-module` required only "common" and "module", so semantic search
+passed on f2py's page about wrapping COMMON blocks for Python; it now also requires a word marking
+the feature obsolete and passes on Fortitude's COMMON-block rule on all three providers.
+`language-coarray-events` passed on link lists once headings stopped counting; it now requires the
+event variable and passes on gfortran's event notes. `legacy-incremental-migration` required the
+bare word "test" plus one smallness word; it now also requires "moderniz" or "refactor". Two
+language cases the Flang note had already called loose were retargeted.
+`language-generic-distinguishability` now requires "resolution", which excludes Flang's passage
+calling the rules inadequate and lands on Fortran-lang's statement that polymorphic arguments
+related by inheritance cannot be distinguished. `language-coarray-teams` now requires creation or
+activation wording, which excludes Flang's Fortran 2018 status table and lands on gfortran's team
+notes; no single passage explains both operations, so the case accepts either. Lexical
+passes stay 171 with hit@1 0.733 to 0.750 and MRR 0.8101 to 0.8210; semantic passes
+move 164 to 163 (hit@1 0.631 to 0.619, MRR 0.7270 to 0.7195) because the distinguishability answer
+is outside its top ten; hybrid passes stay 172 with hit@1 0.716 to 0.722 and MRR 0.7894 to 0.7924.
+Unique lexical passes move to the sources that answer the questions: Flang 18 to 16, gfortran 8 to
+10, Fortitude 16 to 17, and Fortran-lang object-oriented programming 1 to 2; the other 21 sources
+are unchanged. A more direct statement of the distinguishability rule exists in the same source
+(`performance_and_ease_of_use/index.md`, lines 321-329), but no provider ranks it in the top ten for
+this question, which is a retrieval gap rather than an expectation problem.

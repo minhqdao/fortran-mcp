@@ -20,7 +20,7 @@ id = "language-generic-distinguishability"
 category = "paraphrase"
 query = "When are two specific Fortran procedures distinguishable in the same generic interface?"
 expected_terms = ["generic"]
-expected_term_groups = [["distinguishable", "distinguish", "resolution"], ["specific procedure", "specific procedures"]]
+expected_term_groups = [["resolution"], ["distinguishable", "distinguish"], ["specific procedure", "specific procedures"]]
 answer_authority = "normative"
 
 [[cases]]
@@ -51,15 +51,15 @@ id = "language-coarray-teams"
 category = "paraphrase"
 query = "How do FORM TEAM and CHANGE TEAM create and enter a Fortran coarray team?"
 expected_terms = ["team"]
-expected_term_groups = [["form team", "form_team"], ["change team", "change_team"]]
+expected_term_groups = [["form team", "form_team", "change team", "change_team"], ["activ", "creat"]]
 answer_authority = "normative"
 
 [[cases]]
 id = "language-coarray-events"
 category = "paraphrase"
 query = "How do EVENT POST and EVENT WAIT synchronize Fortran images?"
-expected_terms = ["event"]
-expected_term_groups = [["event post", "event_post"], ["event wait", "event_wait"], ["image", "images"]]
+expected_terms = ["event", "event variable"]
+expected_term_groups = [["event post", "event_post", "event_wait", "event wait"], ["image", "images"]]
 answer_authority = "normative"
 
 [[cases]]
@@ -104,7 +104,8 @@ expected_term_groups = [["convert", "conversion", "reformat"]]
 id = "legacy-common-block-module"
 category = "migration"
 query = "How do I replace a COMMON block shared by several files with a modern Fortran module?"
-expected_terms = ["common", "module"]
+expected_terms = ["common"]
+expected_term_groups = [["obsolescent", "obsolete", "deprecated"], ["module", "modules"]]
 
 [[cases]]
 id = "legacy-block-data-module"
@@ -182,7 +183,7 @@ id = "legacy-incremental-migration"
 category = "migration"
 query = "How should a large legacy Fortran program be modernized incrementally without a rewrite?"
 expected_terms = ["test"]
-expected_term_groups = [["small change", "tiny modification", "incremental"]]
+expected_term_groups = [["small change", "tiny modification", "incremental"], ["moderniz", "refactor"]]
 
 [[cases]]
 id = "legacy-unformatted-io-compatibility"

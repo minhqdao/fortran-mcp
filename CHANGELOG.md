@@ -26,6 +26,15 @@
   from ancestor headings no longer counts, and an expected heading must match whole words rather than
   a fragment of a longer heading. No reviewed pass changes; three rank entries move off passages
   that satisfied an expectation only through a heading.
+- Expected terms and term groups now match across line wraps because passage whitespace is
+  normalized before matching; no checked-in result changes.
+- Tightened five benchmark expectations that let weaker passages pass: the COMMON-block migration
+  question now requires wording that marks the feature obsolete instead of matching f2py's Python
+  wrapper page, the coarray event and team questions require the notes that explain the mechanism
+  instead of link lists and a compiler status table, and the incremental-migration and generic
+  distinguishability questions require terms found only in passages that answer them. Lexical and
+  hybrid pass counts are unchanged with better ranks; semantic loses one pass that rested on a
+  passage calling the standard's rules inadequate.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

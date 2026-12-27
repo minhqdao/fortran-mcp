@@ -158,6 +158,30 @@ def test_benchmark_matches_expected_heading_as_whole_words() -> None:
     assert report.results[0].rank == 2
 
 
+def test_benchmark_matches_multiword_terms_across_line_wraps() -> None:
+    suite = BenchmarkSuite(
+        schema_version=1,
+        cases=(
+            BenchmarkCase(
+                id="distinguish",
+                category="paraphrase",
+                query="distinguish",
+                expected_terms=("specific procedure",),
+                expected_term_groups=(("compile-time resolution",),),
+            ),
+        ),
+    )
+    wrapped = _result(
+        "wrapped.md",
+        text="a specific\nprocedure for compile-time\nresolution",
+    )
+    provider = FakeProvider({"distinguish": (wrapped,)})
+
+    report = run_benchmark(suite, provider)
+
+    assert report.results[0].rank == 1
+
+
 def test_reviewed_benchmark_suite_is_valid() -> None:
     suite = load_suite(Path(__file__).parents[1] / "benchmarks" / "retrieval.toml")
 

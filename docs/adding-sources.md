@@ -63,8 +63,9 @@ or narrow a source when its weight or interference outweighs its benefit.
 A case passes on the first returned passage that satisfies every expectation. Every `expected_terms`
 entry and at least one alternative from each `expected_term_groups` entry must appear in the passage
 body, because text inherited from ancestor headings is navigation context rather than an answer.
-`expected_heading` must match whole words in the passage's heading hierarchy. Choose terms that only
-a passage answering the question contains.
+Line breaks and repeated whitespace are normalized before terms are matched, so a multi-word term
+matches prose wrapped across source lines. `expected_heading` must match whole words in the
+passage's heading hierarchy. Choose terms that only a passage answering the question contains.
 
 ## 5. Finish the change
 
