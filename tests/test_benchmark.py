@@ -201,6 +201,18 @@ def test_reviewed_benchmark_suite_is_valid() -> None:
     # Discovery questions accept any valid package, so no list is chosen in advance.
     assert not any(case.expected_source or case.expected_heading for case in ecosystem_cases)
     assert all(case.expected_term_groups for case in ecosystem_cases)
+    # The contribution report counts a case as pinned only when it names its source, so a filter
+    # without one would be misclassified as open.
+    assert all(
+        case.expected_source is not None
+        for case in suite.cases
+        if (
+            case.source_filter
+            or case.compiler_filter
+            or case.source_version_filter
+            or case.fortran_version_filter
+        )
+    )
 
 
 def test_checked_in_benchmark_reports_match_reviewed_suite() -> None:

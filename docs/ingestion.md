@@ -208,9 +208,9 @@ uv run fortran-mcp-contributions --data-dir data \
   --output benchmarks/results/source-contributions.json
 ```
 
-It records unique passes, regressions, vector and byte costs, and latency for the
-baseline and each omitted source. The concise reviewed result lives in
-`benchmarks/results/source-contributions.md`.
+It records unique passes, split into source-neutral and source-pinned cases, regressions, vector
+and byte costs, and latency for the baseline and each omitted source. The concise reviewed result
+lives in `benchmarks/results/source-contributions.md`.
 
 To build and evaluate the optional local semantic index:
 

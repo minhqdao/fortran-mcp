@@ -61,10 +61,11 @@ came from that source, and `recovered_passes_without_source` reveals retrieval i
 or narrow a source when its weight or interference outweighs its benefit.
 
 A case that pins `expected_source` can only be answered by that source, so it counts as a unique
-pass by construction. Only source-neutral cases show whether another source could answer instead.
-Keep discovery questions about overlapping sources source-neutral, name no package in the query,
-and list every valid answer in `expected_term_groups`, qualifying package names that are also
-ordinary words with their repository.
+pass by construction. `open_unique_passes` narrows the unique passes to source-neutral cases, the
+ones that show whether another source could answer instead; the reviewed summary shows the two
+counts as `Open` and `Pinned`. Keep discovery questions about overlapping sources source-neutral,
+name no package in the query, and list every valid answer in `expected_term_groups`, qualifying
+package names that are also ordinary words with their repository.
 
 A case passes on the first returned passage that satisfies every expectation. Every `expected_terms`
 entry and at least one alternative from each `expected_term_groups` entry must appear in the passage

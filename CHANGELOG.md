@@ -41,6 +41,10 @@
   question is split into FORM TEAM and CHANGE TEAM because no passage explains both. The package
   lists' unique passes now show what each list alone contributes (Beliavsky 8 to 4, package-index
   additions 7 to 6), and eight needs are answerable by either list or by fpm's own documentation.
+- The source contribution report now splits each source's unique passes into source-neutral and
+  source-pinned cases (`open_unique_passes` in the JSON, `Open` and `Pinned` columns in the reviewed
+  summary), because a case that names its expected source is unique by construction. Of 154 unique
+  lexical passes, 20 are source-neutral and spread across seven sources.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

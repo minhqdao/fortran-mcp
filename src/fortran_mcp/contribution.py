@@ -25,6 +25,7 @@ class SourceContribution(StrictModel):
     installed_index_bytes: int
     compressed_core_bytes: int
     unique_passes: tuple[str, ...]
+    open_unique_passes: tuple[str, ...]
     passes_lost_without_source: tuple[str, ...]
     recovered_passes_without_source: tuple[str, ...]
     rank_regressions_without_source: int
@@ -86,6 +87,21 @@ def _compare_reports(
     return passes_lost, recovered, regressions, improvements
 
 
+def _unique_passes(
+    lost: Sequence[str],
+    winning_sources: dict[str, str],
+    source_id: str,
+    open_cases: set[str],
+) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Narrow losses to the cases this source answered, and flag the source-neutral ones.
+
+    A case that pins ``expected_source`` can only be answered by that source, so it is unique by
+    construction; only the remaining open cases show whether another source could answer instead.
+    """
+    unique = tuple(case_id for case_id in lost if winning_sources.get(case_id) == source_id)
+    return unique, tuple(case_id for case_id in unique if case_id in open_cases)
+
+
 def _link_chunks(paths: Sequence[Path], destination: Path, excluded: str | None = None) -> int:
     destination.mkdir(parents=True)
     count = 0
@@ -138,6 +154,7 @@ def analyze_contributions(
         baseline_core_bytes = baseline_bundle.stat().st_size
 
         contributions: list[SourceContribution] = []
+        open_cases = {case.id for case in suite.cases if case.expected_source is None}
         for chunk_path in chunk_paths:
             source_id = chunk_path.stem
             omitted_dir = workspace / source_id
@@ -154,7 +171,7 @@ def analyze_contributions(
                 data_version="contribution-analysis",
             )
             lost, recovered, regressions, improvements = _compare_reports(baseline, omitted)
-            unique = tuple(case_id for case_id in lost if winning_sources.get(case_id) == source_id)
+            unique, open_unique = _unique_passes(lost, winning_sources, source_id, open_cases)
             chunks = total_chunks - remaining_chunks
             contributions.append(
                 SourceContribution(
@@ -165,6 +182,7 @@ def analyze_contributions(
                     installed_index_bytes=baseline_index_bytes - omitted_index.stat().st_size,
                     compressed_core_bytes=baseline_core_bytes - omitted_bundle.stat().st_size,
                     unique_passes=unique,
+                    open_unique_passes=open_unique,
                     passes_lost_without_source=lost,
                     recovered_passes_without_source=recovered,
                     rank_regressions_without_source=regressions,

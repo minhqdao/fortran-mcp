@@ -7,7 +7,7 @@ Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizin
 oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
 12,468,224-byte installed index, and a 3,929,399-byte
 compressed core bundle, and passes 175 cases. Baseline hit@10 is 0.972,
-MRR is 0.824, and mean local query latency is 7.53 ms.
+MRR is 0.824, and mean local query latency is 7.85 ms.
 
 The reproducible command is:
 
@@ -22,40 +22,40 @@ table rows and unique-case lists are checked against the JSON by `tests/test_con
 
 `Core bytes` is the deterministic compressed core-bundle reduction when the source and its license
 notice are omitted. `Index bytes` is the installed SQLite reduction. One semantic vector is stored
-per chunk. `Unique` counts cases lost on omission whose matching baseline passage came from that
-source. A case that pins `expected_source` can only be answered by that source, so such cases count
-as unique by construction; only source-neutral cases show whether another source could answer
-instead. `Lost` also includes indirect cutoff/ranking losses. `Recovered` counts previously failing
-cases that pass without the source. Rank changes count cases that still pass but move within the top
-ten. Latency is the mean with that source omitted and is machine-specific.
+per chunk. `Open` counts source-neutral cases lost on omission whose matching baseline passage came
+from that source. `Pinned` counts such cases that name `expected_source`; only that source can
+answer them, so they are unique by construction. Only open cases show whether another source could
+answer instead. `Lost` also includes indirect cutoff/ranking losses. `Recovered` counts previously
+failing cases that pass without the source. Rank changes count cases that still pass but move within
+the top ten. Latency is the mean with that source omitted and is machine-specific.
 
-| Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 4 | 4 | 0 | 1 | 2 | 7.268 |
-| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 2 | 2 | 7.141 |
-| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.252 |
-| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 17 | 17 | 0 | 4 | 5 | 7.030 |
-| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.201 |
-| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 2 | 2 | 7.246 |
-| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.575 |
-| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 0 | 7.208 |
-| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 6 | 6.594 |
-| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 2 | 2 | 0 | 2 | 0 | 7.476 |
-| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 6 | 6 | 0 | 2 | 1 | 7.224 |
-| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.995 |
-| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 8.981 |
-| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 3 | 3 | 7.094 |
-| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 1 | 7.054 |
-| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 11 | 12 | 0 | 4 | 9 | 5.983 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 2 | 6.819 |
-| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.087 |
-| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 16 | 17 | 0 | 1 | 3 | 6.715 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 2 | 1 | 6.753 |
-| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 4 | 6.725 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 3 | 5 | 6.425 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.753 |
-| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.182 |
-| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.046 |
+| Source | Chunks/vectors | Core bytes | Index bytes | Open | Pinned | Lost | Recovered | Rank worse | Rank better | Omitted ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 4 | 0 | 4 | 0 | 1 | 2 | 7.287 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 0 | 6 | 6 | 0 | 2 | 2 | 7.946 |
+| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 0 | 5 | 5 | 0 | 1 | 1 | 7.980 |
+| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 1 | 16 | 17 | 0 | 4 | 5 | 8.917 |
+| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 0 | 1 | 1 | 0 | 1 | 0 | 9.371 |
+| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 8.232 |
+| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 0 | 1 | 1 | 0 | 0 | 0 | 7.470 |
+| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 0 | 1 | 1 | 0 | 1 | 0 | 7.458 |
+| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 6.713 |
+| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 1 | 1 | 2 | 0 | 2 | 0 | 7.237 |
+| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 6 | 0 | 6 | 0 | 2 | 1 | 7.167 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 0 | 1 | 1 | 0 | 0 | 0 | 7.353 |
+| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 0 | 2 | 2 | 0 | 0 | 0 | 7.274 |
+| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 0 | 8 | 11 | 0 | 3 | 3 | 7.413 |
+| `fypp-3.2-manual` | 72 | 71107 | 167936 | 0 | 5 | 5 | 0 | 0 | 1 | 7.699 |
+| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 4 | 7 | 12 | 0 | 4 | 9 | 7.117 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 0 | 5 | 5 | 0 | 0 | 2 | 7.226 |
+| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 0 | 12 | 12 | 0 | 0 | 1 | 7.194 |
+| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 0 | 16 | 17 | 0 | 1 | 3 | 7.630 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 0 | 5 | 5 | 0 | 2 | 1 | 7.481 |
+| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 0 | 2 | 0 | 0 | 4 | 7.358 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 0 | 5 | 6 | 0 | 3 | 5 | 8.131 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 0 | 11 | 12 | 0 | 4 | 2 | 8.496 |
+| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 0 | 2 | 0 | 0 | 0 | 8.263 |
+| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 8.109 |
 
 ## Unique cases
 
@@ -222,7 +222,9 @@ record measurements taken when each source was added or reworked.
 Keep all 25 sources in the first core. Every source owns at least one matching benchmark answer,
 and most own several. Small sources such as the floating-point guide and PRIMA case study deliver a
 unique pass for negligible byte cost. The two largest installed-index contributors, gfortran and
-stdlib, also supply broad unique coverage.
+stdlib, also supply broad unique coverage. Read `Open` as the evidence that survives competition:
+seven sources carry all twenty open unique passes; for the other eighteen, every unique pass comes
+from a pinned case, which suits a library's own reference but leaves replaceability untested there.
 
 `llvm-flang-23.1.8-docs` was added to close a compiler-specific gap: `compiler="flang"` previously
 returned only untagged general docs. Its 19 stored Markdown files were narrowed to 14 chunked files
@@ -460,3 +462,13 @@ question from 7 to 2, and the formatter question from 5 to 1, while the new imag
 lands at rank 2. The coarray team question was split into FORM TEAM and CHANGE TEAM because no
 passage explains both; both pass on all three providers, and gfortran is unique for each (10 unique
 passes after the earlier tightening, 11 with the split).
+
+The `Unique` column was split into `Open` and `Pinned` on 2026-12-27 so that the by-construction
+part of the count is visible for every source. The JSON report gains `open_unique_passes`; no
+retrieval measurement changed. Of the 154 unique lexical passes, 134 are cases that name
+`expected_source` and 20 are source-neutral. The twenty sit in seven sources: package-index
+additions 6, gfortran 4, Beliavsky 4, the old idioms 2, the PRIMA case study 2, Fortitude 1, and
+object-oriented programming 1. The other eighteen sources answer no source-neutral question alone.
+That is expected for a library's own reference, where questions are naturally about that library,
+but it means the suite does not test whether another source could replace them; open questions are
+worth adding where sources overlap, as the ecosystem, language, and migration questions already do.
