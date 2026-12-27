@@ -47,11 +47,19 @@ expected_term_groups = [["independent", "independence", "restriction", "dependen
 answer_authority = "normative"
 
 [[cases]]
-id = "language-coarray-teams"
+id = "language-coarray-form-team"
 category = "paraphrase"
-query = "How do FORM TEAM and CHANGE TEAM create and enter a Fortran coarray team?"
+query = "How does FORM TEAM create a new coarray team?"
 expected_terms = ["team"]
-expected_term_groups = [["form team", "form_team", "change team", "change_team"], ["activ", "creat"]]
+expected_term_groups = [["form team", "form_team"], ["creat", "team_id"]]
+answer_authority = "normative"
+
+[[cases]]
+id = "language-coarray-change-team"
+category = "paraphrase"
+query = "What does the CHANGE TEAM construct do in Fortran?"
+expected_terms = ["team"]
+expected_term_groups = [["change team", "change_team"], ["formed", "epoch"]]
 answer_authority = "normative"
 
 [[cases]]
@@ -958,140 +966,117 @@ expected_source = "fypp-3.2-manual"
 expected_path = "manual/fypp.rst"
 expected_heading = "Line numbering markers"
 
+# Ecosystem discovery questions are source-neutral: every package that answers the question is an
+# accepted term and no source is pinned, so a directory's unique passes are earned by listing
+# something the rest of the corpus does not. Ambiguous package names are qualified by repository.
+
 [[cases]]
 id = "ecosystem-json-parser"
 category = "paraphrase"
-query = "Which Fortran JSON parser library provides rojff?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "File I/O"
-expected_terms = ["rojff"]
+query = "Which Fortran library parses JSON files?"
+expected_term_groups = [["json-fortran", "rojff", "FortJSON"]]
 
 [[cases]]
 id = "ecosystem-command-line-parser"
 category = "paraphrase"
-query = "Which Fortran library parses command-line arguments from a prototype string?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "General Purpose"
-expected_terms = ["M_CLI2"]
+query = "Which Fortran library parses command-line arguments?"
+expected_term_groups = [["M_CLI2", "M_CLI", "FLAP", "argparse-f", "M_kracken95", "paramcard", "general-purpose-fortran"]]
 
 [[cases]]
 id = "ecosystem-automatic-differentiation"
 category = "paraphrase"
 query = "Which Fortran automatic differentiation package computes gradients and Jacobians?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Automatic Differentiation"
-expected_terms = ["forwarddiff"]
+expected_term_groups = [["forwarddiff", "nicholaswogan/Differentia", "AD_dnSVM", "Auto-Diff", "diffstruc", "EnzymeAD/Enzyme"]]
 
 [[cases]]
 id = "ecosystem-date-time"
 category = "paraphrase"
 query = "Which Fortran package provides date and time manipulation?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Dates and Times"
-expected_terms = ["datetime-fortran"]
+expected_term_groups = [["datetime-fortran", "patti-favaron/datetime", "urbanjost/M_time", "0382/time-f", "general-purpose-fortran"]]
 
 [[cases]]
 id = "ecosystem-ode-solver"
 category = "paraphrase"
 query = "Which modern object-oriented Fortran library integrates differential equations?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Ordinary Differential Equations"
-expected_terms = ["FLINT"]
+expected_term_groups = [["FLINT", "diffeq", "FATODE", "ddeabm", "dop853", "dvode", "FOODIE", "rklib", "nicholaswogan/odepack"]]
 
 [[cases]]
 id = "ecosystem-sqlite-bindings"
 category = "paraphrase"
 query = "Which Fortran package provides SQLite 3 interface bindings?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Databases"
-expected_terms = ["fortran-sqlite3"]
+expected_term_groups = [["fortran-sqlite3", "sqliteff"]]
 
 [[cases]]
 id = "ecosystem-matplotlib-plotting"
 category = "paraphrase"
 query = "Which package generates plots from Fortran using matplotlib pyplot?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Graphics, Plotting, and User Interfaces"
-expected_terms = ["pyplot-fortran"]
+expected_term_groups = [["pyplot-fortran", "fdata2pyplot"]]
 
 [[cases]]
 id = "ecosystem-unit-testing"
 category = "paraphrase"
 query = "Which lightweight standard Fortran unit testing framework can I use?"
-expected_source = "beliavsky-fortran-packages-list"
-expected_path = "manual/README.md"
-expected_heading = "Unit Testing"
-expected_terms = ["test-drive"]
+expected_term_groups = [["test-drive", "fytest", "julienne", "ForUnitTest", "pFUnit", "everythingfunctional/vegetables", "fortyxima"]]
 
 [[cases]]
 id = "ecosystem-yaml-parser"
 category = "paraphrase"
 query = "Which Fortran library parses YAML files?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Libraries"
-expected_terms = ["yaFyaml"]
+expected_term_groups = [["yaFyaml"]]
 
 [[cases]]
 id = "ecosystem-pytorch-interface"
 category = "paraphrase"
 query = "Which library interfaces Fortran with PyTorch?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Interfaces"
-expected_terms = ["FTorch"]
+expected_term_groups = [["FTorch", "TorchFort"]]
 
 [[cases]]
 id = "ecosystem-parquet-io"
 category = "paraphrase"
 query = "Which Fortran library reads and writes Apache Parquet files?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Io"
-expected_terms = ["parquet-fortran"]
+expected_term_groups = [["parquet-fortran"]]
 
 [[cases]]
 id = "ecosystem-source-formatter"
 category = "paraphrase"
-query = "Which fast configurable Fortran formatter supports Fypp Doxygen OpenACC and OpenMP?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Programming"
-expected_terms = ["ffmt"]
+query = "Which Fortran source code formatter can I use?"
+expected_term_groups = [["ffmt", "fprettify", "findent"]]
 
 [[cases]]
 id = "ecosystem-netcdf-interface"
 category = "paraphrase"
 query = "Which package supplies Fortran interfaces for the netCDF C library?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Io"
-expected_terms = ["netCDF-Fortran"]
+expected_term_groups = [["netCDF-Fortran", "nc4fortran", "alex-robinson/ncio", "Self-Baked-Fortran-NetCDF-Library"]]
 
 [[cases]]
 id = "ecosystem-automatic-differentiation-tool"
 category = "paraphrase"
 query = "Which source transformation tool does automatic differentiation of Fortran and C?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Programming"
-expected_terms = ["Tapenade"]
+expected_term_groups = [["Tapenade"]]
 
 [[cases]]
 id = "ecosystem-design-patterns"
 category = "paraphrase"
 query = "Where can I find popular design patterns implemented in Fortran?"
-expected_source = "fortran-lang-package-index-additions"
-expected_path = "manual/data/package_index.yml"
-expected_heading = "Examples"
-expected_terms = ["Fortran patterns"]
+expected_term_groups = [["Fortran patterns", "FortranPatterns"]]
+
+[[cases]]
+id = "ecosystem-gnuplot-plotting"
+category = "paraphrase"
+query = "Which Fortran library plots data through Gnuplot?"
+expected_term_groups = [["fplot", "ogpf"]]
+
+[[cases]]
+id = "ecosystem-toml-parser"
+category = "paraphrase"
+query = "Which Fortran library parses TOML files?"
+expected_term_groups = [["toml-f/toml-f"]]
+
+[[cases]]
+id = "ecosystem-image-io"
+category = "paraphrase"
+query = "Which Fortran library reads and writes image files such as PNG and JPEG?"
+expected_term_groups = [["fortran_stb_image", "ForImage", "M_pixel"]]
 
 [[cases]]
 id = "flang-extensions-default"

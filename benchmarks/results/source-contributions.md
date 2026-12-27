@@ -1,13 +1,13 @@
 # Source contribution report
 
-Measured 2026-12-27 against the 186-case lexical suite, including sixteen LLVM Flang, sixteen
+Measured 2026-12-27 against the 190-case lexical suite, including sixteen LLVM Flang, sixteen
 Fortitude, and twelve LFortran-specific questions plus one `compiler="lfortran"` filter canary,
-and 23 stdlib cases.
+23 stdlib cases, and 18 source-neutral ecosystem discovery questions.
 Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, and fence-balanced
 oversized-fence splits. The 25-source corpus contains 4,742 chunks, a
 12,468,224-byte installed index, and a 3,929,399-byte
-compressed core bundle, and passes 171 cases. Baseline hit@10 is 0.972,
-MRR is 0.821, and mean local query latency is 7.51 ms.
+compressed core bundle, and passes 175 cases. Baseline hit@10 is 0.972,
+MRR is 0.824, and mean local query latency is 7.53 ms.
 
 The reproducible command is:
 
@@ -23,48 +23,46 @@ table rows and unique-case lists are checked against the JSON by `tests/test_con
 `Core bytes` is the deterministic compressed core-bundle reduction when the source and its license
 notice are omitted. `Index bytes` is the installed SQLite reduction. One semantic vector is stored
 per chunk. `Unique` counts cases lost on omission whose matching baseline passage came from that
-source. `Lost` also includes indirect cutoff/ranking losses. `Recovered` counts previously failing
+source. A case that pins `expected_source` can only be answered by that source, so such cases count
+as unique by construction; only source-neutral cases show whether another source could answer
+instead. `Lost` also includes indirect cutoff/ranking losses. `Recovered` counts previously failing
 cases that pass without the source. Rank changes count cases that still pass but move within the top
 ten. Latency is the mean with that source omitted and is machine-specific.
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Unique | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 8 | 8 | 0 | 1 | 2 | 7.295 |
-| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 3 | 2 | 7.435 |
-| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.388 |
-| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 17 | 17 | 0 | 3 | 6 | 7.191 |
-| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.378 |
-| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 3 | 2 | 7.402 |
-| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.402 |
-| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 0 | 7.348 |
-| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 7 | 6.805 |
-| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 2 | 2 | 0 | 2 | 0 | 7.361 |
-| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 7 | 7 | 0 | 2 | 3 | 7.392 |
-| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.360 |
-| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 7.378 |
-| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 4 | 3 | 7.271 |
-| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 2 | 7.357 |
-| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 10 | 11 | 0 | 4 | 9 | 6.526 |
-| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 1 | 7.369 |
-| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.391 |
-| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 16 | 17 | 0 | 1 | 4 | 7.182 |
-| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 3 | 1 | 7.245 |
-| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 3 | 7.574 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 2 | 5 | 6.725 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 7.115 |
-| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.515 |
-| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.636 |
+| `beliavsky-fortran-packages-list` | 91 | 118039 | 274432 | 4 | 4 | 0 | 1 | 2 | 7.268 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85560 | 233472 | 6 | 6 | 0 | 2 | 2 | 7.141 |
+| `codee-open-catalog-fortran-subset` | 43 | 38017 | 94208 | 5 | 5 | 0 | 1 | 1 | 7.252 |
+| `fortitude-0.9.2-reference` | 207 | 163878 | 466944 | 17 | 17 | 0 | 4 | 5 | 7.030 |
+| `fortran-lang-best-practices` | 42 | 50098 | 114688 | 1 | 1 | 0 | 1 | 0 | 7.201 |
+| `fortran-lang-build-and-link-guide` | 60 | 84159 | 200704 | 1 | 1 | 0 | 2 | 2 | 7.246 |
+| `fortran-lang-floating-point-guide` | 6 | 6602 | 12288 | 1 | 1 | 0 | 0 | 0 | 7.575 |
+| `fortran-lang-fortran-95-reference` | 86 | 83312 | 200704 | 1 | 1 | 0 | 1 | 0 | 7.208 |
+| `fortran-lang-intrinsics-reference` | 528 | 500430 | 1540096 | 3 | 3 | 0 | 3 | 6 | 6.594 |
+| `fortran-lang-object-oriented-programming` | 63 | 77600 | 196608 | 2 | 2 | 0 | 2 | 0 | 7.476 |
+| `fortran-lang-package-index-additions` | 35 | 45019 | 106496 | 6 | 6 | 0 | 2 | 1 | 7.224 |
+| `fortran-lang-python-rosetta-stone` | 28 | 29200 | 81920 | 1 | 1 | 0 | 0 | 0 | 7.995 |
+| `fortran-lang-quickstart` | 51 | 55539 | 131072 | 2 | 2 | 0 | 0 | 0 | 8.981 |
+| `fpm-0.13.0-docs` | 250 | 162757 | 438272 | 8 | 11 | 0 | 3 | 3 | 7.094 |
+| `fypp-3.2-manual` | 72 | 71107 | 167936 | 5 | 5 | 0 | 0 | 1 | 7.054 |
+| `gfortran-16.2.0-manual` | 817 | 725780 | 2256896 | 11 | 12 | 0 | 4 | 9 | 5.983 |
+| `gnu-make-4.4.1-build-reference` | 64 | 80359 | 208896 | 5 | 5 | 0 | 0 | 2 | 6.819 |
+| `lfortran-0.71.0-docs` | 68 | 76483 | 172032 | 12 | 12 | 0 | 0 | 1 | 7.087 |
+| `llvm-flang-23.1.8-docs` | 188 | 202909 | 487424 | 16 | 17 | 0 | 1 | 3 | 6.715 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157923 | 393216 | 5 | 5 | 0 | 2 | 1 | 6.753 |
+| `old-fortran-programming-idioms` | 89 | 109607 | 282624 | 2 | 2 | 0 | 0 | 4 | 6.725 |
+| `openmp-6.0.1-fortran-examples` | 551 | 558448 | 1667072 | 5 | 6 | 0 | 3 | 5 | 6.425 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 192585 | 704512 | 11 | 12 | 0 | 4 | 2 | 6.753 |
+| `prima-modernization-case-study` | 3 | 4864 | 12288 | 2 | 2 | 0 | 0 | 0 | 7.182 |
+| `stdlib-0.8.1-docs` | 773 | 593043 | 1912832 | 22 | 22 | 0 | 4 | 5 | 6.046 |
 
 ## Unique cases
 
-- `beliavsky-fortran-packages-list`: `ecosystem-automatic-differentiation`,
-  `ecosystem-command-line-parser`,
-  `ecosystem-date-time`,
-  `ecosystem-json-parser`,
+- `beliavsky-fortran-packages-list`: `ecosystem-gnuplot-plotting`,
+  `ecosystem-image-io`,
   `ecosystem-matplotlib-plotting`,
-  `ecosystem-ode-solver`,
-  `ecosystem-sqlite-bindings`,
-  `ecosystem-unit-testing`
+  `ecosystem-toml-parser`
 - `cmake-4.4.0-fortran-docs`: `cmake-check-fortran-source`,
   `cmake-fortran-c-interface`,
   `cmake-fortran-modules`,
@@ -104,7 +102,6 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `language-generic-distinguishability`
 - `fortran-lang-package-index-additions`: `ecosystem-automatic-differentiation-tool`,
   `ecosystem-design-patterns`,
-  `ecosystem-netcdf-interface`,
   `ecosystem-parquet-io`,
   `ecosystem-pytorch-interface`,
   `ecosystem-source-formatter`,
@@ -132,8 +129,9 @@ ten. Latency is the mean with that source omitted and is machine-specific.
   `gfortran-dec-structures`,
   `gfortran-preprocessor-include`,
   `gfortran-source-filter`,
+  `language-coarray-change-team`,
   `language-coarray-events`,
-  `language-coarray-teams`,
+  `language-coarray-form-team`,
   `legacy-dec-structure-derived-type`
 - `gnu-make-4.4.1-build-reference`: `gnu-make-automatic-variables`,
   `gnu-make-disable-parallel`,
@@ -438,3 +436,27 @@ Unique lexical passes move to the sources that answer the questions: Flang 18 to
 are unchanged. A more direct statement of the distinguishability rule exists in the same source
 (`performance_and_ease_of_use/index.md`, lines 321-329), but no provider ranks it in the top ten for
 this question, which is a retrieval gap rather than an expectation problem.
+
+The ecosystem questions were made source-neutral on 2026-12-27 after a review showed that both
+package lists' unique passes were circular. All 15 cases had pinned their own list, an exact package
+name found only there, and a category heading, so each list was unique for all of its cases by
+construction, and `heading = "Io"` had matched every package-index chunk through its
+`Additional ...` title. Each question now accepts every package the corpus lists for the need and
+names no source. Three questions about needs only Beliavsky's list covers (Gnuplot plotting, TOML
+parsing, image files) were added because the earlier questions under-represented it, and the JSON
+and formatter questions were reworded to stop naming or describing a single package. Package names
+that are also ordinary words or identifiers are qualified by repository, for example
+`nicholaswogan/Differentia` and `urbanjost/M_time`. Measured on the 190-case suite, lexical passes
+move 171 to 175 of 180 positive cases (hit@1 0.750 to 0.756, MRR 0.8210 to 0.8240), semantic 163 to
+170 (hit@10 0.9261 to 0.9444, MRR 0.7195 to 0.7251), and hybrid 172 to 176 (hit@10 0.9205 to
+0.9222, MRR 0.7924 to 0.8026, negative accuracy 1.00). The lists' unique lexical passes fall from 8
+and 7 to Beliavsky 4 (matplotlib pyplot, Gnuplot, TOML, image files) and package-index 6 (YAML,
+Parquet, PyTorch, the formatter, Tapenade, design patterns). The other eight needs (JSON,
+command-line arguments, automatic differentiation, date and time, ODE solvers, SQLite, unit testing,
+netCDF) are answered by either list or by fpm's own documentation, so neither list is unique for
+them. Semantic now passes the JSON (rank 1), command-line (rank 4), formatter (rank 5), and
+image-file (rank 4) questions; on hybrid the JSON question moves from rank 6 to 2, the command-line
+question from 7 to 2, and the formatter question from 5 to 1, while the new image-file question
+lands at rank 2. The coarray team question was split into FORM TEAM and CHANGE TEAM because no
+passage explains both; both pass on all three providers, and gfortran is unique for each (10 unique
+passes after the earlier tightening, 11 with the split).

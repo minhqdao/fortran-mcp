@@ -35,6 +35,12 @@
   distinguishability questions require terms found only in passages that answer them. Lexical and
   hybrid pass counts are unchanged with better ranks; semantic loses one pass that rested on a
   passage calling the standard's rules inadequate.
+- Made the 15 ecosystem discovery questions source-neutral, so each accepts any package the corpus
+  lists for the need instead of requiring one package from one list, and added three questions for
+  needs only Beliavsky's list covers (Gnuplot plotting, TOML parsing, image files). The coarray team
+  question is split into FORM TEAM and CHANGE TEAM because no passage explains both. The package
+  lists' unique passes now show what each list alone contributes (Beliavsky 8 to 4, package-index
+  additions 7 to 6), and eight needs are answerable by either list or by fpm's own documentation.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

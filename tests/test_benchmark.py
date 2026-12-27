@@ -185,7 +185,7 @@ def test_benchmark_matches_multiword_terms_across_line_wraps() -> None:
 def test_reviewed_benchmark_suite_is_valid() -> None:
     suite = load_suite(Path(__file__).parents[1] / "benchmarks" / "retrieval.toml")
 
-    assert len(suite.cases) == 186
+    assert len(suite.cases) == 190
     assert {case.category for case in suite.cases} == {
         "exact",
         "filter",
@@ -194,8 +194,13 @@ def test_reviewed_benchmark_suite_is_valid() -> None:
         "paraphrase",
     }
     new_cases = [case for case in suite.cases if case.id.startswith("language-")]
-    assert len(new_cases) == 11
+    assert len(new_cases) == 12
     assert {case.answer_authority for case in new_cases} == {"guidance", "normative"}
+    ecosystem_cases = [case for case in suite.cases if case.id.startswith("ecosystem-")]
+    assert len(ecosystem_cases) == 18
+    # Discovery questions accept any valid package, so no list is chosen in advance.
+    assert not any(case.expected_source or case.expected_heading for case in ecosystem_cases)
+    assert all(case.expected_term_groups for case in ecosystem_cases)
 
 
 def test_checked_in_benchmark_reports_match_reviewed_suite() -> None:
