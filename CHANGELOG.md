@@ -17,6 +17,11 @@
   404. Fortitude chunks drop from 491 to 207, its benchmark cases now use body-verified terms (a
   fixed-form case that no page answered is replaced), and nine cases were added across rule pages
   and the index.
+- Hybrid search now answers an unfiltered question when lexical and semantic search rank the same
+  passage first, instead of returning nothing because the top semantic score is below the abstention
+  threshold. On the reviewed benchmark this recovers three cases at rank one with no losses and
+  negative-query accuracy unchanged; accepting agreement anywhere in the top three was measured and
+  rejected because it answers three out-of-scope questions.
 - Data installs and Docker builds now resolve the catalog from the moving `data-latest` release tag
   instead of GitHub's latest-release pointer, so publishing a server release no longer breaks them.
 - Code blocks larger than the 1,600-character chunk cap now split at blank lines inside the fence

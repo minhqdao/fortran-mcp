@@ -96,25 +96,64 @@ def test_hybrid_get_chunk_uses_lexical_source_of_truth() -> None:
 
 
 def test_hybrid_abstains_below_threshold_unless_source_is_explicit() -> None:
-    result = _result("a").model_copy(update={"score": 0.785})
-    provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
+    # The rankers disagree on the top result, so a below-threshold score is the only evidence.
+    provider = HybridSearchProvider(
+        FakeProvider((_result("a").model_copy(update={"score": 0.785}),)),
+        FakeProvider((_result("b").model_copy(update={"score": 0.785}),)),
+    )
 
     assert not provider.search("unsupported")
     assert provider.search("question", source_id="source")
 
 
 def test_hybrid_returns_results_above_the_reviewed_threshold() -> None:
-    result = _result("a").model_copy(update={"score": 0.795})
-    provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
+    provider = HybridSearchProvider(
+        FakeProvider((_result("a").model_copy(update={"score": 0.795}),)),
+        FakeProvider((_result("b").model_copy(update={"score": 0.795}),)),
+    )
 
     assert provider.search("covered")
+
+
+def test_hybrid_trusts_agreeing_top_results_below_threshold() -> None:
+    # Lexical and semantic search independently rank the same passage first at 0.78.
+    shared = _result("a").model_copy(update={"score": 0.78})
+    provider = HybridSearchProvider(
+        FakeProvider((shared, _result("b"))),
+        FakeProvider((shared, _result("c").model_copy(update={"score": 0.70}))),
+    )
+
+    results = provider.search("covered by agreement")
+
+    assert results[0].chunk_id == shared.chunk_id
+    assert {result.chunk_id for result in results} == {
+        shared.chunk_id,
+        _result("b").chunk_id,
+        _result("c").chunk_id,
+    }
+
+
+def test_hybrid_still_abstains_when_only_the_top_three_agree() -> None:
+    # A shared top-three result with different rank-one passages admits negative queries.
+    lexical = (_result("a").model_copy(update={"score": 0.78}), _result("b"))
+    semantic = (
+        _result("c").model_copy(update={"score": 0.78}),
+        _result("a").model_copy(update={"score": 0.77}),
+    )
+    provider = HybridSearchProvider(FakeProvider(lexical), FakeProvider(semantic))
+
+    assert provider.search("domain-adjacent") == ()
 
 
 def test_hybrid_accepts_explicit_dialect_with_lexical_evidence() -> None:
     result = _result("a").model_copy(
         update={"score": 0.75, "source_id": "openmp-6.0.1-fortran-examples"}
     )
-    provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
+    # The semantic ranker disagrees on the top result, so only dialect evidence can apply.
+    provider = HybridSearchProvider(
+        FakeProvider((result,)),
+        FakeProvider((_result("b").model_copy(update={"score": 0.75}),)),
+    )
 
     assert provider.search("OpenMP task dependency")
 
@@ -126,13 +165,15 @@ def test_hybrid_accepts_concentrated_document_evidence() -> None:
         )
         for index in range(8)
     )
-    provider = HybridSearchProvider(FakeProvider(results), FakeProvider(results))
+    # The lexical ranker disagrees on the top result, so only concentration can apply the source.
+    provider = HybridSearchProvider(FakeProvider(results[::-1]), FakeProvider(results))
 
     assert provider.search("coherent low scoring answer")
 
 
 def test_hybrid_concentrated_boundary_matches_calibrated_counts() -> None:
-    # Four chunks from one file out of 16 semantic results (25%) pass; three (19%) do not.
+    # The fake provider sees 10 semantic results: four from one file (40%) pass; three (30%)
+    # fail the four-result concentration minimum even though 30% clears the 25% ratio.
     concentrated = tuple(
         _result(str(index)).model_copy(
             update={"score": 0.75, "source_id": "same", "path": "same.md"}
@@ -145,8 +186,9 @@ def test_hybrid_concentrated_boundary_matches_calibrated_counts() -> None:
         )
         for index in range(12)
     )
+    # Reversed lexical order keeps rank-one agreement out of the decision.
     passing = HybridSearchProvider(
-        FakeProvider(concentrated + spread), FakeProvider(concentrated + spread)
+        FakeProvider(spread + concentrated), FakeProvider(concentrated + spread)
     )
     assert passing.search("coherent topic")
 
@@ -163,7 +205,7 @@ def test_hybrid_concentrated_boundary_matches_calibrated_counts() -> None:
         for index in range(13)
     )
     failing = HybridSearchProvider(
-        FakeProvider(sparse + more_spread), FakeProvider(sparse + more_spread)
+        FakeProvider(more_spread + sparse), FakeProvider(sparse + more_spread)
     )
     assert failing.search("sparse topic") == ()
 

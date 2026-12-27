@@ -81,9 +81,19 @@ class HybridSearchProvider:
             and dominant_document_results / len(semantic_results) >= CONCENTRATED_DOCUMENT_RATIO
         )
         dialect_evidence = _mentions_applicable_dialect(query, lexical_results)
+        # Lexical and semantic search ranking the same passage first is evidence in its own
+        # right, so agreement keeps a below-threshold top semantic score from abstaining.
+        # Swept 2026-12-27: this exact form recovers three hybrid passes at 10/10 negative
+        # accuracy, while accepting a shared top-three result admits three negative queries.
+        agreeing_top_results = (
+            bool(lexical_results)
+            and bool(semantic_results)
+            and lexical_results[0].chunk_id == semantic_results[0].chunk_id
+        )
         if (
             not any(filters.values())
             and not dialect_evidence
+            and not agreeing_top_results
             and (
                 not semantic_results
                 or (semantic_results[0].score < self.semantic_threshold and not concentrated)

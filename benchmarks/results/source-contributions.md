@@ -376,6 +376,24 @@ showed 0.78 would recover it and two other cases but drop negative accuracy to 0
 (`negative-openacc-deep-copy` sits at 0.7861), so the gate stays. Lexical passes rise 163 to 171
 (hit@1 0.726 to 0.744, MRR 0.8060 to 0.8172), semantic 155 to 164 (hit@1 0.625 to 0.631, MRR 0.7237
 to 0.7270), and hybrid 161 to 169 (hit@1 0.696 to 0.705, MRR 0.7695 to 0.7752) with negative accuracy
-1.00. Fortitude owns 16 unique lexical passes, up from 8. The remaining gap is the hybrid gate
-ignoring lexical evidence that agrees with a just-below-threshold semantic hit, which this loss
-shares with `language-submodules-dependency`.
+1.00. Fortitude owns 16 unique lexical passes, up from 8. The loss came from the hybrid gate
+ignoring lexical evidence that agreed with a below-threshold semantic top score; the gate change
+recorded below recovers it.
+
+The hybrid abstention gate was changed on 2026-12-27 after the Fortitude rework exposed it. For an
+unfiltered question, the gate returned nothing whenever the top semantic score was below 0.79, even
+when lexical search ranked that same passage first. Lexical and semantic search ranking the same
+passage first now establishes applicability, as an explicit source filter, a named dialect, or
+concentrated document evidence already did; no threshold changed. Measured on the same indexes, hybrid
+passes 169 to 172, gaining `legacy-entry-procedure` (top semantic score 0.7815),
+`stdlib-string-number` (0.7521), and `legacy-equivalence-replacement` (0.6932), each at rank one on
+the passage both rankers put first, with no losses, no other rank changes, and negative accuracy
+1.00; hit@1 rises 0.705 to 0.722, hit@10 0.903 to 0.920, and MRR 0.7752 to 0.7923. Agreement carries
+no separate score floor, so its safety rests on two different rankers independently choosing the same
+passage; none of the ten negative queries has agreeing rank-one results. A looser rule accepting
+agreement anywhere in the top three was measured and rejected: it adds six more passes
+(`cmake-fortran-preprocess-source`, `language-submodules-dependency`, `legacy-assigned-goto`,
+`legacy-hollerith-character`, `legacy-dec-structure-derived-type`, and
+`legacy-differential-testing`) but answers `negative-cuda-memory`, `negative-hdf5-hyperslab`, and
+`negative-mkl-scalapack`, dropping negative accuracy to 0.70. `language-submodules-dependency`
+remains a hybrid gap because its lexical and semantic top passages differ.

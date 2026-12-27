@@ -240,7 +240,8 @@ Hybrid search conservatively returns no passages when its top semantic score is
 below the reviewed baseline threshold. An explicit source filter bypasses this
 automatic abstention because the caller has already stated which documentation
 applies. An explicit registered dialect name, such as OpenMP, can also establish
-applicability when lexical results from that dialect are present. The threshold
+applicability when lexical results from that dialect are present, as can lexical
+and semantic search independently ranking the same passage first. The threshold
 is calibrated against both supported questions and uncovered, domain-adjacent
 questions, and must be reviewed whenever the core source collection or embedding
 model changes.
