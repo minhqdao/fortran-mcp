@@ -74,6 +74,9 @@ Line breaks and repeated whitespace are normalized before terms are matched, so 
 matches prose wrapped across source lines. `expected_heading` must match whole words in the
 passage's heading hierarchy. Choose terms that only a passage answering the question contains.
 
+After choosing a candidate, run the [held-out evaluation](../benchmarks/held-out.md)
+to check evidence quality at the MCP cutoff of five passages.
+
 ## 5. Finish the change
 
 Update source counts and scope descriptions where relevant, then run:

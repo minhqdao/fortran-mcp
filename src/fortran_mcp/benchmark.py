@@ -227,6 +227,9 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Benchmark documentation retrieval")
     parser.add_argument("--suite", type=Path, default=DEFAULT_BENCHMARK_PATH)
     parser.add_argument("--index", type=Path)
+    parser.add_argument(
+        "--limit", type=int, default=10, help="passages to request (1-20; default: 10)"
+    )
     parser.add_argument("--provider", choices=("lexical", "semantic", "hybrid"), default="lexical")
     parser.add_argument("--semantic-index", type=Path)
     parser.add_argument("--model")
@@ -236,8 +239,11 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Run the lexical retrieval benchmark."""
-    args = _parser().parse_args(argv)
+    """Run a retrieval benchmark."""
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if not 1 <= args.limit <= 20:
+        parser.error("--limit must be between 1 and 20")
     provider: SearchProvider
     if args.provider in {"semantic", "hybrid"}:
         from fortran_mcp.semantic import DEFAULT_MODEL, FastEmbedModel, SemanticSearchProvider
@@ -267,6 +273,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     report = run_benchmark(
         load_suite(args.suite),
         provider,
+        limit=args.limit,
         provider_name=provider_name,
     )
     rendered = json.dumps(report.model_dump(mode="json"), indent=2) + "\n"

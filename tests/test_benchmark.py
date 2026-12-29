@@ -3,7 +3,9 @@
 import json
 from pathlib import Path
 
-from fortran_mcp.benchmark import BenchmarkCase, BenchmarkSuite, load_suite, run_benchmark
+import pytest
+
+from fortran_mcp.benchmark import BenchmarkCase, BenchmarkSuite, load_suite, main, run_benchmark
 from fortran_mcp.search import SearchResult
 
 
@@ -216,6 +218,48 @@ def test_reviewed_benchmark_suite_is_valid() -> None:
             or case.fortran_version_filter
         )
     )
+
+
+def test_held_out_suite_is_separate_and_source_neutral() -> None:
+    benchmarks = Path(__file__).parents[1] / "benchmarks"
+    reviewed = load_suite(benchmarks / "retrieval.toml")
+    held_out = load_suite(benchmarks / "held-out.toml")
+
+    assert {case.id for case in held_out.cases}.isdisjoint(case.id for case in reviewed.cases)
+    assert {case.query.casefold() for case in held_out.cases}.isdisjoint(
+        case.query.casefold() for case in reviewed.cases
+    )
+    assert all(
+        case.source_filter is None and case.expected_source is None for case in held_out.cases
+    )
+    assert any(case.compiler_filter and not case.expect_no_results for case in held_out.cases)
+    assert any(case.expect_no_results for case in held_out.cases)
+
+
+def test_benchmark_cli_uses_requested_cutoff(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    suite = BenchmarkSuite(
+        schema_version=1,
+        cases=(
+            BenchmarkCase(
+                id="case", category="paraphrase", query="query", expected_terms=("answer",)
+            ),
+        ),
+    )
+    distractor = _result("other.md")
+    provider = FakeProvider({"query": (*(distractor,) * 5, _result("answer.md", text="answer"))})
+    monkeypatch.setattr("fortran_mcp.benchmark.load_suite", lambda _path: suite)
+    monkeypatch.setattr("fortran_mcp.benchmark.SQLiteSearchProvider", lambda _index: provider)
+
+    main(["--limit", "5"])
+    top_five = json.loads(capsys.readouterr().out)
+    assert top_five["results"][0]["returned"] == 5
+    assert not top_five["results"][0]["passed"]
+
+    main([])
+    default = json.loads(capsys.readouterr().out)
+    assert default["results"][0]["rank"] == 6
 
 
 def test_checked_in_benchmark_reports_match_reviewed_suite() -> None:

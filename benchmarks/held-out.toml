@@ -1,0 +1,81 @@
+# Keep separate from retrieval.toml. Run at the MCP default of five passages.
+# Body terms screen candidates; see held-out.md for the evidence rubric.
+schema_version = 1
+
+[[cases]]
+id = "heldout-stable-sort"
+category = "paraphrase"
+query = "I need to order records by an integer key without scrambling ties. Which Fortran sort guarantees that equal keys stay in their original order?"
+expected_term_groups = [
+  ["ord_sort", "sort_index", "sort_adjoint"],
+  ["stable comparison", "in stable order", "order stability", "a stable sort"],
+]
+
+[[cases]]
+id = "heldout-sort-permutation"
+category = "paraphrase"
+query = "I have a vector of timestamps and a table of readings. How do I get the permutation that sorts the timestamps so I can reorder the entire table the same way?"
+expected_terms = ["sort_index"]
+expected_term_groups = [["permutation", "indices", "index array"]]
+
+[[cases]]
+id = "heldout-allocate-mold"
+category = "paraphrase"
+query = "How can I allocate a new polymorphic variable with the same dynamic type as an existing one, without copying the existing value?"
+expected_terms = ["allocate", "mold"]
+expected_term_groups = [["dynamic type", "type and shape"], ["source", "initializ", "copy"]]
+
+[[cases]]
+id = "heldout-fpm-local-dependency"
+category = "paraphrase"
+query = "My app and library are sibling directories. How do I make fpm build against my uncommitted changes to the library instead of fetching it from Git?"
+expected_terms = ["dependencies"]
+expected_term_groups = [['path = "../', 'path="../', "declare local dependencies", "path relative to"]]
+
+[[cases]]
+id = "heldout-mpi-waitall-statuses"
+category = "exact"
+query = "In mpi_f08, what do I pass to MPI_Waitall if I only need the requests to complete and won't inspect any of their statuses?"
+expected_terms = ["mpi_waitall", "mpi_statuses_ignore"]
+
+[[cases]]
+id = "heldout-cmake-probe-flag"
+category = "paraphrase"
+query = "My CMake project builds with several Fortran compilers. How can I try a flag at configure time and store whether the current compiler accepts it?"
+expected_terms = ["check_fortran_compiler_flag"]
+expected_term_groups = [["accepted", "accepts", "supported", "support"], ["cache", "variable", "result"]]
+
+[[cases]]
+id = "heldout-gfortran-bounds"
+category = "filter"
+query = "With gfortran, can I turn on array subscript checks for a debug build without enabling every runtime check?"
+compiler_filter = "gfortran"
+expected_terms = ["fcheck", "bounds"]
+expected_term_groups = [["subscript", "array bounds", "array indices"]]
+
+[[cases]]
+id = "heldout-flang-fixed-form"
+category = "filter"
+query = "I'm building a fixed-form file with a .f90 suffix using LLVM Flang. Can I force the input to be read as fixed form without renaming it?"
+compiler_filter = "flang"
+expected_terms = ["ffixed-form"]
+expected_term_groups = [["fixed-form source", "fixed form source", "source form", "fixed-form input", "fixed form input"]]
+
+[[cases]]
+id = "heldout-ifx-generic-flag"
+category = "negative"
+query = "Which Intel ifx option writes an optimization report only for loops the compiler did not vectorize, and where does it put that report?"
+compiler_filter = "ifx"
+expect_no_results = true
+
+[[cases]]
+id = "heldout-hdf5-collective"
+category = "negative"
+query = "How do I make an HDF5 dataset write collective in the Fortran interface using h5pset_dxpl_mpio_f?"
+expect_no_results = true
+
+[[cases]]
+id = "heldout-sundials-rootfinding"
+category = "negative"
+query = "How do I register a root-finding callback with FCVodeRootInit in the SUNDIALS Fortran interface?"
+expect_no_results = true
