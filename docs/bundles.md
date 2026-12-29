@@ -83,9 +83,11 @@ the relative bundle path, compressed byte size, whole-archive SHA-256 checksum, 
 
 Catalog paths are relative to the catalog file and cannot escape its directory. The normal data
 command loads `catalog.json` from the moving `data-latest` release tag over HTTPS; the data release
-workflow refreshes that tag after publishing each immutable `data-YYYY.MM.N` release, so server
-releases do not affect data installs. `--catalog` overrides the default with another HTTPS URL or a
-local path. Remote paths resolve against the requested catalog URL; this lets GitHub redirect each
-named release asset independently through its download service.
+workflow refreshes that catalog after publishing each immutable `data-YYYY.MM.N` release. The
+moving catalog references version-named bundle assets, so an older copy of the catalog still
+resolves to the bytes it advertises. Catalogs on versioned releases keep the standard bundle
+filenames. Server releases do not affect data installs. `--catalog` overrides the default with
+another HTTPS URL or a local path. Remote paths resolve against the requested catalog URL; this
+lets GitHub redirect each named release asset independently through its download service.
 Installation verifies the advertised archive size and whole-archive SHA-256, then verifies that the
 bundle ID matches the internal manifest before invoking normal installation.

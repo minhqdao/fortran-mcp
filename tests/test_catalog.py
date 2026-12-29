@@ -3,6 +3,7 @@
 import sqlite3
 from io import BytesIO
 from pathlib import Path
+from shutil import copyfile
 from urllib.request import Request
 
 import pytest
@@ -10,6 +11,7 @@ import pytest
 from fortran_mcp.bundle import BundleError, build_bundle
 from fortran_mcp.catalog import (
     DEFAULT_CATALOG_URL,
+    BundleRole,
     CatalogBundle,
     CatalogError,
     build_catalog,
@@ -160,6 +162,36 @@ def test_default_catalog_url_uses_moving_data_tag() -> None:
         "https://github.com/minhqdao/fortran-mcp/releases/download/data-latest/catalog.json"
     )
     assert "/releases/latest/" not in DEFAULT_CATALOG_URL
+
+
+def test_old_catalogs_still_install_after_moving_catalog_update(tmp_path: Path) -> None:
+    latest = tmp_path / "data-latest"
+    latest.mkdir()
+    active = latest / "catalog.json"
+    roles: tuple[BundleRole, ...] = ("core", "semantic")
+    catalogs = []
+    for version, versioned_filenames in (
+        ("2026.08.1", False),  # Legacy asset names must survive the migration.
+        ("2026.08.2", True),
+        ("2026.08.3", True),
+    ):
+        release = _release(tmp_path / version, data_version=version)
+        artifacts = []
+        for role in roles:
+            source = release.with_name(f"fortran-mcp-{role}.zip")
+            name = f"{source.stem}-{version}.zip" if versioned_filenames else source.name
+            assert not (latest / name).exists()
+            artifacts.append(copyfile(source, latest / name))
+        build_catalog(version, active, artifacts)
+        cached = copyfile(active, latest / f"catalog-{version}.json")
+        catalogs.append((version, cached))
+
+    assert load_catalog(active).data_version == catalogs[-1][0]
+    for version, cached in catalogs:
+        destination = tmp_path / f"installed-{version}"
+        for role in roles:
+            manifest = install_from_catalog(role, cached, data_dir=destination)
+            assert manifest.data_version == version
 
 
 def test_dockerfile_catalog_default_matches_python_constant() -> None:

@@ -1,8 +1,8 @@
 name: Publish Data
 
-# Publishes the documentation data as exactly three assets on a GitHub Release:
+# Publishes each versioned data release as exactly three assets:
 # catalog.json, fortran-mcp-core.zip, and fortran-mcp-semantic.zip. This is the
-# automated form of the manual procedure in README.md.
+# automated form of the procedure in docs/publishing.md.
 #
 # Kept separate from publish-pypi.yml because data and code change independently.
 # The catalog, both bundles, and data_version move together as one unit, so there
@@ -15,10 +15,11 @@ name: Publish Data
 # Data tags use the data- prefix so pushing them never triggers publish-pypi.yml,
 # which publishes on v*.
 #
-# After publishing the immutable data-<version> release, this workflow refreshes
-# the moving data-latest release tag with the same three assets. Server and
-# Dockerfile defaults read the catalog from data-latest, not from GitHub's
-# latest-release pointer, which moves to server releases without a catalog.
+# After publishing the immutable data-<version> release, this workflow adds
+# version-named bundles to data-latest and updates its catalog to reference them.
+# Older catalogs keep working because their bundle assets are never overwritten.
+# Server and Dockerfile defaults read the catalog from data-latest, not from
+# GitHub's latest-release pointer, which can move to a release without a catalog.
 
 on:
   workflow_dispatch:
@@ -44,13 +45,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Validate inputs
+        id: inputs
+        env:
+          DATA_VERSION: ${{ inputs.data_version }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$DATA_VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]+$ ]]; then
+            echo "::error::data_version must look like YYYY.MM.N"
+            exit 1
+          fi
+          echo "data_version=${DATA_VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Refuse already-published data version
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if gh release view "data-${{ inputs.data_version }}" --json tagName >/dev/null 2>&1; then
-            echo "::error::data release data-${{ inputs.data_version }} already exists"
+          if gh release view "data-${{ steps.inputs.outputs.data_version }}" --json tagName >/dev/null 2>&1; then
+            echo "::error::data release data-${{ steps.inputs.outputs.data_version }} already exists"
             exit 1
           fi
 
@@ -65,17 +79,6 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --locked --all-extras --all-groups
-
-      - name: Validate inputs
-        id: inputs
-        run: |
-          set -euo pipefail
-          data_version="${{ inputs.data_version }}"
-          if ! printf '%s' "$data_version" | grep -Eq '^[0-9]{4}\.[0-9]{2}\.[0-9]+$'; then
-            echo "::error::data_version must look like YYYY.MM.N, got '${data_version}'"
-            exit 1
-          fi
-          echo "data_version=${data_version}" >> "$GITHUB_OUTPUT"
 
       - name: Install GNU Texinfo 7.3
         run: |
@@ -138,6 +141,18 @@ jobs:
             --catalog dist/catalog.json --data-dir "$RUNNER_TEMP/release-check"
           uv run fortran-mcp doctor --data-dir "$RUNNER_TEMP/release-check"
 
+      - name: Build moving catalog with version-named assets
+        env:
+          DATA_VERSION: ${{ steps.inputs.outputs.data_version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/latest
+          cp dist/fortran-mcp-core.zip "dist/latest/fortran-mcp-core-${DATA_VERSION}.zip"
+          cp dist/fortran-mcp-semantic.zip "dist/latest/fortran-mcp-semantic-${DATA_VERSION}.zip"
+          uv run fortran-mcp-catalog build --data-version "$DATA_VERSION" \
+            --output dist/latest/catalog.json "dist/latest/fortran-mcp-core-${DATA_VERSION}.zip" \
+            "dist/latest/fortran-mcp-semantic-${DATA_VERSION}.zip"
+
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -171,29 +186,52 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release edit "data-${{ steps.inputs.outputs.data_version }}" --draft=false
 
-      - name: Update latest data pointer
+      - name: Update and verify data-latest
         env:
           GH_TOKEN: ${{ github.token }}
+          DATA_VERSION: ${{ steps.inputs.outputs.data_version }}
         run: |
           set -euo pipefail
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/data-latest"
+          scratch="$(mktemp -d "${RUNNER_TEMP:?}/latest-check.XXXXXX")"
+          trap 'rm -rf -- "${scratch:?}"' EXIT
+
+          verify_public_asset() {
+            local asset="$1" attempt
+            for attempt in 1 2 3 4 5; do
+              if curl --fail --silent --show-error --location --max-time 30 \
+                "$base/$asset" -o "$scratch/$asset" &&
+                cmp -s "dist/latest/$asset" "$scratch/$asset"; then
+                return 0
+              fi
+              if [[ "$attempt" -lt 5 ]]; then
+                sleep "$((attempt * 2))"
+              fi
+            done
+            echo "::error::public asset did not match the prepared release: $base/$asset"
+            return 1
+          }
+
           if ! gh release view data-latest >/dev/null 2>&1; then
             gh release create data-latest \
               --latest=false \
               --title "Fortran MCP latest data" \
               --notes "Moving pointer to the most recent data release. Use a versioned data-* release for pinned installs."
           fi
-          gh release upload data-latest \
-            dist/fortran-mcp-core.zip dist/fortran-mcp-semantic.zip \
-            --clobber
-          gh release upload data-latest dist/catalog.json --clobber
+          core="fortran-mcp-core-${DATA_VERSION}.zip"
+          semantic="fortran-mcp-semantic-${DATA_VERSION}.zip"
+          # Never clobber or remove assets referenced by older catalogs (including legacy names).
+          gh release upload data-latest "dist/latest/$core" "dist/latest/$semantic"
 
-      - name: Verify latest catalog pointer
-        run: |
-          set -euo pipefail
-          catalog="https://github.com/${{ github.repository }}/releases/download/data-latest/catalog.json"
-          rm -rf "$RUNNER_TEMP/latest-check"
+          # Verify the public downloads before making the new catalog discoverable.
+          verify_public_asset "$core"
+          verify_public_asset "$semantic"
+          gh release upload data-latest dist/latest/catalog.json --clobber
+
+          verify_public_asset catalog.json
+          catalog="$base/catalog.json"
           uv run fortran-mcp data install core \
-            --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
+            --catalog "$catalog" --data-dir "$scratch/installed"
           uv run fortran-mcp data install semantic \
-            --catalog "$catalog" --data-dir "$RUNNER_TEMP/latest-check"
-          uv run fortran-mcp doctor --data-dir "$RUNNER_TEMP/latest-check"
+            --catalog "$catalog" --data-dir "$scratch/installed"
+          uv run fortran-mcp doctor --data-dir "$scratch/installed"

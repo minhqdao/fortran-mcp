@@ -15,7 +15,7 @@ from fortran_mcp.search import INDEX_FILENAME, build_index
 from fortran_mcp.semantic import SEMANTIC_INDEX_FILENAME
 
 
-def _release(tmp_path: Path) -> Path:
+def _release(tmp_path: Path, data_version: str = "2026.08.1") -> Path:
     release_data = tmp_path / "release-data"
     chunks = release_data / "chunks"
     chunks.mkdir(parents=True)
@@ -58,13 +58,13 @@ def _release(tmp_path: Path) -> Path:
     core = release / "fortran-mcp-core.zip"
     semantic = release / "fortran-mcp-semantic.zip"
     build_bundle(
-        "core", core, data_dir=release_data, license_dir=licenses, data_version="2026.08.1"
+        "core", core, data_dir=release_data, license_dir=licenses, data_version=data_version
     )
     build_bundle(
-        "semantic", semantic, data_dir=release_data, license_dir=licenses, data_version="2026.08.1"
+        "semantic", semantic, data_dir=release_data, license_dir=licenses, data_version=data_version
     )
     catalog = release / "catalog.json"
-    build_catalog("2026.08.1", catalog, [core, semantic])
+    build_catalog(data_version, catalog, [core, semantic])
     return catalog
 
 

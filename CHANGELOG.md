@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a race that could cause checksum failures when installing data during a release.
 - Removed `fortran-mcp data verify`: `doctor` now accepts `--data-dir`, prints verification
   errors for invalid installed bundles, and exits non-zero in that case.
 
