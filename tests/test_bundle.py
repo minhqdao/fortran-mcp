@@ -57,6 +57,20 @@ def test_core_bundle_is_reproducible_and_verifiable(tmp_path: Path) -> None:
     }
 
 
+def test_bundle_builder_does_not_raise_minimum_server_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data_dir, license_dir = _bundle_inputs(tmp_path)
+    artifact = tmp_path / "bundle.zip"
+    monkeypatch.setattr("fortran_mcp.bundle.package_version", lambda _name: "0.5.0")
+    build_bundle(
+        "core", artifact, data_dir=data_dir, license_dir=license_dir, data_version="2026.12.2"
+    )
+
+    monkeypatch.setattr("fortran_mcp.bundle.package_version", lambda _name: "0.4.0")
+    assert install_bundle(artifact, data_dir=tmp_path / "installed").data_version == "2026.12.2"
+
+
 def test_semantic_bundle_declares_exact_core_requirement(tmp_path: Path) -> None:
     data_dir, _ = _bundle_inputs(tmp_path)
     with sqlite3.connect(data_dir / "fortran-mcp-semantic.db") as database:
@@ -81,6 +95,7 @@ def test_semantic_bundle_declares_exact_core_requirement(tmp_path: Path) -> None
 
     assert manifest.embedding_model == "test/model"
     assert manifest.embedding_dimensions == 384
+    assert manifest.server_compatibility == ">=0.4.0,<1.0.0"
     assert manifest.requires[0].lexical_index_sha256 == "a" * 64
 
 

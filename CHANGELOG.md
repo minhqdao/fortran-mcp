@@ -8,6 +8,8 @@
 - Preserve stdlib experimental-status warnings in rebuilt data bundles.
 - Lexical search recognizes ordering phrases such as "from smallest to largest" as a direction.
 - Fixed a race that could cause checksum failures when installing data during a release.
+- Data bundles declare server compatibility by index format (`>=0.4.0,<1.0.0`) instead of the
+  building package version, so 0.4.x servers can install bundles built by 0.5.0.
 - Removed `fortran-mcp data verify`: `doctor` now accepts `--data-dir`, prints verification
   errors for invalid installed bundles, and exits non-zero in that case.
 

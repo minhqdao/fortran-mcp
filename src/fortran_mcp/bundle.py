@@ -26,6 +26,8 @@ from fortran_mcp.semantic import SEMANTIC_INDEX_FILENAME
 from fortran_mcp.sources import Source, StrictModel, load_registry
 
 BUNDLE_SCHEMA_VERSION: Literal[2] = 2
+# This range describes the index format, not the version that built the archive.
+SERVER_COMPATIBILITY = ">=0.4.0,<1.0.0"
 BUNDLE_ROOT = "fortran-mcp-bundle"
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 DOWNLOAD_LIMIT = 2 * 1024 * 1024 * 1024
@@ -152,7 +154,6 @@ def build_bundle(
 ) -> BundleManifest:
     """Create a deterministic, checksummed ZIP data bundle."""
     data_dir = data_dir or data_directory()
-    server_version = package_version("fortran-mcp")
     registry = {source.id: source for source in load_registry().sources}
     payloads: dict[str, bytes] = {}
     requirements: tuple[BundleRequirement, ...] = ()
@@ -202,7 +203,7 @@ def build_bundle(
         bundle_id=f"fortran-mcp-{role}-{identity}",
         role=role,
         data_version=data_version,
-        server_compatibility=f">={server_version},<{int(server_version.split('.')[0]) + 1}.0.0",
+        server_compatibility=SERVER_COMPATIBILITY,
         sources=sources,
         embedding_model=model,
         embedding_dimensions=dimensions,

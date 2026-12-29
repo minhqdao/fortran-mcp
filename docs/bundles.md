@@ -30,9 +30,10 @@ Given identical input files and tool versions, bundle bytes are identical.
 `core` is the default distribution role. `semantic` is an optional companion and cannot be paired
 with a core bundle whose lexical-index checksum differs from its declared requirement. Future
 optional source bundles will use a later manifest schema once their composition rules are defined.
+Bundle compatibility follows the index format, not the package version used to build the bundle.
 
 Bundle verification rejects invalid manifests, unsafe or duplicate paths, undeclared files, missing
-files, size mismatches, and checksum mismatches. For v0.1, publisher authenticity relies on HTTPS
+files, size mismatches, and checksum mismatches. Publisher authenticity relies on HTTPS
 delivery from the project's GitHub Release location. Catalog and bundle assets must be uploaded to a
 draft release and the release published only after every asset is present. Signing can be added later
 without changing the bundle's internal integrity checks.
