@@ -60,8 +60,9 @@ def search_fortran_docs(
     standard ("Fortran 2018", "2018", and "F2018" are equivalent),
     source_version for a specific source document release (a dotted family
     prefix such as "16.2" matches "16.2.0"), and document_type, authority, or
-    topic for the kind of evidence wanted. Read fortran-docs://sources for valid
-    source IDs, source versions, topics, compilers, and Fortran standards.
+    topic for the kind of evidence wanted. Compiler, document_type, authority,
+    and topic values match case-insensitively. Read fortran-docs://sources for
+    valid source IDs, source versions, topics, compilers, and Fortran standards.
     """
     results = search_provider().search(
         query,

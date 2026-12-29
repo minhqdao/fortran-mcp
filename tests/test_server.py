@@ -252,6 +252,11 @@ def test_search_tool_filters_before_candidate_cutoff(
         assert call(1, **{name: value}) == [expected.id]
     assert call(1, **filters) == [expected.id]
     assert call(1, source_id=distractors[0].source_id, **filters) == []
+    assert call(
+        1, document_type="Compiler-Manual", authority="Official", topic="Compiler-Options"
+    ) == [expected.id]
+    assert call(1, authority="Offic") == []
+    assert call(1, source_id=expected.source_id.upper(), **filters) == []
 
 
 def test_serve_stdio_runs_without_transport_arguments(monkeypatch: Any) -> None:

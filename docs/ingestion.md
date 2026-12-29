@@ -181,7 +181,8 @@ can be narrowed by source ID, document type, authority, topic, compiler, source
 version, or Fortran language version. For example, clients can combine
 `compiler="gfortran"` and `source_version="16.2.0"`. A Fortran language-version
 filter is intended for edition-specific sources, rather than as a claim that a
-compiler completely implements an edition. Applicability filters are resolved
+compiler completely implements an edition. Document type, authority, topic, and
+compiler values match case-insensitively. Applicability filters are resolved
 before ranking for lexical, semantic, and hybrid retrieval.
 
 It also exposes MCP resources for registered sources, source provenance, and exact

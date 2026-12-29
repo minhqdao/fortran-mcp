@@ -354,9 +354,9 @@ def applicable_source_ids(
         source.id
         for source in load_registry().sources
         if (source_id is None or source.id == source_id)
-        and (document_type is None or source.document_type == document_type)
-        and (authority is None or source.authority == authority)
-        and (topic is None or topic in source.topics)
+        and (document_type is None or matches(source.document_type, document_type))
+        and (authority is None or matches(source.authority, authority))
+        and (topic is None or any(matches(item, topic) for item in source.topics))
         and (compiler is None or applicable(source.compilers, compiler))
         and (source_version is None or source_version_applicable(source.version, source_version))
         and (
