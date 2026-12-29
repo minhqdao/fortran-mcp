@@ -58,6 +58,18 @@ def test_cli_searches_the_configured_data_directory(
     payload = json.loads(capsys.readouterr().out)
     assert [item["chunk_id"] for item in payload] == [chunk.id]
 
+    for flag, matching, mismatching in (
+        ("--document-type", "Ecosystem-Guide", "compiler-manual"),
+        ("--authority", "Official", "community"),
+        ("--topic", "Build-System", "intrinsics"),
+    ):
+        main(["search", "OpenMP dependency", "--json", flag, matching])
+        payload = json.loads(capsys.readouterr().out)
+        assert [item["chunk_id"] for item in payload] == [chunk.id]
+
+        main(["search", "OpenMP dependency", "--json", flag, mismatching])
+        assert json.loads(capsys.readouterr().out) == []
+
 
 def test_cli_search_reports_missing_data(
     tmp_path: Path, monkeypatch: Any, capsys: CaptureFixture[str]
@@ -92,6 +104,9 @@ def test_cli_search_uses_configured_provider(monkeypatch: Any, capsys: CaptureFi
                 "compiler": "gfortran",
                 "source_version": "16.2",
                 "fortran_version": None,
+                "document_type": None,
+                "authority": None,
+                "topic": None,
             },
         )
     ]

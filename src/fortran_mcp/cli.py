@@ -46,6 +46,9 @@ def _search_parser() -> argparse.ArgumentParser:
     parser.add_argument("query", help="words or a question to search for")
     parser.add_argument("--limit", type=int, default=5, help="maximum passages to print")
     parser.add_argument("--source-id", help="restrict to one registered source")
+    parser.add_argument("--document-type", help="restrict to a document type, e.g. compiler-manual")
+    parser.add_argument("--authority", help="restrict to normative, official, or community sources")
+    parser.add_argument("--topic", help="restrict to a registered topic, e.g. build-system")
     parser.add_argument("--compiler", help="restrict to a compiler, for example gfortran")
     parser.add_argument("--source-version", help="restrict to a source version, for example 16.2")
     parser.add_argument(
@@ -64,6 +67,9 @@ def _search(options: argparse.Namespace) -> None:
             compiler=options.compiler,
             source_version=options.source_version,
             fortran_version=options.fortran_version,
+            document_type=options.document_type,
+            authority=options.authority,
+            topic=options.topic,
         )
     except (SearchError, RuntimeError, ValueError) as error:
         print(error, file=sys.stderr)

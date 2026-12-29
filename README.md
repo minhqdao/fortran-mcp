@@ -129,7 +129,7 @@ opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `fortran-mcp`                         | Start the stdio MCP server.                                                                                                     |
 | `fortran-mcp serve`                   | Start the HTTP server (`--host`, `--port`, `--path`, `--allowed-host`).                                                         |
-| `fortran-mcp search <query>`          | Search installed docs (`--limit`, `--source-id`, `--compiler`, `--source-version`, `--fortran-version`, `--json`).              |
+| `fortran-mcp search <query>`          | Search installed docs with MCP's filters. Run `fortran-mcp search --help` for options.                                         |
 | `fortran-mcp doctor`                  | Show configuration and verify installed data (`--data-dir`, `--json`); exits non-zero if an installed package is invalid.       |
 | `fortran-mcp data install <package>`  | Download and install `core` or `semantic` from the release catalog or a local bundle (`--catalog`, `--bundle`, `--data-dir`).   |
 | `fortran-mcp data remove <package>`   | Remove an installed `core` or `semantic` package (`--data-dir`).                                                                |

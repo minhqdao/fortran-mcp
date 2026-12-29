@@ -4,6 +4,7 @@
 
 - MCP search applies document type, authority, and topic filters before ranking, so matching
   passages are no longer dropped by the unfiltered result cutoff. All three ignore case.
+- `fortran-mcp search` also accepts `--document-type`, `--authority`, and `--topic`.
 - Fixed a race that could cause checksum failures when installing data during a release.
 - Removed `fortran-mcp data verify`: `doctor` now accepts `--data-dir`, prints verification
   errors for invalid installed bundles, and exits non-zero in that case.
