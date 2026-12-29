@@ -160,7 +160,7 @@ jobs:
           set -euo pipefail
           gh release create "data-${{ steps.inputs.outputs.data_version }}" \
             --draft \
-            --title "Fortran MCP ${{ steps.inputs.outputs.data_version }} data release" \
+            --title "${{ steps.inputs.outputs.data_version }} data" \
             --notes "Data release ${{ steps.inputs.outputs.data_version }}." \
             dist/catalog.json \
             dist/fortran-mcp-core.zip \
@@ -215,7 +215,7 @@ jobs:
           if ! gh release view data-latest >/dev/null 2>&1; then
             gh release create data-latest \
               --latest=false \
-              --title "Fortran MCP latest data" \
+              --title "latest data" \
               --notes "Moving pointer to the most recent data release. Use a versioned data-* release for pinned installs."
           fi
           core="fortran-mcp-core-${DATA_VERSION}.zip"
