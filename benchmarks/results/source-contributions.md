@@ -1,14 +1,14 @@
 # Source contribution report
 
-Measured 2026-12-27 against the 190-case lexical suite, including sixteen LLVM Flang, sixteen
+Measured 2026-12-29 against the 190-case lexical suite, including sixteen LLVM Flang, sixteen
 Fortitude, and twelve LFortran-specific questions plus one `compiler="lfortran"` filter canary,
 23 stdlib cases, and 18 source-neutral ecosystem discovery questions.
 Chunks use a 1,600-character rendered cap, expansion-aware literal-include sizing, fence-balanced
 oversized-fence splits, and lead-in-aware cuts that keep a short introducing paragraph with its
-following quotation, list, or table. The 25-source corpus contains 4,743 chunks, a
-12,472,320-byte installed index, and a 3,932,584-byte
+following quotation, list, or table. The 25-source corpus contains 4,750 chunks, a
+12,492,800-byte installed index, and a 3,934,551-byte
 compressed core bundle, and passes 175 cases. Baseline hit@10 is 0.972,
-MRR is 0.824, and mean local query latency is 7.44 ms.
+MRR is 0.818, and mean local query latency is 6.76 ms.
 
 The reproducible command is:
 
@@ -32,31 +32,31 @@ the top ten. Latency is the mean with that source omitted and is machine-specifi
 
 | Source | Chunks/vectors | Core bytes | Index bytes | Open | Pinned | Lost | Recovered | Rank worse | Rank better | Omitted ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `beliavsky-fortran-packages-list` | 91 | 117596 | 274432 | 4 | 0 | 4 | 0 | 0 | 2 | 6.649 |
-| `cmake-4.4.0-fortran-docs` | 117 | 87239 | 233472 | 0 | 6 | 6 | 0 | 1 | 2 | 6.646 |
-| `codee-open-catalog-fortran-subset` | 43 | 38273 | 90112 | 0 | 5 | 5 | 0 | 0 | 1 | 6.402 |
-| `fortitude-0.9.2-reference` | 207 | 165791 | 462848 | 1 | 16 | 17 | 0 | 4 | 5 | 6.246 |
-| `fortran-lang-best-practices` | 42 | 52286 | 114688 | 0 | 1 | 1 | 0 | 0 | 0 | 6.859 |
-| `fortran-lang-build-and-link-guide` | 60 | 83761 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 6.623 |
-| `fortran-lang-floating-point-guide` | 6 | 8676 | 8192 | 0 | 1 | 1 | 0 | 0 | 0 | 6.658 |
-| `fortran-lang-fortran-95-reference` | 86 | 85326 | 200704 | 0 | 1 | 1 | 0 | 0 | 0 | 6.394 |
-| `fortran-lang-intrinsics-reference` | 528 | 501716 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 5.821 |
-| `fortran-lang-object-oriented-programming` | 63 | 82541 | 196608 | 1 | 1 | 2 | 0 | 1 | 0 | 6.421 |
-| `fortran-lang-package-index-additions` | 35 | 50602 | 106496 | 6 | 0 | 6 | 0 | 1 | 1 | 6.494 |
-| `fortran-lang-python-rosetta-stone` | 28 | 32096 | 77824 | 0 | 1 | 1 | 0 | 0 | 0 | 6.534 |
-| `fortran-lang-quickstart` | 51 | 57904 | 131072 | 0 | 2 | 2 | 0 | 0 | 1 | 6.381 |
-| `fpm-0.13.0-docs` | 250 | 168585 | 434176 | 0 | 8 | 11 | 0 | 3 | 3 | 6.266 |
-| `fypp-3.2-manual` | 72 | 73127 | 167936 | 0 | 5 | 5 | 0 | 1 | 2 | 6.505 |
-| `gfortran-16.2.0-manual` | 818 | 731173 | 2265088 | 4 | 7 | 12 | 0 | 4 | 9 | 5.588 |
-| `gnu-make-4.4.1-build-reference` | 64 | 85341 | 204800 | 0 | 5 | 5 | 0 | 0 | 3 | 6.369 |
-| `lfortran-0.71.0-docs` | 68 | 78716 | 167936 | 0 | 12 | 12 | 0 | 0 | 2 | 6.629 |
-| `llvm-flang-23.1.8-docs` | 188 | 204329 | 479232 | 0 | 16 | 17 | 0 | 0 | 3 | 6.377 |
-| `numpy-2.5.2-f2py-docs` | 148 | 160180 | 393216 | 0 | 5 | 5 | 0 | 1 | 1 | 6.523 |
-| `old-fortran-programming-idioms` | 89 | 114748 | 274432 | 2 | 0 | 2 | 0 | 0 | 5 | 6.337 |
-| `openmp-6.0.1-fortran-examples` | 551 | 558209 | 1662976 | 0 | 5 | 6 | 0 | 3 | 5 | 5.777 |
-| `openmpi-5.0.10-fortran-reference` | 362 | 193431 | 704512 | 0 | 11 | 12 | 0 | 3 | 2 | 6.136 |
-| `prima-modernization-case-study` | 3 | 4634 | 12288 | 2 | 0 | 2 | 0 | 0 | 0 | 6.464 |
-| `stdlib-0.8.1-docs` | 773 | 597372 | 1912832 | 0 | 22 | 22 | 0 | 4 | 5 | 5.708 |
+| `beliavsky-fortran-packages-list` | 91 | 117493 | 270336 | 4 | 0 | 4 | 0 | 0 | 2 | 6.584 |
+| `cmake-4.4.0-fortran-docs` | 117 | 85651 | 233472 | 0 | 6 | 6 | 0 | 1 | 2 | 6.734 |
+| `codee-open-catalog-fortran-subset` | 43 | 33525 | 90112 | 0 | 5 | 5 | 0 | 0 | 1 | 6.949 |
+| `fortitude-0.9.2-reference` | 207 | 163151 | 462848 | 1 | 16 | 17 | 0 | 4 | 5 | 6.518 |
+| `fortran-lang-best-practices` | 42 | 49707 | 114688 | 0 | 1 | 1 | 0 | 0 | 0 | 6.742 |
+| `fortran-lang-build-and-link-guide` | 60 | 79626 | 200704 | 0 | 1 | 1 | 0 | 2 | 2 | 6.725 |
+| `fortran-lang-floating-point-guide` | 6 | 5451 | 8192 | 0 | 1 | 1 | 0 | 0 | 0 | 6.722 |
+| `fortran-lang-fortran-95-reference` | 86 | 83536 | 196608 | 0 | 1 | 1 | 0 | 0 | 0 | 6.650 |
+| `fortran-lang-intrinsics-reference` | 528 | 499230 | 1540096 | 0 | 3 | 3 | 0 | 3 | 6 | 6.089 |
+| `fortran-lang-object-oriented-programming` | 63 | 80305 | 196608 | 1 | 1 | 2 | 0 | 1 | 0 | 6.624 |
+| `fortran-lang-package-index-additions` | 35 | 45452 | 106496 | 6 | 0 | 6 | 0 | 1 | 1 | 6.941 |
+| `fortran-lang-python-rosetta-stone` | 28 | 32162 | 77824 | 0 | 1 | 1 | 0 | 0 | 0 | 6.699 |
+| `fortran-lang-quickstart` | 51 | 53027 | 131072 | 0 | 2 | 2 | 0 | 0 | 1 | 6.665 |
+| `fpm-0.13.0-docs` | 250 | 164624 | 434176 | 0 | 8 | 11 | 0 | 3 | 3 | 6.549 |
+| `fypp-3.2-manual` | 72 | 71038 | 167936 | 0 | 5 | 5 | 0 | 0 | 1 | 6.625 |
+| `gfortran-16.2.0-manual` | 818 | 728817 | 2265088 | 4 | 7 | 12 | 0 | 4 | 9 | 5.764 |
+| `gnu-make-4.4.1-build-reference` | 64 | 83160 | 204800 | 0 | 5 | 5 | 0 | 0 | 3 | 7.026 |
+| `lfortran-0.71.0-docs` | 68 | 76690 | 167936 | 0 | 12 | 12 | 0 | 0 | 2 | 7.374 |
+| `llvm-flang-23.1.8-docs` | 188 | 202025 | 479232 | 0 | 16 | 17 | 0 | 0 | 4 | 7.337 |
+| `numpy-2.5.2-f2py-docs` | 148 | 157809 | 393216 | 0 | 5 | 5 | 0 | 1 | 1 | 6.877 |
+| `old-fortran-programming-idioms` | 89 | 110084 | 274432 | 2 | 0 | 2 | 0 | 0 | 5 | 6.448 |
+| `openmp-6.0.1-fortran-examples` | 551 | 555682 | 1662976 | 0 | 5 | 6 | 0 | 3 | 5 | 6.099 |
+| `openmpi-5.0.10-fortran-reference` | 362 | 191178 | 700416 | 0 | 11 | 12 | 0 | 3 | 2 | 6.630 |
+| `prima-modernization-case-study` | 3 | 2966 | 8192 | 2 | 0 | 2 | 0 | 0 | 0 | 6.811 |
+| `stdlib-0.8.1-docs` | 780 | 599340 | 1933312 | 0 | 22 | 22 | 0 | 4 | 5 | 5.936 |
 
 ## Unique cases
 
@@ -326,6 +326,12 @@ passes. stdlib now owns 22 unique lexical passes (up from 8) and every source st
 one. The sole remaining existing-case gap is lexical `stdlib-sort-array`: the query's literal word
 "smallest" favors `selection` chunks on keyword search, while semantic and hybrid both retrieve
 `sort`.
+
+The 2026-12-29 refresh restored 368 `Status: Experimental` labels and added seven stdlib chunks.
+Lexical hit@5 and hit@10 were unchanged; `stdlib-bitsets-bit-count` and `stdlib-hash-fnv1a`
+moved from rank 1 to 2. The incremental build reused 4,364 vectors and embedded 386 new stdlib
+passages. Semantic lost no passes. Hybrid lost `stdlib-quadrature` (rank 1 to no results) and
+still abstained on all ten reviewed negatives. No search thresholds were changed.
 
 `llvm-flang-23.1.8-docs` was re-measured on 2026-12-27 after a review found false passes in its
 benchmark expectations. Two more stored files were excluded from chunking: `index.md` is a toctree

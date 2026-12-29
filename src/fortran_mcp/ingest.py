@@ -909,7 +909,7 @@ def _convert_stdlib_spec_text(text: str, page_path: str, root: Path) -> str:
                             body.append(ns.strip())
                         j += 1
                     joined = " ".join(body).strip()
-                    if joined and joined.rstrip(".") != "Experimental":
+                    if joined:
                         out.extend([f"**Status:** {joined}", ""])
                     index = j
                     continue
@@ -982,7 +982,7 @@ def _convert_stdlib_specs(source: Source, root: Path) -> tuple[tuple[FileRecord,
         output_path = output_dir / source_path.name
         output_path.write_text(converted, encoding="utf-8")
         records.append(_record_file(output_path, root))
-    return tuple(sorted(records, key=lambda item: item.path)), "builtin stdlib-specs 1"
+    return tuple(sorted(records, key=lambda item: item.path)), "builtin stdlib-specs 2"
 
 
 _FORTITUDE_GUIDE_PAGES = (

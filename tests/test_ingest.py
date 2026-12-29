@@ -20,7 +20,7 @@ from fortran_mcp.ingest import (
     download,
     ingest_source,
 )
-from fortran_mcp.search import _citation_url
+from fortran_mcp.search import _citation_url, build_index, search
 from fortran_mcp.sources import Source, load_registry
 
 REGISTRY_PATH = Path(__file__).parents[1] / "docs" / "sources.toml"
@@ -790,7 +790,7 @@ end program example_starts_with
     record = ingest_source(source, tmp_path, downloader=lambda *_args: archive)
 
     assert record.converter == "stdlib-specs"
-    assert record.converter_version == "builtin stdlib-specs 1"
+    assert record.converter_version == "builtin stdlib-specs 2"
     assert record.schema_version == 2
     assert not (tmp_path / f"raw/{source.id}/doc/License.md").exists()
 
@@ -799,7 +799,7 @@ end program example_starts_with
     assert "[TOC]" not in md
     assert "[[" not in md
     assert "0.001234" not in md
-    assert "\nExperimental\n" not in md
+    assert "**Status:** Experimental" in md
     assert "**Status:** Stable" in md
     assert "`res = starts_with (string, substring)`" in md
     assert 'print *, starts_with("pattern", "pat")' in md
@@ -834,6 +834,15 @@ end program example_starts_with
     lic_chunks = [c for c in chunks if "special attribution" in c.text]
     assert lic_chunks
     assert all("Licensing and attributions" in c.headings for c in lic_chunks)
+
+    index = tmp_path / "core.db"
+    build_index(tmp_path, index)
+    result = search("starts_with substring", limit=1, source_id=source.id, index_path=index)[0]
+    assert "**Status:** Experimental" in result.text
+    assert "Check if a string starts with a substring." in result.text
+    stable = search("stable_proc", limit=1, source_id=source.id, index_path=index)[0]
+    assert "**Status:** Stable" in stable.text
+    assert "Experimental" not in stable.text
 
 
 @pytest.mark.parametrize(
