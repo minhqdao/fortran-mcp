@@ -334,9 +334,9 @@ moved from rank 1 to 2. The incremental build reused 4,364 vectors and embedded 
 passages. Semantic lost no passes. Hybrid lost `stdlib-quadrature` (rank 1 to no results) and
 still abstained on all ten reviewed negatives. No search thresholds were changed.
 
-Normalizing sort directions recovered `stdlib-sort-array` at rank 1 without changing other
-reviewed ranks or held-out results. Changing the global heading weight lost passes. The hybrid
-report predates this query change.
+Normalizing sort directions recovered `stdlib-sort-array` at rank 1 in lexical search and moved it
+from rank 6 to 1 in hybrid. No other reviewed ranks changed; the semantic report reproduced
+unchanged. Changing the global heading weight lost passes.
 
 Of the four remaining lexical misses, fixed-to-free conversion has evidence spread across the
 source-form guide and PRIMA. Fortran 2023 enumeration and `TYPEOF` need explanations beyond compiler

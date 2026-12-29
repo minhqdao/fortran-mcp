@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - MCP search applies document type, authority, and topic filters before ranking, so matching
   passages are no longer dropped by the unfiltered result cutoff. All three ignore case.
