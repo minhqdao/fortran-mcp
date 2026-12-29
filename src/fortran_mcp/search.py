@@ -83,6 +83,9 @@ class SearchProvider(Protocol):
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]: ...
 
     def get_chunk(self, chunk_id: str) -> SearchResult: ...
@@ -103,6 +106,9 @@ class SQLiteSearchProvider:
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]:
         return search(
             query,
@@ -111,6 +117,9 @@ class SQLiteSearchProvider:
             compiler=compiler,
             source_version=source_version,
             fortran_version=fortran_version,
+            document_type=document_type,
+            authority=authority,
+            topic=topic,
             index_path=self.index_path,
         )
 
@@ -305,9 +314,23 @@ def applicable_source_ids(
     compiler: str | None = None,
     source_version: str | None = None,
     fortran_version: str | None = None,
+    document_type: str | None = None,
+    authority: str | None = None,
+    topic: str | None = None,
 ) -> tuple[str, ...] | None:
-    """Resolve explicit applicability filters to registered source IDs."""
-    if all(value is None for value in (source_id, compiler, source_version, fortran_version)):
+    """Resolve source-level filters to the IDs eligible for ranking."""
+    if all(
+        value is None
+        for value in (
+            source_id,
+            compiler,
+            source_version,
+            fortran_version,
+            document_type,
+            authority,
+            topic,
+        )
+    ):
         return None
 
     def matches(value: str, expected: str) -> bool:
@@ -331,6 +354,9 @@ def applicable_source_ids(
         source.id
         for source in load_registry().sources
         if (source_id is None or source.id == source_id)
+        and (document_type is None or source.document_type == document_type)
+        and (authority is None or source.authority == authority)
+        and (topic is None or topic in source.topics)
         and (compiler is None or applicable(source.compilers, compiler))
         and (source_version is None or source_version_applicable(source.version, source_version))
         and (
@@ -348,6 +374,9 @@ def search(
     compiler: str | None = None,
     source_version: str | None = None,
     fortran_version: str | None = None,
+    document_type: str | None = None,
+    authority: str | None = None,
+    topic: str | None = None,
     index_path: Path = DEFAULT_INDEX_PATH,
 ) -> tuple[SearchResult, ...]:
     """Search documentation chunks using FTS5 BM25 ranking."""
@@ -363,6 +392,9 @@ def search(
         compiler=compiler,
         source_version=source_version,
         fortran_version=fortran_version,
+        document_type=document_type,
+        authority=authority,
+        topic=topic,
     )
     if source_ids == ():
         return ()

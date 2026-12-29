@@ -2,16 +2,22 @@
 
 import asyncio
 from collections.abc import Iterable
+from pathlib import Path
 from typing import Any, cast
 
 import pytest
 from mcp.types import CallToolResult
 from pydantic import HttpUrl
 
+from fortran_mcp.hybrid import HybridSearchProvider
 from fortran_mcp.provision import ProvisionResult
-from fortran_mcp.search import SearchResult
+from fortran_mcp.search import SearchProvider, SearchResult, SQLiteSearchProvider, build_index
+from fortran_mcp.semantic import SemanticSearchProvider, build_semantic_index
 from fortran_mcp.server import mcp, serve_http, serve_stdio
 from fortran_mcp.sources import DocumentType, SourceAuthority
+
+from .test_search import _chunk
+from .test_semantic import FakeEmbeddingModel
 
 
 def test_server_has_expected_name() -> None:
@@ -74,6 +80,9 @@ def test_search_tool_uses_provider_contract(monkeypatch: Any) -> None:
             compiler: str | None = None,
             source_version: str | None = None,
             fortran_version: str | None = None,
+            document_type: str | None = None,
+            authority: str | None = None,
+            topic: str | None = None,
         ) -> tuple[SearchResult, ...]:
             assert (query, limit, source_id, compiler, source_version, fortran_version) == (
                 "query",
@@ -137,8 +146,16 @@ def test_search_tool_filters_source_applicability(monkeypatch: Any) -> None:
             compiler: str | None = None,
             source_version: str | None = None,
             fortran_version: str | None = None,
+            document_type: str | None = None,
+            authority: str | None = None,
+            topic: str | None = None,
         ) -> tuple[SearchResult, ...]:
-            assert limit == 20
+            assert limit == 5
+            assert (document_type, authority, topic) == (
+                "ecosystem-guide",
+                "official",
+                "build-system",
+            )
             assert (compiler, source_version, fortran_version) == (
                 "gfortran",
                 "1",
@@ -155,6 +172,8 @@ def test_search_tool_filters_source_applicability(monkeypatch: Any) -> None:
             "search_fortran_docs",
             {
                 "query": "build",
+                "document_type": "ecosystem-guide",
+                "authority": "official",
                 "topic": "build-system",
                 "compiler": "gfortran",
                 "source_version": "1",
@@ -165,6 +184,74 @@ def test_search_tool_filters_source_applicability(monkeypatch: Any) -> None:
 
     tool_result = cast("CallToolResult", searched)
     assert tool_result.structured_content == {"result": [ecosystem.model_dump(mode="json")]}
+
+
+@pytest.mark.parametrize("mode", ["lexical", "semantic", "hybrid"])
+def test_search_tool_filters_before_candidate_cutoff(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
+    expected = _chunk(
+        "0" * 32,
+        source_id="gfortran-16.2.0-manual",
+        revision="gcc-16.2.0",
+        path="manual/Fortran-Dialect-Options.md",
+        headings=("Compiler options",),
+        text="Compile OpenMP directives with -fopenmp.",
+    )
+    distractors = [
+        _chunk(
+            f"{i:032x}",
+            source_id="fortran-lang-intrinsics-reference",
+            revision="36d35714a4bc4e7d77183ecdfe09ed7107f3fff2",
+            path="manual/TEAM_NUMBER.md",
+            headings=("OpenMP",),
+            text="OpenMP",
+        )
+        for i in range(1, 22)
+    ]
+    chunks = tmp_path / "chunks"
+    chunks.mkdir()
+    (chunks / "fixtures.jsonl").write_text(
+        "".join(chunk.model_dump_json() + "\n" for chunk in [*distractors, expected]),
+        encoding="utf-8",
+    )
+    lexical_index = tmp_path / "core.db"
+    build_index(tmp_path, lexical_index)
+    lexical = SQLiteSearchProvider(lexical_index)
+    provider: SearchProvider = lexical
+    if mode != "lexical":
+        model = FakeEmbeddingModel()
+        semantic_index = tmp_path / "semantic.db"
+        build_semantic_index(model, lexical_index=lexical_index, destination=semantic_index)
+        semantic = SemanticSearchProvider(
+            model, semantic_index=semantic_index, lexical_index=lexical_index
+        )
+        provider = semantic if mode == "semantic" else HybridSearchProvider(lexical, semantic)
+    monkeypatch.setattr("fortran_mcp.server.search_provider", lambda: provider)
+
+    def call(limit: int, **filters: str) -> list[str]:
+        result = cast(
+            "CallToolResult",
+            asyncio.run(
+                mcp.call_tool("search_fortran_docs", {"query": "OpenMP", "limit": limit, **filters})
+            ),
+        )
+        assert not result.is_error
+        assert result.structured_content is not None
+        return [str(item["chunk_id"]) for item in result.structured_content["result"]]
+
+    unfiltered = call(20)
+    assert len(unfiltered) == 20
+    assert expected.id not in unfiltered
+    filters = {
+        "document_type": "compiler-manual",
+        "authority": "official",
+        "topic": "compiler-options",
+    }
+    for name, value in filters.items():
+        assert call(1, **{name: value}) == [expected.id]
+    assert call(1, **filters) == [expected.id]
+    assert call(1, source_id=distractors[0].source_id, **filters) == []
 
 
 def test_serve_stdio_runs_without_transport_arguments(monkeypatch: Any) -> None:

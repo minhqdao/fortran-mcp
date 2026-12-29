@@ -20,6 +20,9 @@ class FakeProvider:
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]:
         return self.results.get(query, ())[:limit]
 

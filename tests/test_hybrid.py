@@ -4,7 +4,7 @@ import pytest
 from pydantic import HttpUrl
 
 from fortran_mcp.hybrid import HybridSearchProvider
-from fortran_mcp.search import SearchResult
+from fortran_mcp.search import SearchError, SearchResult
 from fortran_mcp.sources import DocumentType, SourceAuthority
 
 
@@ -44,6 +44,9 @@ class FakeProvider:
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]:
         self.call = (query, limit, source_id, compiler, source_version, fortran_version)
         return self.results[:limit]
@@ -55,6 +58,19 @@ class FakeProvider:
 def test_hybrid_rejects_invalid_threshold() -> None:
     with pytest.raises(ValueError, match="threshold"):
         HybridSearchProvider(FakeProvider(()), FakeProvider(()), semantic_threshold=1.1)
+
+
+@pytest.mark.parametrize("limit", [0, 21])
+def test_hybrid_rejects_out_of_range_limits_before_searching(limit: int) -> None:
+    lexical = FakeProvider(())
+    semantic = FakeProvider(())
+    provider = HybridSearchProvider(lexical, semantic)
+
+    with pytest.raises(SearchError, match="limit must be between 1 and 20"):
+        provider.search("question", limit=limit, authority="official")
+
+    assert lexical.call is None
+    assert semantic.call is None
 
 
 def test_hybrid_fusion_rewards_results_found_by_both_providers() -> None:
@@ -103,6 +119,7 @@ def test_hybrid_abstains_below_threshold_unless_source_is_explicit() -> None:
     )
 
     assert not provider.search("unsupported")
+    assert not provider.search("unsupported", authority="official")
     assert provider.search("question", source_id="source")
 
 

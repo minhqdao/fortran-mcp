@@ -403,6 +403,9 @@ class SemanticSearchProvider:
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]:
         if not query.strip():
             raise SearchError("query must contain searchable text")
@@ -415,6 +418,9 @@ class SemanticSearchProvider:
             compiler=compiler,
             source_version=source_version,
             fortran_version=fortran_version,
+            document_type=document_type,
+            authority=authority,
+            topic=topic,
         )
         if source_ids == ():
             return ()

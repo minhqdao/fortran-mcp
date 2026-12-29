@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 
-from fortran_mcp.search import SearchProvider, SearchResult
+from fortran_mcp.search import SearchError, SearchProvider, SearchResult
 from fortran_mcp.sources import load_registry
 
 RRF_CONSTANT = 60
@@ -62,13 +62,21 @@ class HybridSearchProvider:
         compiler: str | None = None,
         source_version: str | None = None,
         fortran_version: str | None = None,
+        document_type: str | None = None,
+        authority: str | None = None,
+        topic: str | None = None,
     ) -> tuple[SearchResult, ...]:
+        if not 1 <= limit <= 20:
+            raise SearchError("limit must be between 1 and 20")
         candidate_limit = min(20, max(10, limit * 2))
         filters = {
             "source_id": source_id,
             "compiler": compiler,
             "source_version": source_version,
             "fortran_version": fortran_version,
+            "document_type": document_type,
+            "authority": authority,
+            "topic": topic,
         }
         lexical_results = self.lexical.search(query, limit=candidate_limit, **filters)
         semantic_results = self.semantic.search(query, limit=candidate_limit, **filters)
@@ -90,8 +98,9 @@ class HybridSearchProvider:
             and bool(semantic_results)
             and lexical_results[0].chunk_id == semantic_results[0].chunk_id
         )
+        # Metadata filters narrow the evidence pool; they do not bypass abstention.
         if (
-            not any(filters.values())
+            not any((source_id, compiler, source_version, fortran_version))
             and not dialect_evidence
             and not agreeing_top_results
             and (

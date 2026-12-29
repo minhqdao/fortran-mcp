@@ -63,22 +63,18 @@ def search_fortran_docs(
     topic for the kind of evidence wanted. Read fortran-docs://sources for valid
     source IDs, source versions, topics, compilers, and Fortran standards.
     """
-    filtered = any(value is not None for value in (document_type, authority, topic))
     results = search_provider().search(
         query,
-        limit=20 if filtered else limit,
+        limit=limit,
         source_id=source_id,
         compiler=compiler,
         source_version=source_version,
         fortran_version=fortran_version,
+        document_type=document_type,
+        authority=authority,
+        topic=topic,
     )
-    return [
-        result
-        for result in results
-        if (document_type is None or result.document_type == document_type)
-        and (authority is None or result.authority == authority)
-        and (topic is None or topic in result.topics)
-    ][:limit]
+    return list(results)
 
 
 @mcp.tool()
