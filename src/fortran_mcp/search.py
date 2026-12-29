@@ -20,6 +20,13 @@ from fortran_mcp.sources import DocumentType, Source, SourceAuthority, StrictMod
 INDEX_FILENAME = "fortran-mcp-core.db"
 DEFAULT_INDEX_PATH = Path("data") / INDEX_FILENAME
 QUERY_TOKEN = re.compile(r"[\w.+-]+", re.UNICODE)
+ORDERING_CUE = re.compile(r"\b(?:(?:sort|order|reorder)(?:s|ed|ing)?|arrang(?:e|es|ed|ing))\b")
+INCREASING_ORDER = re.compile(
+    r"\bfrom\s+(?:the\s+)?(?:smallest|lowest)\s+to\s+(?:the\s+)?(?:largest|highest)\b"
+)
+DECREASING_ORDER = re.compile(
+    r"\bfrom\s+(?:the\s+)?(?:largest|highest)\s+to\s+(?:the\s+)?(?:smallest|lowest)\b"
+)
 STOP_WORDS = frozenset(
     {
         "a",
@@ -294,7 +301,13 @@ def build_index(data_dir: Path | None = None, index_path: Path | None = None) ->
 
 
 def _fts_queries(query: str) -> tuple[str, str]:
-    tokens = list(dict.fromkeys(QUERY_TOKEN.findall(query.casefold())))
+    normalized = query.casefold()
+    if ORDERING_CUE.search(normalized):
+        # Treat the pair as a direction, not independent terms that favor k-th element selection.
+        normalized = DECREASING_ORDER.sub(
+            "decreasing", INCREASING_ORDER.sub("increasing", normalized)
+        )
+    tokens = list(dict.fromkeys(QUERY_TOKEN.findall(normalized)))
     meaningful_tokens = [token for token in tokens if token not in STOP_WORDS]
     tokens = meaningful_tokens or tokens
     if not tokens:

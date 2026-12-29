@@ -115,6 +115,38 @@ def test_search_matches_inflected_words(tmp_path: Path) -> None:
     assert results[0].chunk_id == "1" * 32
 
 
+@pytest.mark.parametrize(
+    "query",
+    ["Order array values from smallest to largest", "Array values sorted from smallest to largest"],
+)
+def test_sort_direction_is_matched_as_a_phrase(tmp_path: Path, query: str) -> None:
+    chunks = tmp_path / "chunks"
+    chunks.mkdir()
+    docs = (
+        _chunk(
+            "1" * 32,
+            headings=("Find the k-th smallest value",),
+            text="Find the smallest array value.",
+        ),
+        _chunk(
+            "2" * 32,
+            headings=("Sort an input array",),
+            text="Order array values in increasing order.",
+        ),
+    )
+    (chunks / "search.jsonl").write_text("".join(doc.model_dump_json() + "\n" for doc in docs))
+    index = tmp_path / "search.db"
+    build_index(tmp_path, index)
+
+    results = search(query, limit=1, index_path=index)
+    assert results[0].chunk_id == docs[1].id
+    results = search("Find the k-th smallest array value", limit=1, index_path=index)
+    assert results[0].chunk_id == docs[0].id
+    assert _fts_queries("Sort from the Highest to the Lowest")[0] == '"sort" AND "decreasing"'
+    assert _fts_queries("Arranging from highest to lowest")[0] == '"arranging" AND "decreasing"'
+    assert '"smallest"' in _fts_queries("Range from smallest to largest integer")[0]
+
+
 def test_search_fills_results_with_partial_matches(tmp_path: Path) -> None:
     results = search("OpenMP dependency installation", limit=3, index_path=_index(tmp_path))
 
