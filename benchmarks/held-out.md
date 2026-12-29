@@ -9,9 +9,9 @@ uv run fortran-mcp-benchmark --suite benchmarks/held-out.toml \
   --index data/fortran-mcp-core.db --limit 5
 ```
 
-Compare hit@1, hit@5, and negative accuracy. The JSON also emits hit@10, but
-that isn't a top-ten measurement at `--limit 5`. A negative passes only if
-the provider returns no passages.
+Compare hit@1, hit@5, and negative accuracy. The JSON records the requested
+`limit`; ignore cutoffs above it. A negative passes only if the provider
+returns no passages.
 
 Body terms screen candidates, not answers. Review the five returned passages
 and record the rank of the first one that supports the answer below. Use

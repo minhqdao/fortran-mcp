@@ -16,6 +16,7 @@ from fortran_mcp.search import SearchProvider, SearchResult, SQLiteSearchProvide
 from fortran_mcp.sources import StrictModel
 
 DEFAULT_BENCHMARK_PATH = Path("benchmarks/retrieval.toml")
+DEFAULT_LIMIT = 10
 
 
 class BenchmarkCase(StrictModel):
@@ -101,6 +102,7 @@ class BenchmarkReport(StrictModel):
     """Machine-readable retrieval benchmark report."""
 
     provider: str
+    limit: int = Field(default=DEFAULT_LIMIT, ge=1, le=20)
     cases: int
     hit_at_1: float
     hit_at_3: float
@@ -152,7 +154,7 @@ def run_benchmark(
     suite: BenchmarkSuite,
     provider: SearchProvider,
     *,
-    limit: int = 10,
+    limit: int = DEFAULT_LIMIT,
     provider_name: str = "sqlite-fts5",
 ) -> BenchmarkReport:
     """Run a benchmark suite against a search provider."""
@@ -209,6 +211,7 @@ def run_benchmark(
     }
     return BenchmarkReport(
         provider=provider_name,
+        limit=limit,
         cases=len(outcomes),
         hit_at_1=hit_at(1),
         hit_at_3=hit_at(3),
@@ -228,7 +231,10 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--suite", type=Path, default=DEFAULT_BENCHMARK_PATH)
     parser.add_argument("--index", type=Path)
     parser.add_argument(
-        "--limit", type=int, default=10, help="passages to request (1-20; default: 10)"
+        "--limit",
+        type=int,
+        default=DEFAULT_LIMIT,
+        help="passages to request (1-20; default: %(default)s)",
     )
     parser.add_argument("--provider", choices=("lexical", "semantic", "hybrid"), default="lexical")
     parser.add_argument("--semantic-index", type=Path)

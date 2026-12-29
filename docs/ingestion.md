@@ -202,7 +202,8 @@ uv run fortran-mcp-benchmark --output benchmarks/results/sqlite-fts5.json
 
 The report records ranking accuracy, negative-query accuracy, latency, and every
 individual query result. It is a baseline for comparing future lexical, semantic,
-or hybrid search providers.
+or hybrid search providers. For source-neutral evaluation at the MCP cutoff of
+five passages, see the [held-out retrieval suite](../benchmarks/held-out.md).
 
 To measure whether each source earns its footprint, run the leave-one-source-out
 analysis:

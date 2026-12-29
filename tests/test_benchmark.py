@@ -254,12 +254,29 @@ def test_benchmark_cli_uses_requested_cutoff(
 
     main(["--limit", "5"])
     top_five = json.loads(capsys.readouterr().out)
+    assert top_five["limit"] == 5
     assert top_five["results"][0]["returned"] == 5
     assert not top_five["results"][0]["passed"]
 
     main([])
     default = json.loads(capsys.readouterr().out)
+    assert default["limit"] == 10
     assert default["results"][0]["rank"] == 6
+
+
+@pytest.mark.parametrize("limit", ["0", "21"])
+def test_benchmark_cli_rejects_out_of_range_limits(
+    limit: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(
+        "fortran_mcp.benchmark.SQLiteSearchProvider", lambda _index: pytest.fail("provider created")
+    )
+
+    with pytest.raises(SystemExit) as error:
+        main(["--limit", limit])
+
+    assert error.value.code == 2
+    assert "--limit must be between 1 and 20" in capsys.readouterr().err
 
 
 def test_checked_in_benchmark_reports_match_reviewed_suite() -> None:
