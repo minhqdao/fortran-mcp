@@ -137,7 +137,7 @@ opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -
 
 A public Streamable HTTP endpoint is available for convenience. It only supports lexical search and does not guarantee availability.
 
-On Claude Web: *Settings* → *Connectors* → *Add custom connector*:
+On Claude Web: *Plugins* → *Add* → *Add custom connector*:
 
 ```
 https://minh.alwaysdata.net/fortran-mcp
