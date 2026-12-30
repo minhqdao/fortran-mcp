@@ -109,6 +109,15 @@ jobs:
           FORTRAN_MCP_DOCKER_IMAGE: fortran-mcp:ci
         run: uv run pytest tests/test_docker.py -rs
 
+      - name: Build core-only image
+        run: docker build --tag fortran-mcp-core:ci --build-arg FORTRAN_MCP_DATA_BUNDLES=core .
+
+      - name: Test core-only image
+        env:
+          FORTRAN_MCP_DOCKER_IMAGE: fortran-mcp-core:ci
+          FORTRAN_MCP_DOCKER_BUNDLES: core
+        run: uv run pytest tests/test_docker.py -rs
+
   windows-smoke:
     name: Windows package smoke test
     runs-on: windows-latest

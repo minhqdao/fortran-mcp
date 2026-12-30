@@ -199,6 +199,11 @@ def test_dockerfile_catalog_default_matches_python_constant() -> None:
     assert f"ARG FORTRAN_MCP_CATALOG={DEFAULT_CATALOG_URL}\n" in dockerfile
 
 
+def test_dockerfile_defaults_to_both_data_bundles() -> None:
+    dockerfile = (Path(__file__).parents[1] / "Dockerfile").read_text(encoding="utf-8")
+    assert "ARG FORTRAN_MCP_DATA_BUNDLES=core,semantic\n" in dockerfile
+
+
 def test_remote_semantic_install_fails_before_downloading_bundle(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

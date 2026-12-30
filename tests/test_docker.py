@@ -6,7 +6,8 @@ Build the image, then run these tests against it:
     FORTRAN_MCP_DOCKER_IMAGE=fortran-mcp uv run pytest tests/test_docker.py
 
 Set FORTRAN_MCP_DOCKER_PROVIDER when the image was built with a default provider other than
-lexical.
+lexical, and FORTRAN_MCP_DOCKER_BUNDLES=core when it was built with
+--build-arg FORTRAN_MCP_DATA_BUNDLES=core.
 """
 
 import asyncio
@@ -29,12 +30,18 @@ from mcp.client.streamable_http import streamable_http_client
 IMAGE = os.environ.get("FORTRAN_MCP_DOCKER_IMAGE", "")
 # The image's default provider, chosen with --build-arg FORTRAN_MCP_SEARCH_PROVIDER.
 DEFAULT_PROVIDER = os.environ.get("FORTRAN_MCP_DOCKER_PROVIDER", "lexical")
+# The image's data packages, chosen with --build-arg FORTRAN_MCP_DATA_BUNDLES.
+BUNDLES = os.environ.get("FORTRAN_MCP_DOCKER_BUNDLES", "core,semantic")
+CORE_ONLY = BUNDLES == "core"
 MODEL_CACHE = "/opt/fortran-mcp/models/models--Qdrant--bge-small-en-v1.5-onnx-Q"
 MODEL_NOTICE = "/usr/share/doc/fortran-mcp/model-licenses/bge-small-en-v1.5.txt"
 
 pytestmark = pytest.mark.skipif(
     not IMAGE or shutil.which("docker") is None,
     reason="set FORTRAN_MCP_DOCKER_IMAGE to a built image to run Docker tests",
+)
+SEMANTIC_REQUIRED = pytest.mark.skipif(
+    CORE_ONLY, reason="semantic data package is not installed in this image"
 )
 
 SUPPORTED_QUERY = "How do I add OpenMP as a dependency in fpm?"
@@ -89,6 +96,7 @@ async def _assert_search_round_trip(session: ClientSession, provider: str) -> No
         assert _results(abstained) == []
 
 
+@SEMANTIC_REQUIRED
 def test_image_runs_unprivileged_with_every_provider_ready() -> None:
     assert _docker("run", "--rm", IMAGE, "id", "-u").strip() != "0"
     report = json.loads(
@@ -108,6 +116,32 @@ def test_image_runs_unprivileged_with_every_provider_ready() -> None:
     assert any(name.startswith("gfortran-") and name.endswith("-manual.txt") for name in licenses)
 
 
+@pytest.mark.skipif(not CORE_ONLY, reason="set FORTRAN_MCP_DOCKER_BUNDLES=core for this image")
+def test_core_only_image_has_lexical_data_without_semantic() -> None:
+    assert _docker("run", "--rm", IMAGE, "id", "-u").strip() != "0"
+    report = json.loads(
+        _docker("run", "--rm", "--network", "none", IMAGE, "fortran-mcp", "doctor", "--json")
+    )
+    assert report["search_provider"] == DEFAULT_PROVIDER
+    assert report["data"]["lexical_ready"] is True
+    assert report["data"]["semantic_ready"] is False
+    assert report["data"]["hybrid_ready"] is False
+    bundles = {bundle["role"]: bundle for bundle in report["data"]["bundles"]}
+    assert bundles["core"]["valid"] is True
+    assert bundles["semantic"]["installed"] is False
+    _docker(
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        IMAGE,
+        "sh",
+        "-c",
+        f'test ! -e "{MODEL_CACHE}" && test ! -e "{MODEL_NOTICE}"',
+    )
+
+
+@SEMANTIC_REQUIRED
 def test_image_ships_notice_for_the_bundled_embedding_model() -> None:
     revision = _docker("run", "--rm", IMAGE, "cat", f"{MODEL_CACHE}/refs/main").strip()
     notice = _docker("run", "--rm", IMAGE, "cat", MODEL_NOTICE)
@@ -118,6 +152,8 @@ def test_image_ships_notice_for_the_bundled_embedding_model() -> None:
 
 @pytest.mark.parametrize("provider", ["hybrid", "semantic", "lexical"])
 def test_stdio_server_searches_offline_on_read_only_root(provider: str) -> None:
+    if CORE_ONLY and provider != "lexical":
+        pytest.skip("semantic data package is not installed in this image")
     parameters = StdioServerParameters(
         command="docker",
         args=[
@@ -148,6 +184,8 @@ def test_stdio_server_searches_offline_on_read_only_root(provider: str) -> None:
 
 @pytest.fixture
 def http_container() -> Iterator[str]:
+    if CORE_ONLY:
+        pytest.skip("semantic data package is not installed in this image")
     container = _docker(
         "run",
         "--detach",

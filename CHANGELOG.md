@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docker builds accept `FORTRAN_MCP_DATA_BUNDLES=core` to build a lexical-only image without the
+  semantic extra, embedding model, or semantic data package.
+
 ## 0.5.0
 
 - MCP search applies document type, authority, and topic filters before ranking, so matching
