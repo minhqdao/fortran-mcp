@@ -14,6 +14,8 @@ It supports lexical search (matching words), semantic search (matching meaning),
 
 ## Installation
 
+### Native
+
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
@@ -39,11 +41,19 @@ Check installation:
 fortran-mcp doctor
 ```
 
-To run the server in a container with bundled data, see [docs/docker.md](docs/docker.md):
+### Docker
+
+The image bundles both the core and semantic data packages, including the embedding model, and uses lexical search by default. See [docs/docker.md](docs/docker.md) for build and run options.
 
 ```bash
 docker build -t fortran-mcp .
 docker run -d -p 127.0.0.1:1957:1957 fortran-mcp   # http://localhost:1957/mcp
+```
+
+For a lean lexical-only image:
+
+```bash
+docker build --build-arg FORTRAN_MCP_DATA_BUNDLES=core -t fortran-mcp .
 ```
 
 ## Client Setup
@@ -122,6 +132,16 @@ opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -
 ```
 
 </details>
+
+### Hosted Endpoint
+
+A public Streamable HTTP endpoint is available for convenience. It only supports lexical search and does not guarantee availability.
+
+On Claude Web: *Settings* → *Connectors* → *Add custom connector*:
+
+```
+https://minh.alwaysdata.net/fortran-mcp
+```
 
 ## Command reference
 
